@@ -42,7 +42,13 @@ label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;fle
 .reaction-main .team{padding:22px}
 .reaction-main .score{font-size:clamp(64px,7vw,92px)}
 .ranking-panel{padding:22px}
-.ranking-section{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-top:12px}
+.ranking-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.ranking-section{border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:12px;min-width:0}
+.ranking-columns .ranking-section{margin-top:12px}
+.ranking-section h3{font-size:16px}
+.rank-list li{grid-template-columns:22px minmax(0,1fr) auto;gap:5px;padding:7px 5px;font-size:12px}
+.rank-list .rank-time{font-size:12px}
+
 .ranking-section h3{margin:0 0 8px;font-size:18px}
 .ranking-section.red-rank h3{color:#dc2626}
 .ranking-section.blue-rank h3{color:#2563eb}
@@ -51,11 +57,14 @@ label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;fle
 .rank-list li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;background:#f8fafc;font-size:14px;font-variant-numeric:tabular-nums}
 .rank-list li.empty{display:block;color:#94a3b8;text-align:center}
 .rank-list .rank-no{font-weight:800;color:#64748b}
+.rank-person{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rank-measurement{font-size:11px;color:#64748b;font-weight:700}
+
 .rank-list .rank-role{font-size:11px;color:#64748b;margin-left:6px}
 .rank-list .rank-time{font-weight:800}
 .rank-actions{display:flex;justify-content:flex-end;margin-top:14px}
 .rank-note{font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0}
-@media(max-width:900px){.reaction-layout{grid-template-columns:1fr}.reaction-main .cue-display{min-height:140px}}
+@media(max-width:1100px){.reaction-layout{grid-template-columns:1fr}}\n@media(max-width:760px){.ranking-columns{grid-template-columns:1fr}.reaction-main .cue-display{min-height:140px}}
 
 @media(max-width:620px){.mode-pick{grid-template-columns:1fr}}
 .meter{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#16a34a}
@@ -135,9 +144,11 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
   </div>
   <aside class="card ranking-panel">
    <div class="row" style="justify-content:space-between;align-items:center"><h2>반응속도 TOP 10</h2><span class="status">빠른 순</span></div>
-   <div class="ranking-section red-rank"><h3>RED TOP 10</h3><ol id="redRankList" class="rank-list"></ol></div>
-   <div class="ranking-section blue-rank"><h3>BLUE TOP 10</h3><ol id="blueRankList" class="rank-list"></ol></div>
-   <div class="ranking-section all-rank"><h3>전체 TOP 10</h3><ol id="allRankList" class="rank-list"></ol></div>
+   <div class="ranking-columns">
+    <div class="ranking-section red-rank"><h3>RED TOP 10</h3><ol id="redRankList" class="rank-list"></ol></div>
+    <div class="ranking-section blue-rank"><h3>BLUE TOP 10</h3><ol id="blueRankList" class="rank-list"></ol></div>
+    <div class="ranking-section all-rank"><h3>전체 TOP 10</h3><ol id="allRankList" class="rank-list"></ol></div>
+   </div>
    <div class="rank-actions"><button id="resetRankings" class="secondary">순위표 초기화</button></div>
    <p class="rank-note">순위 기록은 이 PC 브라우저에 저장됩니다. 이번 기록 초기화와 순위표 초기화는 서로 별도로 작동합니다.</p>
   </aside>
@@ -197,12 +208,13 @@ const params=new URLSearchParams(location.search);
 const role=params.get('role'), roomId=params.get('room');
 const CFGKEY='superkidsKickFirebaseConfigV2';
 let cfg=null, db=null, roomRef=null, timerHandle=null, roundActive=false, serverTimeOffset=0;
-let reactionSignalAt=0, reactionPerfFireAt=0, reactionRoundId=null, reactionArmed=false, reactionSubmitted=false;
+let reactionSignalAt=0, reactionPerfFireAt=0, reactionRoundId=null, phoneCueAttemptNo=0, reactionArmed=false, reactionSubmitted=false;
 let phoneCount=0, lastHitAt=0, motionStarted=false, sensitivity=7;
 let phoneRound={active:false,startAt:0,endAt:0,id:null};
 let selectedDuration=10, countdownHandle=null, reactionTimeout=null, pcReactionPerfFireAt=0;
 const RANK_KEY='superkidsReactionLeaderboardV1';
 let rankingData={red:[],blue:[],all:[]};
+let reactionAttemptNo=0;
 const seenReactionResults=new Set();
 
 function show(id){$(id).classList.remove('hidden')}
@@ -255,9 +267,13 @@ function renderRankList(id,items){
  sorted.forEach((item,index)=>{
   const li=document.createElement('li');
   const no=document.createElement('span');no.className='rank-no';no.textContent=String(index+1).padStart(2,'0');
-  const role=document.createElement('span');role.textContent=item.label||'수련생';
+  const role=document.createElement('span');role.className='rank-person';
+  const measurement=document.createElement('small');measurement.className='rank-measurement';
+  measurement.textContent='측정 '+(Number(item.attemptNo)>0?item.attemptNo+'회차':'순서 미상');
+  role.appendChild(measurement);
   if(id==='allRankList'){
-   const tag=document.createElement('small');tag.className='rank-role';tag.textContent=(item.role||'').toUpperCase();role.appendChild(tag);
+   const tag=document.createElement('small');tag.className='rank-role';tag.textContent=(item.role||'').toUpperCase();
+   role.appendChild(tag);
   }
   const time=document.createElement('strong');time.className='rank-time';time.textContent=(item.elapsedMs/1000).toFixed(3)+'초';
   li.append(no,role,time);list.appendChild(li);
@@ -274,7 +290,7 @@ function recordReactionResult(team,result){
  const key=team+':'+result.roundId;
  if(seenReactionResults.has(key))return;
  seenReactionResults.add(key);
- const record={role:team,elapsedMs:Number(result.elapsedMs),roundId:result.roundId,createdAt:Date.now(),label:team.toUpperCase()};
+ const record={role:team,elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
  rankingData[team].push(record);
  rankingData.all.push(record);
  rankingData[team].sort((a,b)=>a.elapsedMs-b.elapsedMs);
@@ -312,6 +328,7 @@ function startPhone(c){
    const cue=snap.val();
    if(!cue||!cue.id){reactionArmed=false;reactionSignalAt=0;reactionPerfFireAt=0;return;}
    reactionRoundId=cue.id;
+   phoneCueAttemptNo=Number(cue.attemptNo)||0;
    reactionArmed=true;
    reactionSubmitted=false;
    reactionSignalAt=Number(cue.fireAt)||0;
@@ -364,7 +381,7 @@ function onMotion(e){
    lastHitAt=now;
    const elapsed=Math.max(0,eventPerfTime-reactionPerfFireAt);
    roomRef.child('reaction/'+role).set({
-    roundId:reactionRoundId,elapsedMs:elapsed,eventTimeStamp:eventPerfTime,
+    roundId:reactionRoundId,attemptNo:phoneCueAttemptNo,elapsedMs:elapsed,eventTimeStamp:eventPerfTime,
     callbackTimeStamp:performance.now(),threshold,sensitivity
    });
    return;
@@ -508,6 +525,7 @@ function startReaction(){
  if(reactionTimeout)cancelAnimationFrame(reactionTimeout);
  const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+serverTimeOffset+wait;
  const id=randomRoomId();
+ reactionAttemptNo++;
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
  $('reactionCue').textContent='준비하세요!';
  $('reactionCue').classList.remove('go');
@@ -516,7 +534,7 @@ function startReaction(){
  pcReactionPerfFireAt=performance.now()+(fireAt-(Date.now()+serverTimeOffset));
  Promise.all([
   roomRef.child('reaction').set(null),
-  roomRef.child('cue').set({id,fireAt})
+  roomRef.child('cue').set({id,fireAt,attemptNo:reactionAttemptNo})
  ]).then(()=>{
   const showGoAtDeadline=()=>{
    const remaining=pcReactionPerfFireAt-performance.now();
