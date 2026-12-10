@@ -113,11 +113,11 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 <h1 id="phoneTitle">RED 센서</h1><p id="phoneConnection" class="sub">PC 점수판과 연결 중...</p>
 <div id="phoneCount" class="score">0</div><div class="sub">감지된 발차기</div>
 <div class="meter" style="margin:18px 0"><i id="signalMeter"></i></div>
-<div class="card" style="margin:14px 0;padding:14px;text-align:left">
- <label for="sensitivity">감지 강도 <strong id="sensitivityValue">7</strong> / 10</label>
- <input id="sensitivity" type="range" min="3" max="10" step="1" value="7" style="padding:0;margin:12px 0">
- <div class="row" style="justify-content:space-between"><span class="sub">3 · 아주 약한 발차기도 감지</span><span class="sub">10 · 강한 발차기 위주로 감지</span></div>
- <p class="sub" style="margin:6px 0 0">숫자가 낮을수록 약한 움직임에도 반응합니다. 숫자를 높이면 더 강한 발차기만 감지합니다.</p>
+<div style="text-align:left;margin:14px 0 18px">
+ <label for="sensitivity">감지 민감도 <strong id="sensitivityValue">7</strong> / 10</label>
+ <input id="sensitivity" type="range" min="3" max="10" step="1" value="7" style="padding:0;margin:10px 0;width:100%">
+ <div class="row" style="justify-content:space-between"><span class="sub">낮은 민감도</span><span class="sub">높은 민감도</span></div>
+ <p class="sub" style="margin:6px 0 0">타격이 잘 감지되지 않으면 오른쪽으로, 흔들림까지 감지되면 왼쪽으로 조절하세요.</p>
 </div>
 <button id="enableMotion" class="bigbtn">센서 시작</button>
 <p id="sensorState" class="sub">버튼을 눌러 센서 권한을 허용하세요.</p>
@@ -176,7 +176,11 @@ function randomRoomId(){
 function firebaseInit(c){
  if(!window.firebase)throw new Error('Firebase 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
  if(!firebase.apps.length)firebase.initializeApp({apiKey:c.apiKey,databaseURL:c.databaseURL,projectId:c.projectId});
- return firebase.auth().signInAnonymously().then(()=>{ const database=firebase.database(); database.ref('.info/serverTimeOffset').on('value',snap=>{serverTimeOffset=Number(snap.val())||0;}); return database; });
+ return firebase.auth().signInAnonymously().then(()=>{
+  const database=firebase.database();
+  database.ref('.info/serverTimeOffset').on('value',snap=>{serverTimeOffset=Number(snap.val())||0;});
+  return database;
+ });
 }
 function configFromUrl(){
  return {apiKey:params.get('apiKey'),databaseURL:params.get('databaseURL'),projectId:params.get('projectId')};
@@ -189,6 +193,16 @@ function makeQr(el,url){
 function setPhoneStatus(s){$('phoneConnection').textContent=s}
 
 function startPhone(c){
+ const sensitivityKey='superkidsKickSensitivity_'+role;
+ sensitivity=Number(localStorage.getItem(sensitivityKey))||7;
+ sensitivity=Math.max(3,Math.min(10,sensitivity));
+ $('sensitivity').value=String(sensitivity);
+ $('sensitivityValue').textContent=String(sensitivity);
+ $('sensitivity').addEventListener('input',()=>{
+  sensitivity=Number($('sensitivity').value)||7;
+  $('sensitivityValue').textContent=String(sensitivity);
+  localStorage.setItem(sensitivityKey,String(sensitivity));
+ });
  $('phoneTitle').textContent=role.toUpperCase()+' 센서';
  $('phoneTitle').className=role==='red'?'red':'blue';
  firebaseInit(c).then(database=>{
@@ -196,16 +210,6 @@ function startPhone(c){
   return roomRef.child('players/'+role).update({connected:true,count:0,lastSeen:firebase.database.ServerValue.TIMESTAMP});
  }).then(()=>{
   setPhoneStatus('PC 점수판 연결 완료');
-  const sensitivityKey='superkidsKickSensitivity_'+role;
-  sensitivity=Number(localStorage.getItem(sensitivityKey))||7;
-  sensitivity=Math.max(3,Math.min(10,sensitivity));
-  $('sensitivity').value=String(sensitivity);
-  $('sensitivityValue').textContent=String(sensitivity);
-  $('sensitivity').addEventListener('input',()=>{
-   sensitivity=Number($('sensitivity').value)||7;
-   $('sensitivityValue').textContent=String(sensitivity);
-   localStorage.setItem(sensitivityKey,String(sensitivity));
-  });
   roomRef.child('players/'+role).onDisconnect().update({connected:false});
   roomRef.child('players/'+role+'/count').on('value',snap=>{
    const remoteCount=Number(snap.val())||0;
@@ -248,32 +252,38 @@ async function enableSensor(){
  }catch(err){$('sensorState').textContent=err.message||'센서를 시작할 수 없습니다.'}
 }
 function onMotion(e){
- const a=e.acceleration||e.accelerationIncludingGravity;if(!a)return;
+ const a=e.acceleration||e.accelerationIncludingGravity;
+ if(!a)return;
  const x=Number(a.x)||0,y=Number(a.y)||0,z=Number(a.z)||0;
  const magnitude=Math.sqrt(x*x+y*y+z*z);
  $('signalMeter').style.width=Math.min(100,magnitude*4)+'%';
+
+ // Level 7 preserves the original prototype threshold (18 m/s²).
+ // Higher sensitivity lowers the threshold; lower sensitivity raises it.
+ const threshold=24-(sensitivity-3)*1.5;
  const now=Date.now()+serverTimeOffset;
+ const hit=magnitude>=threshold && now-lastHitAt>=350;
 
- // 숫자가 낮을수록 민감: 3은 약한 발차기, 10은 강한 발차기만 감지.
- // 3은 아주 약한 움직임(약 1.5m/s²)부터, 10은 더 큰 움직임(약 8.5m/s²)부터 감지합니다.
- const threshold=1.5+(sensitivity-3)*1.0;
-
- // 반응속도는 스피드 측정 타이머와 별도로 감지한다.
- if(reactionArmed && !reactionSubmitted && reactionSignalAt>0 && now>=reactionSignalAt && magnitude>=threshold && now-lastHitAt>=180){
+ // Reaction mode uses the same original sensor threshold.
+ if(hit && reactionArmed && !reactionSubmitted && reactionSignalAt>0 && now>=reactionSignalAt){
   reactionSubmitted=true;
   reactionArmed=false;
+  lastHitAt=now;
   const elapsed=Math.max(0,now-reactionSignalAt);
-  roomRef.child('reaction/'+role).set({roundId:reactionRoundId,elapsedMs:elapsed,sensitivity});
+  roomRef.child('reaction/'+role).set({roundId:reactionRoundId,elapsedMs:elapsed});
+  return;
  }
 
- // 스피드 점수는 정해진 측정 구간 안에서만 증가한다.
+ // Speed mode accepts hits only inside the synchronized round window.
  const inRound=phoneRound.active && now>=phoneRound.startAt && now<phoneRound.endAt;
- if(!inRound)return;
- if(magnitude>=threshold && now-lastHitAt>=280){
-  lastHitAt=now;phoneCount++;
-  $('phoneCount').textContent=phoneCount;
-  roomRef.child('players/'+role).update({connected:true,count:phoneCount,lastHitAt:now,lastSeen:firebase.database.ServerValue.TIMESTAMP});
- }
+ if(!inRound || !hit)return;
+ lastHitAt=now;
+ phoneCount++;
+ $('phoneCount').textContent=phoneCount;
+ roomRef.child('players/'+role).update({
+  connected:true,count:phoneCount,lastHitAt:now,
+  lastSeen:firebase.database.ServerValue.TIMESTAMP
+ });
 }
 function startPC(c){
  const id=randomRoomId();roomRef=db.ref('rooms/'+id);
