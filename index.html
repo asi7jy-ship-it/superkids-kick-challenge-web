@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>슈퍼키즈 킥 챌린지</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#172033;background:#f3f5f9}
+*{box-sizing:border-box}body{margin:0;padding:16px}.wrap{max-width:980px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
+h1{font-size:clamp(24px,4vw,34px);margin:0}h2{font-size:20px;margin:0 0 12px}.sub{color:#64748b;font-size:14px;line-height:1.55}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 16px #0f172a08}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team{border:1px solid #e2e8f0;border-radius:14px;padding:14px;text-align:center}
+.red{color:#dc2626}.blue{color:#2563eb}.score{font-size:clamp(54px,10vw,88px);font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}
+.qr{display:flex;justify-content:center;min-height:196px;margin:10px auto}.qr canvas,.qr img{max-width:100%;height:auto}
+button{border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:750;cursor:pointer;background:#172033;color:white}
+button.secondary{background:#e8edf5;color:#172033}button:disabled{opacity:.5;cursor:not-allowed}
+input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin:5px 0 12px}
+label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.status{padding:7px 11px;border-radius:999px;background:#eef2ff;font-size:13px;font-weight:700}
+.hidden{display:none!important}.bigbtn{font-size:19px;padding:16px 22px}.bigtime{text-align:center;font-size:44px;font-weight:850;margin:12px}
+.warn{background:#fff7ed;color:#9a3412;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
+.good{background:#ecfdf5;color:#166534;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
+.mutedline{border-top:1px solid #e2e8f0;margin:14px 0}
+.mobile{max-width:560px;margin:4vh auto;text-align:center}.mobile .card{padding:22px}
+.meter{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#16a34a}
+ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;background:#f1f5f9;padding:10px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:620px){body{padding:10px}.grid{grid-template-columns:1fr}.qr{min-height:180px}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>🥋 슈퍼키즈 킥 챌린지</h1><div class="sub">RED · BLUE 발차기 측정 시스템</div></div><span id="topStatus" class="status">설정 필요</span></header>
+
+<section id="setup" class="card">
+<h2>처음 한 번만 설정해 주세요</h2>
+<p class="sub">Firebase 연결 정보는 미리 입력해 두었습니다. 스마트폰용 공개 HTTPS 주소만 추가하면 됩니다. 이 설정은 현재 PC 브라우저에 저장됩니다.</p>
+<label>Firebase API Key</label><input id="apiKey" autocomplete="off" value="AIzaSyAu0pMITNOUmSxhotaXeDxarJ0uKRdEv00">
+<label>Firebase Database URL</label><input id="databaseURL" autocomplete="off" value="https://superkids-kick-challenge-14435-default-rtdb.asia-southeast1.firebasedatabase.app">
+<label>Firebase Project ID</label><input id="projectId" autocomplete="off" value="superkids-kick-challenge-14435">
+<label>스마트폰에서 열릴 공개 HTTPS 주소</label><input id="publicURL" autocomplete="off" placeholder="https://계정.github.io/저장소/">
+<div class="row"><button id="saveConfig">설정 저장하고 점수판 열기</button><button id="forgetConfig" class="secondary">저장 설정 지우기</button></div>
+<div class="warn" style="margin-top:14px"><b>중요:</b> Firebase와 공개 HTTPS 웹페이지는 최초 1회 준비해야 합니다. 프로그램 설치는 필요하지 않습니다. 이 파일을 GitHub Pages 같은 정적 웹 호스팅에 올리면 스마트폰이 QR로 접속할 수 있습니다.</div>
+</section>
+
+<section id="pc" class="hidden">
+<div class="card">
+<div class="row" style="justify-content:space-between"><div><h2>스마트폰 연결</h2><p class="sub">각 선수의 스마트폰으로 자기 색상의 QR코드를 촬영하세요.</p></div><span id="roomBadge" class="status"></span></div>
+<div class="grid">
+<div class="team"><h2 class="red">RED</h2><div id="qrRed" class="qr"></div><div id="redState" class="sub">연결 대기</div></div>
+<div class="team"><h2 class="blue">BLUE</h2><div id="qrBlue" class="qr"></div><div id="blueState" class="sub">연결 대기</div></div>
+</div>
+</div>
+<div class="card">
+<h2>10초 발차기 측정</h2>
+<div class="grid">
+<div class="team"><b class="red">RED</b><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
+<div class="team"><b class="blue">BLUE</b><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
+</div>
+<div class="row" style="justify-content:center;margin-top:16px"><button id="start10" class="bigbtn">10초 측정 시작</button><button id="resetScores" class="secondary">점수 초기화</button></div>
+<div id="timer" class="bigtime">준비</div><p id="roundResult" class="sub" style="text-align:center">두 스마트폰이 연결되면 측정을 시작하세요.</p>
+</div>
+<div class="card">
+<h2>반응속도 측정</h2><p class="sub">무작위 대기 후 화면에 '지금!' 신호가 나타나면 패들을 한 번 빠르게 움직이세요.</p>
+<div class="row" style="justify-content:center"><button id="startReaction" class="bigbtn">반응 테스트 시작</button><button id="clearReaction" class="secondary">기록 초기화</button></div>
+<div class="grid" style="margin-top:12px">
+<div class="team"><b class="red">RED</b><div id="redReaction" class="score red" style="font-size:42px">--</div><span class="sub">초</span></div>
+<div class="team"><b class="blue">BLUE</b><div id="blueReaction" class="score blue" style="font-size:42px">--</div><span class="sub">초</span></div>
+</div><p id="reactionCue" class="sub" style="text-align:center">대기 중</p>
+</div>
+<div class="card"><h2>측정 안내</h2><p class="sub">휴대폰은 패들 뒷면 중앙에 단단히 고정하세요. 감지 민감도는 초기값이며 실제 패들에서 충분히 시험한 뒤 조정해야 합니다.</p><div class="row"><button id="newRoom" class="secondary">새 경기방 만들기</button><button id="showSetup" class="secondary">연결 설정 변경</button></div></div>
+</section>
+
+<section id="phone" class="mobile hidden">
+<div class="card">
+<h1 id="phoneTitle">RED 센서</h1><p id="phoneConnection" class="sub">PC 점수판과 연결 중...</p>
+<div id="phoneCount" class="score">0</div><div class="sub">감지된 발차기</div>
+<div class="meter" style="margin:18px 0"><i id="signalMeter"></i></div>
+<button id="enableMotion" class="bigbtn">센서 시작</button>
+<p id="sensorState" class="sub">버튼을 눌러 센서 권한을 허용하세요.</p>
+</div>
+<div class="warn">휴대폰을 패들 뒷면 중앙에 단단히 고정하세요. 센서 시작 후 패들을 가볍게 움직여 연결과 감지를 확인하세요.</div>
+</section>
+
+<section id="guide" class="card">
+<h2>최초 1회 준비 순서</h2>
+<ol>
+<li><b>Firebase 프로젝트 만들기:</b> <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a>에서 프로젝트를 만듭니다.</li>
+<li><b>웹 앱 등록:</b> 프로젝트 설정에서 웹 앱을 추가하고 Firebase 설정의 API Key, Project ID를 확인합니다.</li>
+<li><b>Realtime Database 생성:</b> Build → Realtime Database → Create Database에서 데이터베이스를 만듭니다. 표시되는 Database URL을 복사합니다.</li>
+<li><b>익명 로그인 켜기:</b> Build → Authentication → Sign-in method에서 Anonymous를 활성화합니다.</li>
+<li><b>보안 규칙 설정:</b> Realtime Database → Rules에 아래 규칙을 넣고 게시합니다. 방 ID는 32자리 무작위 비밀값으로 생성되며 QR에만 담깁니다.</li>
+</ol>
+<div class="code" id="rulesText">{
+  "rules": {
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null && $roomId.length == 32",
+        ".write": "auth != null && $roomId.length == 32"
+      }
+    }
+  }
+}</div>
+<p class="sub">이 규칙은 로그인한 클라이언트만 32자리 방 경로에 접근하게 합니다. 방 ID가 공유되면 그 방에 접근할 수 있으므로 QR을 외부에 공개하지 마세요. 운영 규모가 커지면 서버 검증과 더 세밀한 역할별 규칙으로 강화하는 것이 좋습니다.</p>
+<ol start="6"><li><b>스마트폰용 주소 만들기:</b> 이 HTML 파일을 GitHub 저장소에 올리고 Settings → Pages에서 공개 HTTPS 주소를 만듭니다. 파일 이름은 <code>index.html</code>로 두면 편리합니다.</li>
+<li><b>PC에서 실행:</b> 이 파일을 더블클릭해 열고 Firebase 설정과 GitHub Pages 주소를 입력합니다.</li>
+</ol>
+<div class="good">준비가 끝나면 다음부터는 PC에서 이 HTML 파일을 열기만 하면 QR코드가 만들어집니다. 스마트폰에는 앱을 설치할 필요가 없습니다.</div>
+</section>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const role=params.get('role'), roomId=params.get('room');
+const CFGKEY='superkidsKickFirebaseConfigV2';
+let cfg=null, db=null, roomRef=null, timerHandle=null, roundActive=false;
+let reactionSignalAt=0, reactionRoundId=null, phoneCount=0, lastHitAt=0, motionStarted=false;
+
+function show(id){$(id).classList.remove('hidden')}
+function hide(id){$(id).classList.add('hidden')}
+function status(text){$('topStatus').textContent=text}
+function readConfig(){try{return JSON.parse(localStorage.getItem(CFGKEY)||'null')}catch(e){return null}}
+function randomRoomId(){
+ const bytes=new Uint8Array(24);crypto.getRandomValues(bytes);
+ return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
+}
+function firebaseInit(c){
+ if(!window.firebase)throw new Error('Firebase 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+ if(!firebase.apps.length)firebase.initializeApp({apiKey:c.apiKey,databaseURL:c.databaseURL,projectId:c.projectId});
+ return firebase.auth().signInAnonymously().then(()=>firebase.database());
+}
+function configFromUrl(){
+ return {apiKey:params.get('apiKey'),databaseURL:params.get('databaseURL'),projectId:params.get('projectId')};
+}
+function makeQr(el,url){
+ if(!window.QRCode)throw new Error('QR 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+ $(el).innerHTML='';
+ new QRCode($(el),{text:url,width:190,height:190,correctLevel:QRCode.CorrectLevel.M});
+}
+function setPhoneStatus(s){$('phoneConnection').textContent=s}
+
+function startPhone(c){
+ $('phoneTitle').textContent=role.toUpperCase()+' 센서';
+ $('phoneTitle').className=role==='red'?'red':'blue';
+ firebaseInit(c).then(database=>{
+  db=database;roomRef=db.ref('rooms/'+roomId);
+  return roomRef.child('players/'+role).update({connected:true,count:0,lastSeen:firebase.database.ServerValue.TIMESTAMP});
+ }).then(()=>{
+  setPhoneStatus('PC 점수판 연결 완료');
+  roomRef.child('players/'+role).onDisconnect().update({connected:false});
+  roomRef.child('players/'+role+'/count').on('value',snap=>{
+   const remoteCount=Number(snap.val())||0;
+   if(remoteCount<phoneCount)phoneCount=remoteCount;
+   $('phoneCount').textContent=phoneCount;
+  });
+  roomRef.child('cue').on('value',snap=>{
+   const cue=snap.val();if(!cue||!cue.id)return;
+   reactionRoundId=cue.id;
+   const wait=Math.max(0,Number(cue.fireAt)-Date.now());
+   setTimeout(()=>{if(reactionRoundId===cue.id)reactionSignalAt=Date.now();},wait);
+  });
+  $('enableMotion').onclick=enableSensor;
+ }).catch(err=>setPhoneStatus('연결 실패: '+err.message));
+}
+
+async function enableSensor(){
+ try{
+  if(motionStarted)return;
+  if(!window.isSecureContext){throw new Error('보안 연결(HTTPS) 페이지에서 열어야 센서를 사용할 수 있습니다.')}
+  if(typeof DeviceMotionEvent==='undefined')throw new Error('이 브라우저에서 움직임 센서를 지원하지 않습니다.');
+  if(typeof DeviceMotionEvent.requestPermission==='function'){
+   const permission=await DeviceMotionEvent.requestPermission();
+   if(permission!=='granted')throw new Error('센서 권한이 허용되지 않았습니다.');
+  }
+  window.addEventListener('devicemotion',onMotion,{passive:true});
+  motionStarted=true;$('enableMotion').disabled=true;$('enableMotion').textContent='센서 작동 중';
+  $('sensorState').textContent='센서 작동 중 · 패들을 움직여 보세요.';
+ }catch(err){$('sensorState').textContent=err.message||'센서를 시작할 수 없습니다.'}
+}
+function onMotion(e){
+ const a=e.acceleration||e.accelerationIncludingGravity;if(!a)return;
+ const x=Number(a.x)||0,y=Number(a.y)||0,z=Number(a.z)||0;
+ const magnitude=Math.sqrt(x*x+y*y+z*z);
+ $('signalMeter').style.width=Math.min(100,magnitude*4)+'%';
+ const now=Date.now();
+ // 시작 감도 기준. 실제 패들 장착 후 테스트를 통해 조정해야 함.
+ if(magnitude>=18 && now-lastHitAt>=350){
+  lastHitAt=now;phoneCount++;
+  $('phoneCount').textContent=phoneCount;
+  roomRef.child('players/'+role).update({connected:true,count:phoneCount,lastHitAt:now,lastSeen:firebase.database.ServerValue.TIMESTAMP});
+  if(reactionSignalAt && now>=reactionSignalAt){
+   const elapsed=now-reactionSignalAt;reactionSignalAt=0;
+   roomRef.child('reaction/'+role).set({roundId:reactionRoundId,elapsedMs:elapsed});
+  }
+ }
+}
+
+function startPC(c){
+ const id=randomRoomId();roomRef=db.ref('rooms/'+id);
+ $('roomBadge').textContent='경기방 생성 중';
+ roomRef.set({createdAt:firebase.database.ServerValue.TIMESTAMP,players:{red:{connected:false,count:0},blue:{connected:false,count:0}}}).then(()=>{
+  $('roomBadge').textContent='ROOM 준비 완료';
+  const base=c.publicURL.replace(/\/+$/,'')+'/';
+  const common='?room='+encodeURIComponent(id)+'&apiKey='+encodeURIComponent(c.apiKey)+'&databaseURL='+encodeURIComponent(c.databaseURL)+'&projectId='+encodeURIComponent(c.projectId);
+  makeQr('qrRed',base+common+'&role=red');
+  makeQr('qrBlue',base+common+'&role=blue');
+  ['red','blue'].forEach(r=>{
+   roomRef.child('players/'+r).on('value',snap=>{
+    const v=snap.val()||{};
+    $(r+'State').textContent=v.connected?'연결됨':'연결 대기';
+    $(r+'Score').textContent=Number(v.count)||0;
+   });
+   roomRef.child('reaction/'+r).on('value',snap=>{
+    const v=snap.val();if(v&&Number.isFinite(Number(v.elapsedMs)))$(r+'Reaction').textContent=(v.elapsedMs/1000).toFixed(3);
+   });
+  });
+  roomRef.child('players').onDisconnect().cancel();
+  status('클라우드 연결됨');
+  $('start10').onclick=startTenSeconds;
+  $('resetScores').onclick=()=>roomRef.child('players').update({red:{connected:true,count:0},blue:{connected:true,count:0}});
+  $('startReaction').onclick=startReaction;
+  $('clearReaction').onclick=()=>{roomRef.child('reaction').set(null);$('redReaction').textContent='--';$('blueReaction').textContent='--';$('reactionCue').textContent='대기 중'};
+  $('newRoom').onclick=()=>{if(confirm('새 경기방을 만들까요? 기존 QR은 더 이상 사용하지 마세요.'))startPC(c)};
+  $('showSetup').onclick=()=>{show('setup');$('setup').scrollIntoView({behavior:'smooth'})};
+ }).catch(err=>{status('연결 오류');alert('경기방 생성 실패: '+err.message)});
+}
+
+function startTenSeconds(){
+ if(roundActive)return;
+ roundActive=true;
+ const startR=Number($('redScore').textContent)||0,startB=Number($('blueScore').textContent)||0;
+ const endAt=Date.now()+10000;
+ $('roundResult').textContent='측정 중입니다!';
+ $('start10').disabled=true;
+ clearInterval(timerHandle);
+ timerHandle=setInterval(()=>{
+  const left=Math.max(0,endAt-Date.now());
+  $('timer').textContent=(left/1000).toFixed(1)+'초';
+  if(left<=0){
+   clearInterval(timerHandle);roundActive=false;$('start10').disabled=false;
+   const r=(Number($('redScore').textContent)||0)-startR,b=(Number($('blueScore').textContent)||0)-startB;
+   $('timer').textContent='종료';
+   $('roundResult').textContent='이번 측정 결과 · RED '+r+'회 / BLUE '+b+'회';
+  }
+ },50);
+}
+function startReaction(){
+ const wait=1800+Math.floor(Math.random()*1800),fireAt=Date.now()+wait;
+ const id=randomRoomId();reactionSignalAt=0;
+ $('redReaction').textContent='--';$('blueReaction').textContent='--';
+ $('reactionCue').textContent='준비하세요...';
+ roomRef.child('reaction').set(null);
+ roomRef.child('cue').set({id,fireAt});
+ setTimeout(()=>{$('reactionCue').textContent='지금!'},wait);
+}
+
+function showSetup(){
+ show('setup');show('guide');hide('pc');hide('phone');
+}
+function showPC(){
+ hide('setup');hide('guide');hide('phone');show('pc');
+}
+function saveSetup(){
+ const c={apiKey:$('apiKey').value.trim(),databaseURL:$('databaseURL').value.trim(),projectId:$('projectId').value.trim(),publicURL:$('publicURL').value.trim()};
+ if(Object.values(c).some(v=>!v)){alert('모든 설정값을 입력해 주세요.');return}
+ if(!/^https:\/\/.+/.test(c.publicURL)){alert('스마트폰 접속 주소는 https:// 로 시작해야 합니다.');return}
+ localStorage.setItem(CFGKEY,JSON.stringify(c));cfg=c;
+ firebaseInit(c).then(database=>{db=database;showPC();startPC(c)}).catch(err=>{alert('Firebase 연결 실패: '+err.message);status('연결 실패')});
+}
+
+if(role&&roomId){
+ cfg=configFromUrl();
+ if(!cfg.apiKey||!cfg.databaseURL||!cfg.projectId){show('phone');setPhoneStatus('QR 주소에 Firebase 설정이 없습니다. PC에서 새 QR을 만들어 주세요.')}
+ else{hide('setup');hide('guide');hide('pc');show('phone');startPhone(cfg)}
+}else{
+ showSetup();cfg=readConfig();
+ if(cfg){$('apiKey').value=cfg.apiKey||'';$('databaseURL').value=cfg.databaseURL||'';$('projectId').value=cfg.projectId||'';$('publicURL').value=cfg.publicURL||''}
+ $('saveConfig').addEventListener('click',saveSetup);
+ $('forgetConfig').addEventListener('click',()=>{localStorage.removeItem(CFGKEY);location.reload()});
+}
+})();
+</script>
+</body>
+</html>
