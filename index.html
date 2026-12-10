@@ -39,6 +39,9 @@ label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;fle
 .reaction-main h2,.ranking-panel h2{font-size:24px}
 .reaction-main .cue-display{min-height:170px;font-size:clamp(54px,7vw,88px);margin:22px auto}
 .reaction-main .bigbtn{font-size:21px;padding:18px 28px}
+.reaction-name-fields label{display:block;margin-bottom:4px;font-size:14px}
+.reaction-name-fields input{font-size:17px;padding:13px;margin:4px 0 8px}
+
 .reaction-main .team{padding:22px}
 .reaction-main .score{font-size:clamp(64px,7vw,92px)}
 .ranking-panel{padding:22px}
@@ -141,7 +144,11 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
  <div class="reaction-layout">
   <div class="reaction-main">
    <div class="card">
-    <p class="sub" style="text-align:center;font-size:16px">시작 버튼을 누른 뒤 신호가 초록색으로 바뀌면 패들을 움직이세요.</p>
+    <p class="sub" style="text-align:center;font-size:16px">먼저 선수 이름을 입력한 뒤 시작 버튼을 누르세요. 신호가 초록색으로 바뀌면 패들을 움직이세요.</p>
+    <div class="grid reaction-name-fields" style="margin:12px 0 18px">
+     <div><label for="reactionRedName" class="red">RED 선수 이름</label><input id="reactionRedName" type="text" maxlength="16" placeholder="RED 선수 이름" autocomplete="off"></div>
+     <div><label for="reactionBlueName" class="blue">BLUE 선수 이름</label><input id="reactionBlueName" type="text" maxlength="16" placeholder="BLUE 선수 이름" autocomplete="off"></div>
+    </div>
     <div id="reactionCue" class="cue-display">준비</div>
     <div class="row" style="justify-content:center"><button id="startReaction" class="bigbtn">반응 테스트 시작</button><button id="clearReaction" class="secondary">이번 기록 초기화</button></div>
     <div class="grid" style="margin-top:22px">
@@ -216,12 +223,14 @@ const params=new URLSearchParams(location.search);
 const role=params.get('role'), roomId=params.get('room');
 const CFGKEY='superkidsKickFirebaseConfigV2';
 let cfg=null, db=null, roomRef=null, timerHandle=null, roundActive=false, serverTimeOffset=0;
-let reactionSignalAt=0, reactionPerfFireAt=0, reactionRoundId=null, phoneCueAttemptNo=0, reactionArmed=false, reactionSubmitted=false;
+let reactionSignalAt=0, reactionPerfFireAt=0, reactionRoundId=null, phoneCueAttemptNo=0, phoneCuePlayerName='', reactionArmed=false, reactionSubmitted=false;
 let phoneCount=0, lastHitAt=0, motionStarted=false, sensitivity=7;
 let phoneRound={active:false,startAt:0,endAt:0,id:null};
 let selectedDuration=10, countdownHandle=null, reactionTimeout=null, pcReactionPerfFireAt=0;
 const RANK_KEY='superkidsReactionLeaderboardV1';
 let rankingData={red:[],blue:[],all:[]};
+let reactionPlayerNames={red:'',blue:''};
+const REACTION_NAMES_KEY='superkidsReactionPlayerNamesV1';
 let reactionAttemptNo=Number(localStorage.getItem('superkidsReactionAttemptNoV1'))||0;
 const seenReactionResults=new Set();
 
@@ -253,6 +262,19 @@ function makeQr(el,url){
 function setPhoneStatus(s){$('phoneConnection').textContent=s}
 
 
+function loadReactionPlayerNames(){
+ try{reactionPlayerNames=JSON.parse(localStorage.getItem(REACTION_NAMES_KEY)||'null')||{red:'',blue:''};}
+ catch(e){reactionPlayerNames={red:'',blue:''};}
+ $('reactionRedName').value=reactionPlayerNames.red||'';
+ $('reactionBlueName').value=reactionPlayerNames.blue||'';
+}
+function saveReactionPlayerNames(){
+ reactionPlayerNames={
+  red:$('reactionRedName').value.trim(),
+  blue:$('reactionBlueName').value.trim()
+ };
+ localStorage.setItem(REACTION_NAMES_KEY,JSON.stringify(reactionPlayerNames));
+}
 function loadRankings(){
  try{
   const saved=JSON.parse(localStorage.getItem(RANK_KEY)||'null');
@@ -311,7 +333,7 @@ function recordReactionResult(team,result){
  const key=team+':'+result.roundId;
  if(seenReactionResults.has(key))return;
  seenReactionResults.add(key);
- const record={role:team,name:'',elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
+ const record={role:team,name:String(result.playerName||'').trim(),elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
  rankingData[team].push(record);
  rankingData.all.push(record);
  rankingData[team].sort((a,b)=>a.elapsedMs-b.elapsedMs);
@@ -350,6 +372,7 @@ function startPhone(c){
    if(!cue||!cue.id){reactionArmed=false;reactionSignalAt=0;reactionPerfFireAt=0;return;}
    reactionRoundId=cue.id;
    phoneCueAttemptNo=Number(cue.attemptNo)||0;
+   phoneCuePlayerName=cue.names&&cue.names[role]?String(cue.names[role]).trim():'';
    reactionArmed=true;
    reactionSubmitted=false;
    reactionSignalAt=Number(cue.fireAt)||0;
@@ -402,7 +425,7 @@ function onMotion(e){
    lastHitAt=now;
    const elapsed=Math.max(0,eventPerfTime-reactionPerfFireAt);
    roomRef.child('reaction/'+role).set({
-    roundId:reactionRoundId,attemptNo:phoneCueAttemptNo,elapsedMs:elapsed,eventTimeStamp:eventPerfTime,
+    roundId:reactionRoundId,attemptNo:phoneCueAttemptNo,playerName:phoneCuePlayerName,elapsedMs:elapsed,eventTimeStamp:eventPerfTime,
     callbackTimeStamp:performance.now(),threshold,sensitivity
    });
    return;
@@ -456,6 +479,9 @@ function startPC(c){
    if(confirm('양쪽 점수를 모두 초기화할까요?'))roomRef.child('players').update({red:{connected:true,count:0},blue:{connected:true,count:0}});
   };
   loadRankings();
+  loadReactionPlayerNames();
+  $('reactionRedName').addEventListener('change',saveReactionPlayerNames);
+  $('reactionBlueName').addEventListener('change',saveReactionPlayerNames);
   $('resetRankings').onclick=()=>{
    if(!confirm('RED, BLUE, 전체 TOP 10 기록을 모두 초기화할까요?'))return;
    rankingData={red:[],blue:[],all:[]};seenReactionResults.clear();
@@ -549,6 +575,8 @@ function startReaction(){
  if(reactionTimeout)cancelAnimationFrame(reactionTimeout);
  const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+serverTimeOffset+wait;
  const id=randomRoomId();
+ saveReactionPlayerNames();
+ const roundNames={red:reactionPlayerNames.red,blue:reactionPlayerNames.blue};
  reactionAttemptNo++;
  localStorage.setItem('superkidsReactionAttemptNoV1',String(reactionAttemptNo));
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
@@ -559,7 +587,7 @@ function startReaction(){
  pcReactionPerfFireAt=performance.now()+(fireAt-(Date.now()+serverTimeOffset));
  Promise.all([
   roomRef.child('reaction').set(null),
-  roomRef.child('cue').set({id,fireAt,attemptNo:reactionAttemptNo})
+  roomRef.child('cue').set({id,fireAt,attemptNo:reactionAttemptNo,names:roundNames})
  ]).then(()=>{
   const showGoAtDeadline=()=>{
    const remaining=pcReactionPerfFireAt-performance.now();
