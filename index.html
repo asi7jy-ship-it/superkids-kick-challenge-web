@@ -63,6 +63,8 @@ label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;fle
 .rank-role{font-size:11px;font-weight:900;margin-left:0}
 .rank-role-red{color:#dc2626}
 .rank-role-blue{color:#2563eb}
+.rank-name-red{color:#dc2626}
+.rank-name-blue{color:#2563eb}
 
 .rank-measurement{font-size:11px;color:#64748b;font-weight:700}
 
@@ -274,19 +276,13 @@ function renderRankList(id,items){
   const li=document.createElement('li');
   const no=document.createElement('span');no.className='rank-no';no.textContent=String(index+1).padStart(2,'0');
   const role=document.createElement('span');role.className='rank-person';
-  const name=document.createElement('button');name.type='button';name.className='rank-name-edit';
-  name.textContent=item.name||((item.role||'').toUpperCase());
+  const name=document.createElement('button');name.type='button';
+  const isCustomName=!!(item.name && item.name!=='RED' && item.name!=='BLUE');
+  name.className='rank-name-edit'+(id==='allRankList'?(item.role==='red'?' rank-name-red':' rank-name-blue'):'');
+  name.textContent=isCustomName?item.name:(Number(item.attemptNo)>0?item.attemptNo+'번':'순서 미상');
   name.title='클릭해서 이름 변경';
   name.addEventListener('click',()=>editRankingName(item));
   role.appendChild(name);
-  const measurement=document.createElement('small');measurement.className='rank-measurement';
-  measurement.textContent=Number(item.attemptNo)>0?item.attemptNo+'번':'순서 미상';
-  role.appendChild(measurement);
-  if(id==='allRankList'){
-   const tag=document.createElement('small');tag.className='rank-role '+((item.role||'')==='red'?'rank-role-red':'rank-role-blue');
-   tag.textContent=(item.role||'').toUpperCase();
-   role.appendChild(tag);
-  }
   const time=document.createElement('strong');time.className='rank-time';time.textContent=(item.elapsedMs/1000).toFixed(3)+'초';
   li.append(no,role,time);list.appendChild(li);
  });
@@ -298,11 +294,11 @@ function renderRankings(){
  renderRankList('allRankList',rankingData.all);
 }
 function editRankingName(item){
- const current=item.name||((item.role||'').toUpperCase());
- const entered=prompt('이 기록에 표시할 이름을 입력하세요.',current);
+ const savedName=item.name && item.name!=='RED' && item.name!=='BLUE' ? item.name : '';
+ const current=savedName || (Number(item.attemptNo)>0?item.attemptNo+'번':'');
+ const entered=prompt('표시할 이름을 입력하세요. 취소하거나 입력값을 비우면 순번으로 표시됩니다.',current);
  if(entered===null)return;
  const name=entered.trim();
- if(!name){alert('이름을 입력해 주세요.');return;}
  [rankingData.red,rankingData.blue,rankingData.all].forEach(list=>{
   list.forEach(record=>{
    if(record.role===item.role && record.roundId===item.roundId)record.name=name;
@@ -315,7 +311,7 @@ function recordReactionResult(team,result){
  const key=team+':'+result.roundId;
  if(seenReactionResults.has(key))return;
  seenReactionResults.add(key);
- const record={role:team,name:team.toUpperCase(),elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
+ const record={role:team,name:'',elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
  rankingData[team].push(record);
  rankingData.all.push(record);
  rankingData[team].sort((a,b)=>a.elapsedMs-b.elapsedMs);
