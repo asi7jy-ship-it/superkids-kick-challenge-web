@@ -114,10 +114,10 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 <div id="phoneCount" class="score">0</div><div class="sub">감지된 발차기</div>
 <div class="meter" style="margin:18px 0"><i id="signalMeter"></i></div>
 <div class="card" style="margin:14px 0;padding:14px;text-align:left">
- <label for="sensitivity">센서 감도 <strong id="sensitivityValue">7</strong> / 10</label>
+ <label for="sensitivity">감지 강도 <strong id="sensitivityValue">7</strong> / 10</label>
  <input id="sensitivity" type="range" min="3" max="10" step="1" value="7" style="padding:0;margin:12px 0">
- <div class="row" style="justify-content:space-between"><span class="sub">3 · 둔감</span><span class="sub">10 · 민감</span></div>
- <p class="sub" style="margin:6px 0 0">감도를 높이면 약한 발차기도 잘 감지하지만, 패들 흔들림이 발차기로 잡힐 수 있습니다.</p>
+ <div class="row" style="justify-content:space-between"><span class="sub">3 · 약한 발차기도 감지</span><span class="sub">10 · 강하게 차야 감지</span></div>
+ <p class="sub" style="margin:6px 0 0">숫자가 낮을수록 약한 움직임에도 반응합니다. 숫자를 높이면 더 강한 발차기만 감지합니다.</p>
 </div>
 <button id="enableMotion" class="bigbtn">센서 시작</button>
 <p id="sensorState" class="sub">버튼을 눌러 센서 권한을 허용하세요.</p>
@@ -254,8 +254,9 @@ function onMotion(e){
  $('signalMeter').style.width=Math.min(100,magnitude*4)+'%';
  const now=Date.now();
 
- // 감도 3은 둔감, 10은 민감. 기본 7은 이전 기준(약 13m/s²)에 대응.
- const threshold=20-sensitivity;
+ // 숫자가 낮을수록 민감: 3은 약한 발차기, 10은 강한 발차기만 감지.
+ // 기기별 편차를 고려해 3~10 범위에서 감지 임계값을 단계적으로 올립니다.
+ const threshold=7+(sensitivity-3)*2;
 
  // 반응속도는 스피드 측정 타이머와 별도로 감지한다.
  if(reactionArmed && !reactionSubmitted && reactionSignalAt>0 && now>=reactionSignalAt && magnitude>=threshold && now-lastHitAt>=180){
@@ -324,40 +325,63 @@ function startPC(c){
 function startTenSeconds(){
  if(roundActive)return;
  roundActive=true;
- const duration=selectedDuration*1000;
- const startR=Number($('redScore').textContent)||0,startB=Number($('blueScore').textContent)||0;
+ const duration=Math.max(10,Math.min(30,selectedDuration))*1000;
+ const startR=Number($('redScore').textContent)||0;
+ const startB=Number($('blueScore').textContent)||0;
  const roundId=randomRoomId();
  const startButton=$('start10');
  startButton.disabled=true;
  $('roundResult').textContent='곧 측정이 시작됩니다.';
  $('timer').textContent='3';
  let countdown=3;
- clearInterval(timerHandle);
+ if(timerHandle)clearTimeout(timerHandle);
  if(countdownHandle)clearInterval(countdownHandle);
+
  countdownHandle=setInterval(()=>{
   countdown--;
-  if(countdown>0){$('timer').textContent=String(countdown);return;}
+  if(countdown>0){
+   $('timer').textContent=String(countdown);
+   return;
+  }
   clearInterval(countdownHandle);
-  const startAt=Date.now()+250, endAt=startAt+duration;
+  countdownHandle=null;
+
+  // 시작/종료 시각을 절대 시각으로 고정해 0.9초에서 멈추는 현상을 방지합니다.
+  const startAt=Date.now()+100;
+  const endAt=startAt+duration;
   $('timer').textContent='시작!';
   $('roundResult').textContent=selectedDuration+'초 측정 중입니다!';
-  // 시작 시각을 미래로 전달하여 두 센서가 같은 타이밍에 카운트하도록 함
-  roomRef.child('round').set({id:roundId,active:true,startAt,endAt,durationMs:duration}).catch(err=>{
-   roundActive=false;startButton.disabled=false;
+
+  roomRef.child('round').set({
+   id:roundId,active:true,startAt:startAt,endAt:endAt,durationMs:duration
+  }).catch(err=>{
+   roundActive=false;
+   startButton.disabled=false;
    $('roundResult').textContent='측정 시작 실패: '+err.message;
   });
-  timerHandle=setInterval(()=>{
-   const now=Date.now();
-   const left=Math.max(0,endAt-now);
-   $('timer').textContent=(left/1000).toFixed(1)+'초';
-   if(now>=endAt){
+
+  const updateClock=()=>{
+   const remaining=endAt-Date.now();
+   if(remaining<=0){
     $('timer').textContent='0.0초';
-    clearInterval(timerHandle);roundActive=false;startButton.disabled=false;
-    roomRef.child('round').update({active:false,endedAt:endAt});
-    const r=(Number($('redScore').textContent)||0)-startR,b=(Number($('blueScore').textContent)||0)-startB;
-    $('roundResult').textContent='측정 종료 · RED '+r+'회 / BLUE '+b+'회';
+    clearTimeout(timerHandle);
+    timerHandle=null;
+    roundActive=false;
+    startButton.disabled=false;
+    // 센서의 종료 판정과 점수판 종료 판정을 같은 endAt으로 맞춥니다.
+    roomRef.child('round').update({active:false,endedAt:endAt}).catch(err=>{
+     $('roundResult').textContent='종료 기록 저장 실패: '+err.message;
+    });
+    const redNow=Number($('redScore').textContent)||0;
+    const blueNow=Number($('blueScore').textContent)||0;
+    $('roundResult').textContent='측정 종료 · RED '+(redNow-startR)+'회 / BLUE '+(blueNow-startB)+'회';
+    return;
    }
-  },50);
+   $('timer').textContent=(remaining/1000).toFixed(1)+'초';
+   // 남은 시간이 짧아져도 0.0초까지 계속 갱신합니다.
+   timerHandle=setTimeout(updateClock,Math.min(40,remaining));
+  };
+  timerHandle=setTimeout(updateClock,Math.max(0,startAt-Date.now()));
  },1000);
 }
 function startReaction(){
