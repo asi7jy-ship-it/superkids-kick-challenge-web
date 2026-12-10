@@ -58,6 +58,12 @@ label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;fle
 .rank-list li.empty{display:block;color:#94a3b8;text-align:center}
 .rank-list .rank-no{font-weight:800;color:#64748b}
 .rank-person{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rank-name-edit{padding:0;border:0;background:transparent;color:#172033;font:inherit;font-weight:800;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.rank-name-edit:hover{text-decoration:underline}
+.rank-role{font-size:11px;font-weight:900;margin-left:0}
+.rank-role-red{color:#dc2626}
+.rank-role-blue{color:#2563eb}
+
 .rank-measurement{font-size:11px;color:#64748b;font-weight:700}
 
 .rank-list .rank-role{font-size:11px;color:#64748b;margin-left:6px}
@@ -214,7 +220,7 @@ let phoneRound={active:false,startAt:0,endAt:0,id:null};
 let selectedDuration=10, countdownHandle=null, reactionTimeout=null, pcReactionPerfFireAt=0;
 const RANK_KEY='superkidsReactionLeaderboardV1';
 let rankingData={red:[],blue:[],all:[]};
-let reactionAttemptNo=0;
+let reactionAttemptNo=Number(localStorage.getItem('superkidsReactionAttemptNoV1'))||0;
 const seenReactionResults=new Set();
 
 function show(id){$(id).classList.remove('hidden')}
@@ -268,11 +274,17 @@ function renderRankList(id,items){
   const li=document.createElement('li');
   const no=document.createElement('span');no.className='rank-no';no.textContent=String(index+1).padStart(2,'0');
   const role=document.createElement('span');role.className='rank-person';
+  const name=document.createElement('button');name.type='button';name.className='rank-name-edit';
+  name.textContent=item.name||((item.role||'').toUpperCase());
+  name.title='클릭해서 이름 변경';
+  name.addEventListener('click',()=>editRankingName(item));
+  role.appendChild(name);
   const measurement=document.createElement('small');measurement.className='rank-measurement';
-  measurement.textContent='측정 '+(Number(item.attemptNo)>0?item.attemptNo+'회차':'순서 미상');
+  measurement.textContent=Number(item.attemptNo)>0?item.attemptNo+'번':'순서 미상';
   role.appendChild(measurement);
   if(id==='allRankList'){
-   const tag=document.createElement('small');tag.className='rank-role';tag.textContent=(item.role||'').toUpperCase();
+   const tag=document.createElement('small');tag.className='rank-role '+((item.role||'')==='red'?'rank-role-red':'rank-role-blue');
+   tag.textContent=(item.role||'').toUpperCase();
    role.appendChild(tag);
   }
   const time=document.createElement('strong');time.className='rank-time';time.textContent=(item.elapsedMs/1000).toFixed(3)+'초';
@@ -285,12 +297,25 @@ function renderRankings(){
  renderRankList('blueRankList',rankingData.blue);
  renderRankList('allRankList',rankingData.all);
 }
+function editRankingName(item){
+ const current=item.name||((item.role||'').toUpperCase());
+ const entered=prompt('이 기록에 표시할 이름을 입력하세요.',current);
+ if(entered===null)return;
+ const name=entered.trim();
+ if(!name){alert('이름을 입력해 주세요.');return;}
+ [rankingData.red,rankingData.blue,rankingData.all].forEach(list=>{
+  list.forEach(record=>{
+   if(record.role===item.role && record.roundId===item.roundId)record.name=name;
+  });
+ });
+ saveRankings();
+}
 function recordReactionResult(team,result){
  if(!result||!result.roundId||!Number.isFinite(Number(result.elapsedMs))||Number(result.elapsedMs)<=0)return;
  const key=team+':'+result.roundId;
  if(seenReactionResults.has(key))return;
  seenReactionResults.add(key);
- const record={role:team,elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
+ const record={role:team,name:team.toUpperCase(),elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
  rankingData[team].push(record);
  rankingData.all.push(record);
  rankingData[team].sort((a,b)=>a.elapsedMs-b.elapsedMs);
@@ -438,7 +463,10 @@ function startPC(c){
   $('resetRankings').onclick=()=>{
    if(!confirm('RED, BLUE, 전체 TOP 10 기록을 모두 초기화할까요?'))return;
    rankingData={red:[],blue:[],all:[]};seenReactionResults.clear();
-   localStorage.removeItem(RANK_KEY);renderRankings();
+   reactionAttemptNo=0;
+   localStorage.removeItem(RANK_KEY);
+   localStorage.removeItem('superkidsReactionAttemptNoV1');
+   renderRankings();
   };
   $('startReaction').onclick=startReaction;
   $('clearReaction').onclick=()=>{
@@ -526,6 +554,7 @@ function startReaction(){
  const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+serverTimeOffset+wait;
  const id=randomRoomId();
  reactionAttemptNo++;
+ localStorage.setItem('superkidsReactionAttemptNoV1',String(reactionAttemptNo));
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
  $('reactionCue').textContent='준비하세요!';
  $('reactionCue').classList.remove('go');
