@@ -159,7 +159,7 @@ const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const role=params.get('role'), roomId=params.get('room');
 const CFGKEY='superkidsKickFirebaseConfigV2';
-let cfg=null, db=null, roomRef=null, timerHandle=null, roundActive=false;
+let cfg=null, db=null, roomRef=null, timerHandle=null, roundActive=false, serverTimeOffset=0;
 let reactionSignalAt=0, reactionRoundId=null, reactionArmed=false, reactionSubmitted=false;
 let phoneCount=0, lastHitAt=0, motionStarted=false, sensitivity=7;
 let phoneRound={active:false,startAt:0,endAt:0,id:null};
@@ -176,7 +176,7 @@ function randomRoomId(){
 function firebaseInit(c){
  if(!window.firebase)throw new Error('Firebase 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
  if(!firebase.apps.length)firebase.initializeApp({apiKey:c.apiKey,databaseURL:c.databaseURL,projectId:c.projectId});
- return firebase.auth().signInAnonymously().then(()=>firebase.database());
+ return firebase.auth().signInAnonymously().then(()=>{ const database=firebase.database(); database.ref('.info/serverTimeOffset').on('value',snap=>{serverTimeOffset=Number(snap.val())||0;}); return database; });
 }
 function configFromUrl(){
  return {apiKey:params.get('apiKey'),databaseURL:params.get('databaseURL'),projectId:params.get('projectId')};
@@ -252,7 +252,7 @@ function onMotion(e){
  const x=Number(a.x)||0,y=Number(a.y)||0,z=Number(a.z)||0;
  const magnitude=Math.sqrt(x*x+y*y+z*z);
  $('signalMeter').style.width=Math.min(100,magnitude*4)+'%';
- const now=Date.now();
+ const now=Date.now()+serverTimeOffset;
 
  // 숫자가 낮을수록 민감: 3은 약한 발차기, 10은 강한 발차기만 감지.
  // 3은 아주 약한 움직임(약 1.5m/s²)부터, 10은 더 큰 움직임(약 8.5m/s²)부터 감지합니다.
@@ -346,9 +346,9 @@ function startTenSeconds(){
   clearInterval(countdownHandle);
   countdownHandle=null;
 
-  const startAt=Date.now()+150;
+  const startAt=Date.now()+serverTimeOffset+150;
   const endAt=startAt+duration;
-  const perfStart=performance.now()+(startAt-Date.now());
+  const perfStart=performance.now()+(startAt-(Date.now()+serverTimeOffset));
   const perfEnd=perfStart+duration;
   $('timer').textContent='시작!';
   $('roundResult').textContent=selectedDuration+'초 측정 중입니다!';
@@ -389,7 +389,7 @@ function startTenSeconds(){
 }
 function startReaction(){
  if(reactionTimeout)clearTimeout(reactionTimeout);
- const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+wait;
+ const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+serverTimeOffset+wait;
  const id=randomRoomId();
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
  $('reactionCue').textContent='준비하세요!';
