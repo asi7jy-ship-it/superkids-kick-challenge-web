@@ -24,6 +24,15 @@ label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;fle
 .good{background:#ecfdf5;color:#166534;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
 .mutedline{border-top:1px solid #e2e8f0;margin:14px 0}
 .mobile{max-width:560px;margin:4vh auto;text-align:center}.mobile .card{padding:22px}
+.mode-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.mode-choice{padding:20px 14px;border:2px solid #dbe3ef;border-radius:16px;background:#fff;color:#172033;text-align:center;cursor:pointer}
+.mode-choice strong{display:block;font-size:20px;margin-bottom:6px}.mode-choice span{font-size:13px;color:#64748b}
+.mode-choice:focus,.mode-choice:hover{border-color:#64748b}
+.duration-picks{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.duration-picks button{min-width:82px}.duration-picks button.selected{background:#2563eb;color:#fff}
+.cue-display{margin:18px auto;padding:22px 12px;border-radius:16px;text-align:center;font-size:clamp(32px,7vw,58px);font-weight:900;letter-spacing:1px;background:#fee2e2;color:#b91c1c;min-height:94px;display:flex;align-items:center;justify-content:center}
+.cue-display.go{background:#dcfce7;color:#15803d}
+@media(max-width:620px){.mode-pick{grid-template-columns:1fr}}
 .meter{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#16a34a}
 ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;background:#f1f5f9;padding:10px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
 @media(max-width:620px){body{padding:10px}.grid{grid-template-columns:1fr}.qr{min-height:180px}}
@@ -49,31 +58,54 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 </section>
 
 <section id="pc" class="hidden">
-<div class="card">
-<div class="row" style="justify-content:space-between"><div><h2>스마트폰 연결</h2><p class="sub">각 선수의 스마트폰으로 자기 색상의 QR코드를 촬영하세요.</p></div><span id="roomBadge" class="status"></span></div>
-<div class="grid">
-<div class="team"><h2 class="red">RED</h2><div id="qrRed" class="qr"></div><div id="redState" class="sub">연결 대기</div></div>
-<div class="team"><h2 class="blue">BLUE</h2><div id="qrBlue" class="qr"></div><div id="blueState" class="sub">연결 대기</div></div>
+<div id="homeScreen">
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><div><h2>스마트폰 연결</h2><p class="sub">각 선수의 스마트폰으로 자기 색상의 QR코드를 촬영하세요.</p></div><span id="roomBadge" class="status"></span></div>
+  <div class="grid">
+   <div class="team"><h2 class="red">RED</h2><div id="qrRed" class="qr"></div><div id="redState" class="sub">연결 대기</div></div>
+   <div class="team"><h2 class="blue">BLUE</h2><div id="qrBlue" class="qr"></div><div id="blueState" class="sub">연결 대기</div></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>측정 모드를 선택하세요</h2>
+  <div class="mode-pick">
+   <button id="chooseSpeed" class="mode-choice"><strong>🥋 스피드 발차기</strong><span>정해진 시간 동안 발차기 횟수 측정</span></button>
+   <button id="chooseReaction" class="mode-choice"><strong>⚡ 반응속도 측정</strong><span>시작 신호에 반응하는 속도 측정</span></button>
+  </div>
+ </div>
+ <div class="card"><h2>측정 안내</h2><p class="sub">휴대폰은 패들 뒷면 중앙에 단단히 고정하세요. 감지 민감도는 실제 패들에서 충분히 시험한 뒤 조정하세요.</p><div class="row"><button id="newRoom" class="secondary">새 경기방 만들기</button><button id="showSetup" class="secondary">연결 설정 변경</button></div></div>
 </div>
+
+<div id="speedScreen" class="hidden">
+ <div class="row" style="justify-content:space-between;margin:8px 0 14px"><h2>스피드 발차기</h2><button class="secondary backHome">처음 화면</button></div>
+ <div class="card">
+  <h2>측정 시간 선택</h2>
+  <div class="duration-picks">
+   <button class="duration-btn selected" data-seconds="10">10초</button>
+   <button class="duration-btn" data-seconds="20">20초</button>
+   <button class="duration-btn" data-seconds="30">30초</button>
+  </div>
+  <div class="grid">
+   <div class="team"><b class="red">RED</b><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
+   <div class="team"><b class="blue">BLUE</b><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
+  </div>
+  <div class="row" style="justify-content:center;margin-top:16px"><button id="start10" class="bigbtn">측정 시작</button><button id="resetScores" class="secondary">점수 초기화</button></div>
+  <div id="timer" class="bigtime">준비</div><p id="roundResult" class="sub" style="text-align:center">측정 시간을 선택하고 시작하세요.</p>
+ </div>
 </div>
-<div class="card">
-<h2>10초 발차기 측정</h2>
-<div class="grid">
-<div class="team"><b class="red">RED</b><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
-<div class="team"><b class="blue">BLUE</b><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
+
+<div id="reactionScreen" class="hidden">
+ <div class="row" style="justify-content:space-between;margin:8px 0 14px"><h2>반응속도 측정</h2><button class="secondary backHome">처음 화면</button></div>
+ <div class="card">
+  <p class="sub" style="text-align:center">시작 버튼을 누른 뒤 신호가 초록색으로 바뀌면 패들을 움직이세요.</p>
+  <div id="reactionCue" class="cue-display">준비</div>
+  <div class="row" style="justify-content:center"><button id="startReaction" class="bigbtn">반응 테스트 시작</button><button id="clearReaction" class="secondary">기록 초기화</button></div>
+  <div class="grid" style="margin-top:16px">
+   <div class="team"><b class="red">RED</b><div id="redReaction" class="score red" style="font-size:42px">--</div><span class="sub">초</span></div>
+   <div class="team"><b class="blue">BLUE</b><div id="blueReaction" class="score blue" style="font-size:42px">--</div><span class="sub">초</span></div>
+  </div>
+ </div>
 </div>
-<div class="row" style="justify-content:center;margin-top:16px"><button id="start10" class="bigbtn">10초 측정 시작</button><button id="resetScores" class="secondary">점수 초기화</button></div>
-<div id="timer" class="bigtime">준비</div><p id="roundResult" class="sub" style="text-align:center">두 스마트폰이 연결되면 측정을 시작하세요.</p>
-</div>
-<div class="card">
-<h2>반응속도 측정</h2><p class="sub">무작위 대기 후 화면에 '지금!' 신호가 나타나면 패들을 한 번 빠르게 움직이세요.</p>
-<div class="row" style="justify-content:center"><button id="startReaction" class="bigbtn">반응 테스트 시작</button><button id="clearReaction" class="secondary">기록 초기화</button></div>
-<div class="grid" style="margin-top:12px">
-<div class="team"><b class="red">RED</b><div id="redReaction" class="score red" style="font-size:42px">--</div><span class="sub">초</span></div>
-<div class="team"><b class="blue">BLUE</b><div id="blueReaction" class="score blue" style="font-size:42px">--</div><span class="sub">초</span></div>
-</div><p id="reactionCue" class="sub" style="text-align:center">대기 중</p>
-</div>
-<div class="card"><h2>측정 안내</h2><p class="sub">휴대폰은 패들 뒷면 중앙에 단단히 고정하세요. 감지 민감도는 초기값이며 실제 패들에서 충분히 시험한 뒤 조정해야 합니다.</p><div class="row"><button id="newRoom" class="secondary">새 경기방 만들기</button><button id="showSetup" class="secondary">연결 설정 변경</button></div></div>
 </section>
 
 <section id="phone" class="mobile hidden">
@@ -123,6 +155,8 @@ const role=params.get('role'), roomId=params.get('room');
 const CFGKEY='superkidsKickFirebaseConfigV2';
 let cfg=null, db=null, roomRef=null, timerHandle=null, roundActive=false;
 let reactionSignalAt=0, reactionRoundId=null, phoneCount=0, lastHitAt=0, motionStarted=false;
+let phoneRound={active:false,startAt:0,endAt:0,id:null};
+let selectedDuration=10, countdownHandle=null, reactionTimeout=null;
 
 function show(id){$(id).classList.remove('hidden')}
 function hide(id){$(id).classList.add('hidden')}
@@ -167,6 +201,11 @@ function startPhone(c){
    const wait=Math.max(0,Number(cue.fireAt)-Date.now());
    setTimeout(()=>{if(reactionRoundId===cue.id)reactionSignalAt=Date.now();},wait);
   });
+  // PC가 시작한 10초 측정 구간만 스마트폰 센서가 점수를 올리도록 동기화
+  roomRef.child('round').on('value',snap=>{
+   const v=snap.val()||{};
+   phoneRound={active:!!v.active,startAt:Number(v.startAt)||0,endAt:Number(v.endAt)||0,id:v.id||null};
+  });
   $('enableMotion').onclick=enableSensor;
  }).catch(err=>setPhoneStatus('연결 실패: '+err.message));
 }
@@ -191,8 +230,12 @@ function onMotion(e){
  const magnitude=Math.sqrt(x*x+y*y+z*z);
  $('signalMeter').style.width=Math.min(100,magnitude*4)+'%';
  const now=Date.now();
- // 시작 감도 기준. 실제 패들 장착 후 테스트를 통해 조정해야 함.
- if(magnitude>=18 && now-lastHitAt>=350){
+ // 측정 중이 아니거나 10초 구간이 끝났으면 점수는 절대 올리지 않음
+ const inRound=phoneRound.active && now>=phoneRound.startAt && now<=phoneRound.endAt;
+ if(!inRound)return;
+ // 약한 발차기 누락을 줄이기 위해 초기 감도를 완화하고 재감지 대기시간을 단축
+ // 약한 타격 감지는 개선되지만 패들 흔들림 오감지가 생기면 기준을 다시 올립니다.
+ if(magnitude>=13.5 && now-lastHitAt>=280){
   lastHitAt=now;phoneCount++;
   $('phoneCount').textContent=phoneCount;
   roomRef.child('players/'+role).update({connected:true,count:phoneCount,lastHitAt:now,lastSeen:firebase.database.ServerValue.TIMESTAMP});
@@ -206,7 +249,7 @@ function onMotion(e){
 function startPC(c){
  const id=randomRoomId();roomRef=db.ref('rooms/'+id);
  $('roomBadge').textContent='경기방 생성 중';
- roomRef.set({createdAt:firebase.database.ServerValue.TIMESTAMP,players:{red:{connected:false,count:0},blue:{connected:false,count:0}}}).then(()=>{
+ roomRef.set({createdAt:firebase.database.ServerValue.TIMESTAMP,round:{active:false},players:{red:{connected:false,count:0},blue:{connected:false,count:0}}}).then(()=>{
   $('roomBadge').textContent='ROOM 준비 완료';
   const base=c.publicURL.replace(/\/+$/,'')+'/';
   const common='?room='+encodeURIComponent(id)+'&apiKey='+encodeURIComponent(c.apiKey)+'&databaseURL='+encodeURIComponent(c.databaseURL)+'&projectId='+encodeURIComponent(c.projectId);
@@ -225,10 +268,25 @@ function startPC(c){
   roomRef.child('players').onDisconnect().cancel();
   status('클라우드 연결됨');
   $('start10').onclick=startTenSeconds;
-  $('resetScores').onclick=()=>roomRef.child('players').update({red:{connected:true,count:0},blue:{connected:true,count:0}});
+  document.querySelectorAll('.duration-btn').forEach(btn=>btn.onclick=()=>{
+   if(roundActive)return;
+   selectedDuration=Number(btn.dataset.seconds)||10;
+   document.querySelectorAll('.duration-btn').forEach(b=>b.classList.toggle('selected',b===btn));
+  });
+  $('resetScores').onclick=()=>{
+   if(roundActive){alert('측정이 끝난 뒤 점수를 초기화해 주세요.');return}
+   if(confirm('양쪽 점수를 모두 초기화할까요?'))roomRef.child('players').update({red:{connected:true,count:0},blue:{connected:true,count:0}});
+  };
   $('startReaction').onclick=startReaction;
-  $('clearReaction').onclick=()=>{roomRef.child('reaction').set(null);$('redReaction').textContent='--';$('blueReaction').textContent='--';$('reactionCue').textContent='대기 중'};
-  $('newRoom').onclick=()=>{if(confirm('새 경기방을 만들까요? 기존 QR은 더 이상 사용하지 마세요.'))startPC(c)};
+  $('clearReaction').onclick=()=>{
+   if(reactionTimeout)clearTimeout(reactionTimeout);
+   roomRef.child('reaction').set(null);$('redReaction').textContent='--';$('blueReaction').textContent='--';
+   $('reactionCue').textContent='준비';$('reactionCue').classList.remove('go');
+  };
+  $('chooseSpeed').onclick=()=>showMode('speed');
+  $('chooseReaction').onclick=()=>showMode('reaction');
+  document.querySelectorAll('.backHome').forEach(btn=>btn.onclick=showHome);
+  $('newRoom').onclick=()=>{if(roundActive){alert('측정이 끝난 뒤 새 경기방을 만들어 주세요.');return}if(confirm('새 경기방을 만들까요? 기존 QR은 더 이상 사용하지 마세요.'))startPC(c)};
   $('showSetup').onclick=()=>{show('setup');$('setup').scrollIntoView({behavior:'smooth'})};
  }).catch(err=>{status('연결 오류');alert('경기방 생성 실패: '+err.message)});
 }
@@ -236,37 +294,70 @@ function startPC(c){
 function startTenSeconds(){
  if(roundActive)return;
  roundActive=true;
+ const duration=selectedDuration*1000;
  const startR=Number($('redScore').textContent)||0,startB=Number($('blueScore').textContent)||0;
- const endAt=Date.now()+10000;
- $('roundResult').textContent='측정 중입니다!';
- $('start10').disabled=true;
+ const roundId=randomRoomId();
+ const startButton=$('start10');
+ startButton.disabled=true;
+ $('roundResult').textContent='곧 측정이 시작됩니다.';
+ $('timer').textContent='3';
+ let countdown=3;
  clearInterval(timerHandle);
- timerHandle=setInterval(()=>{
-  const left=Math.max(0,endAt-Date.now());
-  $('timer').textContent=(left/1000).toFixed(1)+'초';
-  if(left<=0){
-   clearInterval(timerHandle);roundActive=false;$('start10').disabled=false;
-   const r=(Number($('redScore').textContent)||0)-startR,b=(Number($('blueScore').textContent)||0)-startB;
-   $('timer').textContent='종료';
-   $('roundResult').textContent='이번 측정 결과 · RED '+r+'회 / BLUE '+b+'회';
-  }
- },50);
+ if(countdownHandle)clearInterval(countdownHandle);
+ countdownHandle=setInterval(()=>{
+  countdown--;
+  if(countdown>0){$('timer').textContent=String(countdown);return;}
+  clearInterval(countdownHandle);
+  const startAt=Date.now()+250, endAt=startAt+duration;
+  $('timer').textContent='시작!';
+  $('roundResult').textContent=selectedDuration+'초 측정 중입니다!';
+  // 시작 시각을 미래로 전달하여 두 센서가 같은 타이밍에 카운트하도록 함
+  roomRef.child('round').set({id:roundId,active:true,startAt,endAt,durationMs:duration}).catch(err=>{
+   roundActive=false;startButton.disabled=false;
+   $('roundResult').textContent='측정 시작 실패: '+err.message;
+  });
+  timerHandle=setInterval(()=>{
+   const left=Math.max(0,endAt-Date.now());
+   $('timer').textContent=(left/1000).toFixed(1)+'초';
+   if(left<=0){
+    clearInterval(timerHandle);roundActive=false;startButton.disabled=false;
+    roomRef.child('round').update({active:false,endedAt:Date.now()});
+    const r=(Number($('redScore').textContent)||0)-startR,b=(Number($('blueScore').textContent)||0)-startB;
+    $('timer').textContent='종료';
+    $('roundResult').textContent='이번 측정 결과 · RED '+r+'회 / BLUE '+b+'회';
+   }
+  },50);
+ },1000);
 }
 function startReaction(){
- const wait=1800+Math.floor(Math.random()*1800),fireAt=Date.now()+wait;
+ if(reactionTimeout)clearTimeout(reactionTimeout);
+ const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+wait;
  const id=randomRoomId();reactionSignalAt=0;
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
- $('reactionCue').textContent='준비하세요...';
+ $('reactionCue').textContent='준비하세요!';
+ $('reactionCue').classList.remove('go');
+ $('startReaction').disabled=true;
  roomRef.child('reaction').set(null);
  roomRef.child('cue').set({id,fireAt});
- setTimeout(()=>{$('reactionCue').textContent='지금!'},wait);
+ reactionTimeout=setTimeout(()=>{
+  $('reactionCue').textContent='시작!';
+  $('reactionCue').classList.add('go');
+  $('startReaction').disabled=false;
+ },wait);
 }
-
+function showHome(){
+ show('homeScreen');hide('speedScreen');hide('reactionScreen');
+}
+function showMode(mode){
+ hide('homeScreen');
+ if(mode==='speed'){show('speedScreen');hide('reactionScreen')}
+ else{hide('speedScreen');show('reactionScreen')}
+}
 function showSetup(){
  show('setup');show('guide');hide('pc');hide('phone');
 }
 function showPC(){
- hide('setup');hide('guide');hide('phone');show('pc');
+ hide('setup');hide('guide');hide('phone');show('pc');showHome();
 }
 function saveSetup(){
  const c={apiKey:$('apiKey').value.trim(),databaseURL:$('databaseURL').value.trim(),projectId:$('projectId').value.trim(),publicURL:$('publicURL').value.trim()};
