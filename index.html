@@ -262,7 +262,7 @@ function onMotion(e){
  // Higher sensitivity lowers the threshold; lower sensitivity raises it.
  const threshold=24-(sensitivity-3)*1.5;
  const now=Date.now()+serverTimeOffset;
- const hit=magnitude>=threshold && now-lastHitAt>=350;
+ const hit=magnitude>=threshold && now-lastHitAt>=200;
 
  // Reaction mode uses the same original sensor threshold.
  if(hit && reactionArmed && !reactionSubmitted && reactionSignalAt>0 && now>=reactionSignalAt){
