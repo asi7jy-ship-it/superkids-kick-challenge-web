@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>슈퍼키즈 킥 챌린지</title>
+<title>슈퍼키즈 킥 챌린지 v3.0</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#172033;background:#f3f5f9}
-*{box-sizing:border-box}body{margin:0;padding:16px}.wrap{max-width:980px;margin:auto}
+*{box-sizing:border-box}body{margin:0;padding:16px}.wrap{max-width:1440px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
 h1{font-size:clamp(24px,4vw,34px);margin:0}h2{font-size:20px;margin:0 0 12px}.sub{color:#64748b;font-size:14px;line-height:1.55}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 16px #0f172a08}
@@ -32,6 +32,31 @@ label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;fle
 .duration-picks button{min-width:82px}.duration-picks button.selected{background:#2563eb;color:#fff}
 .cue-display{margin:18px auto;padding:22px 12px;border-radius:16px;text-align:center;font-size:clamp(32px,7vw,58px);font-weight:900;letter-spacing:1px;background:#fee2e2;color:#b91c1c;min-height:94px;display:flex;align-items:center;justify-content:center}
 .cue-display.go{background:#dcfce7;color:#15803d}
+
+.reaction-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,.9fr);gap:18px;align-items:start}
+.reaction-main .card,.ranking-panel{margin:0}
+.reaction-main .card{padding:28px}
+.reaction-main h2,.ranking-panel h2{font-size:24px}
+.reaction-main .cue-display{min-height:170px;font-size:clamp(54px,7vw,88px);margin:22px auto}
+.reaction-main .bigbtn{font-size:21px;padding:18px 28px}
+.reaction-main .team{padding:22px}
+.reaction-main .score{font-size:clamp(64px,7vw,92px)}
+.ranking-panel{padding:22px}
+.ranking-section{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-top:12px}
+.ranking-section h3{margin:0 0 8px;font-size:18px}
+.ranking-section.red-rank h3{color:#dc2626}
+.ranking-section.blue-rank h3{color:#2563eb}
+.ranking-section.all-rank h3{color:#172033}
+.rank-list{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.rank-list li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;background:#f8fafc;font-size:14px;font-variant-numeric:tabular-nums}
+.rank-list li.empty{display:block;color:#94a3b8;text-align:center}
+.rank-list .rank-no{font-weight:800;color:#64748b}
+.rank-list .rank-role{font-size:11px;color:#64748b;margin-left:6px}
+.rank-list .rank-time{font-weight:800}
+.rank-actions{display:flex;justify-content:flex-end;margin-top:14px}
+.rank-note{font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0}
+@media(max-width:900px){.reaction-layout{grid-template-columns:1fr}.reaction-main .cue-display{min-height:140px}}
+
 @media(max-width:620px){.mode-pick{grid-template-columns:1fr}}
 .meter{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#16a34a}
 ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;background:#f1f5f9;padding:10px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
@@ -96,14 +121,26 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 
 <div id="reactionScreen" class="hidden">
  <div class="row" style="justify-content:space-between;margin:8px 0 14px"><h2>반응속도 측정</h2><button class="secondary backHome">처음 화면</button></div>
- <div class="card">
-  <p class="sub" style="text-align:center">시작 버튼을 누른 뒤 신호가 초록색으로 바뀌면 패들을 움직이세요.</p>
-  <div id="reactionCue" class="cue-display">준비</div>
-  <div class="row" style="justify-content:center"><button id="startReaction" class="bigbtn">반응 테스트 시작</button><button id="clearReaction" class="secondary">기록 초기화</button></div>
-  <div class="grid" style="margin-top:16px">
-   <div class="team"><b class="red">RED</b><div id="redReaction" class="score red" style="font-size:42px">--</div><span class="sub">초</span></div>
-   <div class="team"><b class="blue">BLUE</b><div id="blueReaction" class="score blue" style="font-size:42px">--</div><span class="sub">초</span></div>
+ <div class="reaction-layout">
+  <div class="reaction-main">
+   <div class="card">
+    <p class="sub" style="text-align:center;font-size:16px">시작 버튼을 누른 뒤 신호가 초록색으로 바뀌면 패들을 움직이세요.</p>
+    <div id="reactionCue" class="cue-display">준비</div>
+    <div class="row" style="justify-content:center"><button id="startReaction" class="bigbtn">반응 테스트 시작</button><button id="clearReaction" class="secondary">이번 기록 초기화</button></div>
+    <div class="grid" style="margin-top:22px">
+     <div class="team"><b class="red">RED</b><div id="redReaction" class="score red">--</div><span class="sub">초</span></div>
+     <div class="team"><b class="blue">BLUE</b><div id="blueReaction" class="score blue">--</div><span class="sub">초</span></div>
+    </div>
+   </div>
   </div>
+  <aside class="card ranking-panel">
+   <div class="row" style="justify-content:space-between;align-items:center"><h2>반응속도 TOP 10</h2><span class="status">빠른 순</span></div>
+   <div class="ranking-section red-rank"><h3>RED TOP 10</h3><ol id="redRankList" class="rank-list"></ol></div>
+   <div class="ranking-section blue-rank"><h3>BLUE TOP 10</h3><ol id="blueRankList" class="rank-list"></ol></div>
+   <div class="ranking-section all-rank"><h3>전체 TOP 10</h3><ol id="allRankList" class="rank-list"></ol></div>
+   <div class="rank-actions"><button id="resetRankings" class="secondary">순위표 초기화</button></div>
+   <p class="rank-note">순위 기록은 이 PC 브라우저에 저장됩니다. 이번 기록 초기화와 순위표 초기화는 서로 별도로 작동합니다.</p>
+  </aside>
  </div>
 </div>
 </section>
@@ -160,10 +197,13 @@ const params=new URLSearchParams(location.search);
 const role=params.get('role'), roomId=params.get('room');
 const CFGKEY='superkidsKickFirebaseConfigV2';
 let cfg=null, db=null, roomRef=null, timerHandle=null, roundActive=false, serverTimeOffset=0;
-let reactionSignalAt=0, reactionRoundId=null, reactionArmed=false, reactionSubmitted=false;
+let reactionSignalAt=0, reactionPerfFireAt=0, reactionRoundId=null, reactionArmed=false, reactionSubmitted=false;
 let phoneCount=0, lastHitAt=0, motionStarted=false, sensitivity=7;
 let phoneRound={active:false,startAt:0,endAt:0,id:null};
-let selectedDuration=10, countdownHandle=null, reactionTimeout=null;
+let selectedDuration=10, countdownHandle=null, reactionTimeout=null, pcReactionPerfFireAt=0;
+const RANK_KEY='superkidsReactionLeaderboardV1';
+let rankingData={red:[],blue:[],all:[]};
+const seenReactionResults=new Set();
 
 function show(id){$(id).classList.remove('hidden')}
 function hide(id){$(id).classList.add('hidden')}
@@ -192,6 +232,58 @@ function makeQr(el,url){
 }
 function setPhoneStatus(s){$('phoneConnection').textContent=s}
 
+
+function loadRankings(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(RANK_KEY)||'null');
+  if(saved&&Array.isArray(saved.red)&&Array.isArray(saved.blue)&&Array.isArray(saved.all)){
+   rankingData={red:saved.red,blue:saved.blue,all:saved.all};
+  }
+ }catch(e){rankingData={red:[],blue:[],all:[]};}
+ renderRankings();
+}
+function saveRankings(){
+ localStorage.setItem(RANK_KEY,JSON.stringify(rankingData));
+ renderRankings();
+}
+function renderRankList(id,items){
+ const list=$(id);list.innerHTML='';
+ const sorted=items.slice().sort((a,b)=>a.elapsedMs-b.elapsedMs).slice(0,10);
+ if(!sorted.length){
+  const li=document.createElement('li');li.className='empty';li.textContent='아직 기록이 없습니다.';list.appendChild(li);return;
+ }
+ sorted.forEach((item,index)=>{
+  const li=document.createElement('li');
+  const no=document.createElement('span');no.className='rank-no';no.textContent=String(index+1).padStart(2,'0');
+  const role=document.createElement('span');role.textContent=item.label||'수련생';
+  if(id==='allRankList'){
+   const tag=document.createElement('small');tag.className='rank-role';tag.textContent=(item.role||'').toUpperCase();role.appendChild(tag);
+  }
+  const time=document.createElement('strong');time.className='rank-time';time.textContent=(item.elapsedMs/1000).toFixed(3)+'초';
+  li.append(no,role,time);list.appendChild(li);
+ });
+}
+function renderRankings(){
+ if(!$('redRankList'))return;
+ renderRankList('redRankList',rankingData.red);
+ renderRankList('blueRankList',rankingData.blue);
+ renderRankList('allRankList',rankingData.all);
+}
+function recordReactionResult(team,result){
+ if(!result||!result.roundId||!Number.isFinite(Number(result.elapsedMs))||Number(result.elapsedMs)<=0)return;
+ const key=team+':'+result.roundId;
+ if(seenReactionResults.has(key))return;
+ seenReactionResults.add(key);
+ const record={role:team,elapsedMs:Number(result.elapsedMs),roundId:result.roundId,createdAt:Date.now(),label:team.toUpperCase()};
+ rankingData[team].push(record);
+ rankingData.all.push(record);
+ rankingData[team].sort((a,b)=>a.elapsedMs-b.elapsedMs);
+ rankingData.all.sort((a,b)=>a.elapsedMs-b.elapsedMs);
+ rankingData[team]=rankingData[team].slice(0,10);
+ rankingData.all=rankingData.all.slice(0,10);
+ saveRankings();
+}
+
 function startPhone(c){
  const sensitivityKey='superkidsKickSensitivity_'+role;
  sensitivity=Number(localStorage.getItem(sensitivityKey))||7;
@@ -218,15 +310,13 @@ function startPhone(c){
   });
   roomRef.child('cue').on('value',snap=>{
    const cue=snap.val();
-   if(!cue||!cue.id){reactionArmed=false;reactionSignalAt=0;return;}
+   if(!cue||!cue.id){reactionArmed=false;reactionSignalAt=0;reactionPerfFireAt=0;return;}
    reactionRoundId=cue.id;
    reactionArmed=true;
    reactionSubmitted=false;
-   reactionSignalAt=0;
-   const wait=Math.max(0,Number(cue.fireAt)-Date.now());
-   setTimeout(()=>{
-    if(reactionRoundId===cue.id && reactionArmed)reactionSignalAt=Number(cue.fireAt)||Date.now();
-   },wait);
+   reactionSignalAt=Number(cue.fireAt)||0;
+   // Convert the shared Firebase server deadline into this phone's monotonic clock.
+   reactionPerfFireAt=performance.now()+(reactionSignalAt-(Date.now()+serverTimeOffset));
   });
   // PC가 시작한 10초 측정 구간만 스마트폰 센서가 점수를 올리도록 동기화
   roomRef.child('round').on('value',snap=>{
@@ -265,13 +355,20 @@ function onMotion(e){
  const hit=magnitude>=threshold && now-lastHitAt>=200;
 
  // Reaction mode uses the same original sensor threshold.
- if(hit && reactionArmed && !reactionSubmitted && reactionSignalAt>0 && now>=reactionSignalAt){
-  reactionSubmitted=true;
-  reactionArmed=false;
-  lastHitAt=now;
-  const elapsed=Math.max(0,now-reactionSignalAt);
-  roomRef.child('reaction/'+role).set({roundId:reactionRoundId,elapsedMs:elapsed});
-  return;
+ if(magnitude>=threshold && reactionArmed && !reactionSubmitted && reactionPerfFireAt>0){
+  // Prefer the motion event's own high-resolution timestamp over JS callback time.
+  const eventPerfTime=Number.isFinite(e.timeStamp)&&e.timeStamp>0?e.timeStamp:performance.now();
+  if(eventPerfTime>=reactionPerfFireAt){
+   reactionSubmitted=true;
+   reactionArmed=false;
+   lastHitAt=now;
+   const elapsed=Math.max(0,eventPerfTime-reactionPerfFireAt);
+   roomRef.child('reaction/'+role).set({
+    roundId:reactionRoundId,elapsedMs:elapsed,eventTimeStamp:eventPerfTime,
+    callbackTimeStamp:performance.now(),threshold,sensitivity
+   });
+   return;
+  }
  }
 
  // Speed mode accepts hits only inside the synchronized round window.
@@ -301,7 +398,11 @@ function startPC(c){
     $(r+'Score').textContent=Number(v.count)||0;
    });
    roomRef.child('reaction/'+r).on('value',snap=>{
-    const v=snap.val();if(v&&Number.isFinite(Number(v.elapsedMs)))$(r+'Reaction').textContent=(v.elapsedMs/1000).toFixed(3);
+    const v=snap.val();
+    if(v&&Number.isFinite(Number(v.elapsedMs))){
+     $(r+'Reaction').textContent=(v.elapsedMs/1000).toFixed(3);
+     recordReactionResult(r,v);
+    }else{$(r+'Reaction').textContent='--'}
    });
   });
   roomRef.child('players').onDisconnect().cancel();
@@ -315,6 +416,12 @@ function startPC(c){
   $('resetScores').onclick=()=>{
    if(roundActive){alert('측정이 끝난 뒤 점수를 초기화해 주세요.');return}
    if(confirm('양쪽 점수를 모두 초기화할까요?'))roomRef.child('players').update({red:{connected:true,count:0},blue:{connected:true,count:0}});
+  };
+  loadRankings();
+  $('resetRankings').onclick=()=>{
+   if(!confirm('RED, BLUE, 전체 TOP 10 기록을 모두 초기화할까요?'))return;
+   rankingData={red:[],blue:[],all:[]};seenReactionResults.clear();
+   localStorage.removeItem(RANK_KEY);renderRankings();
   };
   $('startReaction').onclick=startReaction;
   $('clearReaction').onclick=()=>{
@@ -398,7 +505,7 @@ function startTenSeconds(){
  },1000);
 }
 function startReaction(){
- if(reactionTimeout)clearTimeout(reactionTimeout);
+ if(reactionTimeout)cancelAnimationFrame(reactionTimeout);
  const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+serverTimeOffset+wait;
  const id=randomRoomId();
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
@@ -406,16 +513,21 @@ function startReaction(){
  $('reactionCue').classList.remove('go');
  $('startReaction').disabled=true;
  $('clearReaction').disabled=true;
+ pcReactionPerfFireAt=performance.now()+(fireAt-(Date.now()+serverTimeOffset));
  Promise.all([
   roomRef.child('reaction').set(null),
   roomRef.child('cue').set({id,fireAt})
  ]).then(()=>{
-  reactionTimeout=setTimeout(()=>{
+  const showGoAtDeadline=()=>{
+   const remaining=pcReactionPerfFireAt-performance.now();
+   if(remaining>0){reactionTimeout=requestAnimationFrame(showGoAtDeadline);return;}
    $('reactionCue').textContent='시작!';
    $('reactionCue').classList.add('go');
    $('startReaction').disabled=false;
    $('clearReaction').disabled=false;
-  },wait);
+   reactionTimeout=null;
+  };
+  reactionTimeout=requestAnimationFrame(showGoAtDeadline);
  }).catch(err=>{
   $('startReaction').disabled=false;
   $('clearReaction').disabled=false;
