@@ -230,6 +230,8 @@ let selectedDuration=10, countdownHandle=null, reactionTimeout=null, pcReactionP
 const RANK_KEY='superkidsReactionLeaderboardV1';
 let rankingData={red:[],blue:[],all:[]};
 let reactionPlayerNames={red:'',blue:''};
+let activeReactionNames={red:'',blue:''};
+let activeReactionRoundId=null;
 const REACTION_NAMES_KEY='superkidsReactionPlayerNamesV1';
 let reactionAttemptNo=Number(localStorage.getItem('superkidsReactionAttemptNoV1'))||0;
 const seenReactionResults=new Set();
@@ -328,12 +330,28 @@ function editRankingName(item){
  });
  saveRankings();
 }
+function clearReactionNamesAfterRoundIfComplete(){
+ if(!activeReactionRoundId)return;
+ const red=roomRef.child('reaction/red');
+ const blue=roomRef.child('reaction/blue');
+ Promise.all([red.once('value'),blue.once('value')]).then(snaps=>{
+  const r=snaps[0].val(),b=snaps[1].val();
+  if(!r||!b||r.roundId!==activeReactionRoundId||b.roundId!==activeReactionRoundId)return;
+  $('reactionRedName').value='';
+  $('reactionBlueName').value='';
+  reactionPlayerNames={red:'',blue:''};
+  localStorage.setItem(REACTION_NAMES_KEY,JSON.stringify(reactionPlayerNames));
+  activeReactionNames={red:'',blue:''};
+  activeReactionRoundId=null;
+ });
+}
 function recordReactionResult(team,result){
  if(!result||!result.roundId||!Number.isFinite(Number(result.elapsedMs))||Number(result.elapsedMs)<=0)return;
  const key=team+':'+result.roundId;
  if(seenReactionResults.has(key))return;
  seenReactionResults.add(key);
- const record={role:team,name:String(result.playerName||'').trim(),elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
+ const roundName=result.roundId===activeReactionRoundId?String(activeReactionNames[team]||'').trim():String(result.playerName||'').trim();
+ const record={role:team,name:roundName,elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
  rankingData[team].push(record);
  rankingData.all.push(record);
  rankingData[team].sort((a,b)=>a.elapsedMs-b.elapsedMs);
@@ -463,6 +481,7 @@ function startPC(c){
     if(v&&Number.isFinite(Number(v.elapsedMs))){
      $(r+'Reaction').textContent=(v.elapsedMs/1000).toFixed(3);
      recordReactionResult(r,v);
+     clearReactionNamesAfterRoundIfComplete();
     }else{$(r+'Reaction').textContent='--'}
    });
   });
@@ -494,6 +513,9 @@ function startPC(c){
   $('clearReaction').onclick=()=>{
    if(reactionTimeout)clearTimeout(reactionTimeout);
    roomRef.child('reaction').set(null);roomRef.child('cue').set(null);
+   $('reactionRedName').value='';$('reactionBlueName').value='';
+   reactionPlayerNames={red:'',blue:''};activeReactionNames={red:'',blue:''};activeReactionRoundId=null;
+   localStorage.setItem(REACTION_NAMES_KEY,JSON.stringify(reactionPlayerNames));
    $('redReaction').textContent='--';$('blueReaction').textContent='--';
    $('reactionCue').textContent='준비';$('reactionCue').classList.remove('go');
    $('startReaction').disabled=false;$('clearReaction').disabled=false;
@@ -577,6 +599,8 @@ function startReaction(){
  const id=randomRoomId();
  saveReactionPlayerNames();
  const roundNames={red:reactionPlayerNames.red,blue:reactionPlayerNames.blue};
+ activeReactionNames={red:roundNames.red,blue:roundNames.blue};
+ activeReactionRoundId=id;
  reactionAttemptNo++;
  localStorage.setItem('superkidsReactionAttemptNoV1',String(reactionAttemptNo));
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
