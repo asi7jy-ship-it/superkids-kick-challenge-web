@@ -113,6 +113,12 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 <h1 id="phoneTitle">RED 센서</h1><p id="phoneConnection" class="sub">PC 점수판과 연결 중...</p>
 <div id="phoneCount" class="score">0</div><div class="sub">감지된 발차기</div>
 <div class="meter" style="margin:18px 0"><i id="signalMeter"></i></div>
+<div class="card" style="margin:14px 0;padding:14px;text-align:left">
+ <label for="sensitivity">센서 감도 <strong id="sensitivityValue">7</strong> / 10</label>
+ <input id="sensitivity" type="range" min="3" max="10" step="1" value="7" style="padding:0;margin:12px 0">
+ <div class="row" style="justify-content:space-between"><span class="sub">3 · 둔감</span><span class="sub">10 · 민감</span></div>
+ <p class="sub" style="margin:6px 0 0">감도를 높이면 약한 발차기도 잘 감지하지만, 패들 흔들림이 발차기로 잡힐 수 있습니다.</p>
+</div>
 <button id="enableMotion" class="bigbtn">센서 시작</button>
 <p id="sensorState" class="sub">버튼을 눌러 센서 권한을 허용하세요.</p>
 </div>
@@ -154,7 +160,8 @@ const params=new URLSearchParams(location.search);
 const role=params.get('role'), roomId=params.get('room');
 const CFGKEY='superkidsKickFirebaseConfigV2';
 let cfg=null, db=null, roomRef=null, timerHandle=null, roundActive=false;
-let reactionSignalAt=0, reactionRoundId=null, phoneCount=0, lastHitAt=0, motionStarted=false;
+let reactionSignalAt=0, reactionRoundId=null, reactionArmed=false, reactionSubmitted=false;
+let phoneCount=0, lastHitAt=0, motionStarted=false, sensitivity=7;
 let phoneRound={active:false,startAt:0,endAt:0,id:null};
 let selectedDuration=10, countdownHandle=null, reactionTimeout=null;
 
@@ -189,6 +196,16 @@ function startPhone(c){
   return roomRef.child('players/'+role).update({connected:true,count:0,lastSeen:firebase.database.ServerValue.TIMESTAMP});
  }).then(()=>{
   setPhoneStatus('PC 점수판 연결 완료');
+  const sensitivityKey='superkidsKickSensitivity_'+role;
+  sensitivity=Number(localStorage.getItem(sensitivityKey))||7;
+  sensitivity=Math.max(3,Math.min(10,sensitivity));
+  $('sensitivity').value=String(sensitivity);
+  $('sensitivityValue').textContent=String(sensitivity);
+  $('sensitivity').addEventListener('input',()=>{
+   sensitivity=Number($('sensitivity').value)||7;
+   $('sensitivityValue').textContent=String(sensitivity);
+   localStorage.setItem(sensitivityKey,String(sensitivity));
+  });
   roomRef.child('players/'+role).onDisconnect().update({connected:false});
   roomRef.child('players/'+role+'/count').on('value',snap=>{
    const remoteCount=Number(snap.val())||0;
@@ -196,10 +213,16 @@ function startPhone(c){
    $('phoneCount').textContent=phoneCount;
   });
   roomRef.child('cue').on('value',snap=>{
-   const cue=snap.val();if(!cue||!cue.id)return;
+   const cue=snap.val();
+   if(!cue||!cue.id){reactionArmed=false;reactionSignalAt=0;return;}
    reactionRoundId=cue.id;
+   reactionArmed=true;
+   reactionSubmitted=false;
+   reactionSignalAt=0;
    const wait=Math.max(0,Number(cue.fireAt)-Date.now());
-   setTimeout(()=>{if(reactionRoundId===cue.id)reactionSignalAt=Date.now();},wait);
+   setTimeout(()=>{
+    if(reactionRoundId===cue.id && reactionArmed)reactionSignalAt=Number(cue.fireAt)||Date.now();
+   },wait);
   });
   // PC가 시작한 10초 측정 구간만 스마트폰 센서가 점수를 올리도록 동기화
   roomRef.child('round').on('value',snap=>{
@@ -230,22 +253,27 @@ function onMotion(e){
  const magnitude=Math.sqrt(x*x+y*y+z*z);
  $('signalMeter').style.width=Math.min(100,magnitude*4)+'%';
  const now=Date.now();
- // 측정 중이 아니거나 10초 구간이 끝났으면 점수는 절대 올리지 않음
- const inRound=phoneRound.active && now>=phoneRound.startAt && now<=phoneRound.endAt;
+
+ // 감도 3은 둔감, 10은 민감. 기본 7은 이전 기준(약 13m/s²)에 대응.
+ const threshold=20-sensitivity;
+
+ // 반응속도는 스피드 측정 타이머와 별도로 감지한다.
+ if(reactionArmed && !reactionSubmitted && reactionSignalAt>0 && now>=reactionSignalAt && magnitude>=threshold && now-lastHitAt>=180){
+  reactionSubmitted=true;
+  reactionArmed=false;
+  const elapsed=Math.max(0,now-reactionSignalAt);
+  roomRef.child('reaction/'+role).set({roundId:reactionRoundId,elapsedMs:elapsed,sensitivity});
+ }
+
+ // 스피드 점수는 정해진 측정 구간 안에서만 증가한다.
+ const inRound=phoneRound.active && now>=phoneRound.startAt && now<phoneRound.endAt;
  if(!inRound)return;
- // 약한 발차기 누락을 줄이기 위해 초기 감도를 완화하고 재감지 대기시간을 단축
- // 약한 타격 감지는 개선되지만 패들 흔들림 오감지가 생기면 기준을 다시 올립니다.
- if(magnitude>=13.5 && now-lastHitAt>=280){
+ if(magnitude>=threshold && now-lastHitAt>=280){
   lastHitAt=now;phoneCount++;
   $('phoneCount').textContent=phoneCount;
   roomRef.child('players/'+role).update({connected:true,count:phoneCount,lastHitAt:now,lastSeen:firebase.database.ServerValue.TIMESTAMP});
-  if(reactionSignalAt && now>=reactionSignalAt){
-   const elapsed=now-reactionSignalAt;reactionSignalAt=0;
-   roomRef.child('reaction/'+role).set({roundId:reactionRoundId,elapsedMs:elapsed});
-  }
  }
 }
-
 function startPC(c){
  const id=randomRoomId();roomRef=db.ref('rooms/'+id);
  $('roomBadge').textContent='경기방 생성 중';
@@ -280,8 +308,10 @@ function startPC(c){
   $('startReaction').onclick=startReaction;
   $('clearReaction').onclick=()=>{
    if(reactionTimeout)clearTimeout(reactionTimeout);
-   roomRef.child('reaction').set(null);$('redReaction').textContent='--';$('blueReaction').textContent='--';
+   roomRef.child('reaction').set(null);roomRef.child('cue').set(null);
+   $('redReaction').textContent='--';$('blueReaction').textContent='--';
    $('reactionCue').textContent='준비';$('reactionCue').classList.remove('go');
+   $('startReaction').disabled=false;$('clearReaction').disabled=false;
   };
   $('chooseSpeed').onclick=()=>showMode('speed');
   $('chooseReaction').onclick=()=>showMode('reaction');
@@ -317,14 +347,15 @@ function startTenSeconds(){
    $('roundResult').textContent='측정 시작 실패: '+err.message;
   });
   timerHandle=setInterval(()=>{
-   const left=Math.max(0,endAt-Date.now());
+   const now=Date.now();
+   const left=Math.max(0,endAt-now);
    $('timer').textContent=(left/1000).toFixed(1)+'초';
-   if(left<=0){
+   if(now>=endAt){
+    $('timer').textContent='0.0초';
     clearInterval(timerHandle);roundActive=false;startButton.disabled=false;
-    roomRef.child('round').update({active:false,endedAt:Date.now()});
+    roomRef.child('round').update({active:false,endedAt:endAt});
     const r=(Number($('redScore').textContent)||0)-startR,b=(Number($('blueScore').textContent)||0)-startB;
-    $('timer').textContent='종료';
-    $('roundResult').textContent='이번 측정 결과 · RED '+r+'회 / BLUE '+b+'회';
+    $('roundResult').textContent='측정 종료 · RED '+r+'회 / BLUE '+b+'회';
    }
   },50);
  },1000);
@@ -332,18 +363,28 @@ function startTenSeconds(){
 function startReaction(){
  if(reactionTimeout)clearTimeout(reactionTimeout);
  const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+wait;
- const id=randomRoomId();reactionSignalAt=0;
+ const id=randomRoomId();
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
  $('reactionCue').textContent='준비하세요!';
  $('reactionCue').classList.remove('go');
  $('startReaction').disabled=true;
- roomRef.child('reaction').set(null);
- roomRef.child('cue').set({id,fireAt});
- reactionTimeout=setTimeout(()=>{
-  $('reactionCue').textContent='시작!';
-  $('reactionCue').classList.add('go');
+ $('clearReaction').disabled=true;
+ Promise.all([
+  roomRef.child('reaction').set(null),
+  roomRef.child('cue').set({id,fireAt})
+ ]).then(()=>{
+  reactionTimeout=setTimeout(()=>{
+   $('reactionCue').textContent='시작!';
+   $('reactionCue').classList.add('go');
+   $('startReaction').disabled=false;
+   $('clearReaction').disabled=false;
+  },wait);
+ }).catch(err=>{
   $('startReaction').disabled=false;
- },wait);
+  $('clearReaction').disabled=false;
+  $('reactionCue').textContent='연결 오류';
+  alert('반응속도 신호 전송 실패: '+err.message);
+ });
 }
 function showHome(){
  show('homeScreen');hide('speedScreen');hide('reactionScreen');
