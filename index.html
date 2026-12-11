@@ -136,7 +136,8 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 <audio id="count3Sound" src="count3.mp3" preload="auto"></audio>
 <audio id="count2Sound" src="count2.mp3" preload="auto"></audio>
 <audio id="count1Sound" src="count1.mp3" preload="auto"></audio>
-<audio id="goSound" src="go.mp3" preload="auto"></audio>
+<audio id="goSound" src="go.mp3" preload="auto">
+<audio id="reactionGoSound" src="reaction-go.mp3" preload="auto"></audio>
 <audio id="stopSound" src="stop.mp3" preload="auto"></audio>
 
 <div class="wrap">
@@ -738,6 +739,7 @@ function playCountdownSound(number){
  playCueSound(soundId,0.82);
 }
 function playGoSound(){playCueSound('goSound',1);}
+function playReactionGoSound(){playCueSound('reactionGoSound',1);}
 function playStopSound(){playCueSound('stopSound',1);}
 function startReaction(){
  if(reactionTimeout)cancelAnimationFrame(reactionTimeout);
@@ -764,7 +766,7 @@ function startReaction(){
    if(remaining>0){reactionTimeout=requestAnimationFrame(showGoAtDeadline);return;}
    $('reactionCue').textContent='GO!';
    $('reactionCue').className='arena-state go';
-   playGoSound();
+   playReactionGoSound();
    $('reactionCue').disabled=false;
    $('clearReaction').disabled=false;
    reactionTimeout=null;
