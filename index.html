@@ -200,6 +200,9 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 @keyframes confetti-fall{to{transform:translate3d(var(--drift,40px),115vh,0) rotate(900deg);opacity:.8}}
 @media(max-width:700px){.winner-overlay.rank-one-mode{flex-direction:column;gap:1vh}.winner-overlay.rank-one-mode .winner-panel{width:90vw;min-height:48vh}.winner-overlay.rank-one-mode .winner-rank-one{font-size:clamp(60px,18vw,120px)}.winner-panel{width:90vw;min-height:48vh}}
 
+
+.winner-overlay.draw-winner .winner-panel{background:linear-gradient(145deg,#334155,#64748b)}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -276,8 +279,8 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
    <button class="duration-btn" data-seconds="30">30초</button>
   </div>
   <div class="grid">
-   <div class="team arena-team red-team"><b class="red">RED TEAM</b><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
-   <div class="team arena-team blue-team"><b class="blue">BLUE TEAM</b><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
+   <div class="team arena-team red-team"><button type="button" id="redSpeedTeamName" class="team-name-button red">RED TEAM</button><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
+   <div class="team arena-team blue-team"><button type="button" id="blueSpeedTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
   </div>
   <p id="roundResult" class="sub" style="text-align:center;margin:4px 0">측정 시간을 선택하고 시작하세요.</p>
  </div>
@@ -428,8 +431,10 @@ function loadReactionTeamNames(){
  updateReactionTeamLabels();
 }
 function updateReactionTeamLabels(){
- if($('redTeamName'))$('redTeamName').textContent=reactionTeamNames.red||'RED TEAM';
- if($('blueTeamName'))$('blueTeamName').textContent=reactionTeamNames.blue||'BLUE TEAM';
+ const redLabel=reactionTeamNames.red||'RED TEAM';
+ const blueLabel=reactionTeamNames.blue||'BLUE TEAM';
+ ['redTeamName','redSpeedTeamName'].forEach(id=>{if($(id))$(id).textContent=redLabel;});
+ ['blueTeamName','blueSpeedTeamName'].forEach(id=>{if($(id))$(id).textContent=blueLabel;});
 }
 function editReactionTeamName(team){
  const current=reactionTeamNames[team]||'';
@@ -454,6 +459,7 @@ function showWinnerOverlay(winner,roundId,isNewOverallFirst){
  overlay.className='winner-overlay '+(team==='red'?'red-winner':'blue-winner')+(isNewOverallFirst?' rank-one-mode':'');
  $('winnerTeam').textContent=reactionTeamNames[team]||(team==='red'?'RED TEAM':'BLUE TEAM');
  $('winnerPlayer').textContent=winner.name||('측정 '+(winner.attemptNo||'')+'번');
+ $('winnerPlayer').classList.remove('hidden');
  $('winnerTime').textContent=(Number(winner.elapsedMs)/1000).toFixed(3)+'초';
  $('winnerRankOne').classList.toggle('hidden',!isNewOverallFirst);
  $('winnerConfetti').innerHTML='';
@@ -472,6 +478,20 @@ function showWinnerOverlay(winner,roundId,isNewOverallFirst){
  }
  overlay.classList.remove('hidden');
 }
+function showSpeedWinnerOverlay(team,count,roundId,isDraw=false){
+ if(winnerOverlayRoundId===roundId)return;
+ winnerOverlayRoundId=roundId;
+ const overlay=$('winnerOverlay');
+ overlay.className='winner-overlay '+(isDraw?'draw-winner':(team==='red'?'red-winner':'blue-winner'));
+ $('winnerTeam').textContent=isDraw?'무승부':(reactionTeamNames[team]||(team==='red'?'RED TEAM':'BLUE TEAM'));
+ $('winnerPlayer').textContent='';
+ $('winnerPlayer').classList.add('hidden');
+ $('winnerTime').textContent=String(count)+'회';
+ $('winnerRankOne').classList.add('hidden');
+ $('winnerConfetti').innerHTML='';
+ overlay.classList.remove('hidden');
+}
+
 function checkAndAnnounceReactionWinner(roundId){
  if(!roundId)return;
  Promise.all([roomRef.child('reaction/red').once('value'),roomRef.child('reaction/blue').once('value')]).then(snaps=>{
@@ -772,8 +792,8 @@ function startPC(c){
   loadRankings();
   loadReactionPlayerNames();
   loadReactionTeamNames();
-  $('redTeamName').onclick=()=>editReactionTeamName('red');
-  $('blueTeamName').onclick=()=>editReactionTeamName('blue');
+  ['redTeamName','redSpeedTeamName'].forEach(id=>{if($(id))$(id).onclick=()=>editReactionTeamName('red');});
+  ['blueTeamName','blueSpeedTeamName'].forEach(id=>{if($(id))$(id).onclick=()=>editReactionTeamName('blue');});
   $('winnerOverlay').onclick=hideWinnerOverlay;
   $('reactionRedName').addEventListener('change',saveReactionPlayerNames);
   $('reactionBlueName').addEventListener('change',saveReactionPlayerNames);
@@ -876,7 +896,16 @@ function startTenSeconds(){
     });
     const redNow=Number($('redScore').textContent)||0;
     const blueNow=Number($('blueScore').textContent)||0;
-    $('roundResult').textContent='측정 종료 · RED '+(redNow-startR)+'회 / BLUE '+(blueNow-startB)+'회';
+    const redCount=Math.max(0,redNow-startR);
+    const blueCount=Math.max(0,blueNow-startB);
+    $('roundResult').textContent='측정 종료 · '+(reactionTeamNames.red||'RED TEAM')+' '+redCount+'회 / '+(reactionTeamNames.blue||'BLUE TEAM')+' '+blueCount+'회';
+    const speedRoundOverlayId='speed-'+roundId;
+    if(redCount===blueCount){
+     showSpeedWinnerOverlay(null,redCount,speedRoundOverlayId,true);
+    }else{
+     const winningTeam=redCount>blueCount?'red':'blue';
+     showSpeedWinnerOverlay(winningTeam,winningTeam==='red'?redCount:blueCount,speedRoundOverlayId,false);
+    }
     return;
    }
    $('timer').textContent=(remaining/1000).toFixed(1)+'초';
