@@ -142,6 +142,42 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 @media(max-width:900px){.reaction-arena .ranking-panel{height:auto;overflow:visible}.reaction-arena .ranking-columns{flex:none}}
 @media(max-width:760px){.reaction-arena .ranking-columns{grid-template-columns:1fr}.reaction-arena .rank-list li{grid-template-columns:28px minmax(0,1fr) auto}.reaction-arena .rank-name-edit{max-width:none}}
 
+
+/* v4.7: two-line ranking rows and one global latest-result highlight */
+.reaction-arena .rank-list li{
+ grid-template-columns:24px minmax(0,1fr);
+ align-items:center;gap:7px;padding:8px 7px;min-width:0;
+}
+.reaction-arena .rank-person{
+ display:flex;flex-direction:column;align-items:stretch;gap:3px;
+ min-width:0;white-space:normal;
+}
+.reaction-arena .rank-name-edit{
+ display:block;max-width:100%;width:100%;overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap;text-align:left;
+ font-size:12px;line-height:1.25;font-weight:750;
+}
+.reaction-arena .rank-detail{
+ display:flex;align-items:center;gap:8px;min-width:0;
+ font-size:10px;line-height:1.25;color:#64748b;
+}
+.reaction-arena .rank-measurement{font-size:10px;white-space:nowrap;font-weight:650}
+.reaction-arena .rank-list .rank-time{margin-left:auto;font-size:11px;white-space:nowrap;font-weight:800}
+.reaction-arena .rank-list li.latest-record{
+ background:#e8eefc;border:1px solid #8ba9ef;
+ padding:9px 8px;box-shadow:0 2px 7px #1d4ed822;
+}
+.reaction-arena .rank-list li.latest-record .rank-name-edit{
+ font-size:14px;font-weight:950;color:#111827;
+}
+.reaction-arena .rank-list li.latest-record .rank-detail,
+.reaction-arena .rank-list li.latest-record .rank-measurement{
+ font-size:11px;font-weight:900;color:#263b65;
+}
+.reaction-arena .rank-list li.latest-record .rank-time{
+ font-size:13px;font-weight:950;
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -386,39 +422,45 @@ function saveRankings(){
  localStorage.setItem(RANK_KEY,JSON.stringify(rankingData));
  renderRankings();
 }
-function renderRankList(id,items){
+function renderRankList(id,items,latestRecord){
  const list=$(id);list.innerHTML='';
  const sorted=items.slice().sort((a,b)=>a.elapsedMs-b.elapsedMs).slice(0,5);
  if(!sorted.length){
   const li=document.createElement('li');li.className='empty';li.textContent='아직 기록이 없습니다.';list.appendChild(li);return;
  }
- const latestRecord=items.reduce((latest,item)=>{
-  if(!latest||Number(item.createdAt||0)>Number(latest.createdAt||0))return item;
-  return latest;
- },null);
  sorted.forEach((item,index)=>{
   const li=document.createElement('li');
-  if(latestRecord && item.roundId===latestRecord.roundId && item.role===latestRecord.role)li.classList.add('latest-record');
+  if(latestRecord && item.role===latestRecord.role && item.roundId===latestRecord.roundId)li.classList.add('latest-record');
   const no=document.createElement('span');no.className='rank-no';no.textContent=String(index+1).padStart(2,'0');
-  const role=document.createElement('span');role.className='rank-person';
-  const name=document.createElement('button');name.type='button';
-  const isCustomName=!!(item.name && item.name!=='RED' && item.name!=='BLUE');
-  name.className='rank-name-edit';name.textContent=isCustomName?item.name:'이름 없음';
-  name.title='클릭해서 이름 변경';name.addEventListener('click',()=>editRankingName(item));
+
+  const person=document.createElement('span');person.className='rank-person';
+  const name=document.createElement('button');name.type='button';name.className='rank-name-edit';
+  const customName=String(item.name||'').trim();
+  const attempt=Number(item.attemptNo)>0?Number(item.attemptNo)+'번':'순서 미상';
+  name.textContent=customName||attempt;
+  name.title='클릭해서 이름 변경';
+  name.addEventListener('click',()=>editRankingName(item));
+
+  const detail=document.createElement('span');detail.className='rank-detail';
   const measurement=document.createElement('span');measurement.className='rank-measurement';
-  measurement.textContent=(Number(item.attemptNo)>0?item.attemptNo+'번':'순서 미상');
-  role.append(name,measurement);
+  measurement.textContent=attempt;
   const time=document.createElement('strong');
   time.className='rank-time'+(id==='allRankList'?(item.role==='red'?' rank-time-red':' rank-time-blue'):'');
-  time.textContent=(item.elapsedMs/1000).toFixed(3)+'초';
-  li.append(no,role,time);list.appendChild(li);
- }); 
+  time.textContent=(Number(item.elapsedMs)/1000).toFixed(3)+'초';
+  detail.append(measurement,time);
+  person.append(name,detail);
+  li.append(no,person);list.appendChild(li);
+ } );
 }
 function renderRankings(){
  if(!$('redRankList'))return;
- renderRankList('redRankList',rankingData.red);
- renderRankList('blueRankList',rankingData.blue);
- renderRankList('allRankList',rankingData.all);
+ const latestRecord=rankingData.all.reduce((latest,item)=>{
+  if(!latest||Number(item.createdAt||0)>Number(latest.createdAt||0))return item;
+  return latest;
+ },null);
+ renderRankList('redRankList',rankingData.red,latestRecord);
+ renderRankList('blueRankList',rankingData.blue,latestRecord);
+ renderRankList('allRankList',rankingData.all,latestRecord);
 }
 function editRankingName(item){
  const savedName=item.name && item.name!=='RED' && item.name!=='BLUE' ? item.name : '';
@@ -454,7 +496,8 @@ function recordReactionResult(team,result){
  if(seenReactionResults.has(key))return;
  seenReactionResults.add(key);
  const roundName=result.roundId===activeReactionRoundId?String(activeReactionNames[team]||'').trim():String(result.playerName||'').trim();
- const record={role:team,name:roundName,elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Date.now(),label:team.toUpperCase()};
+ const previousLatest=rankingData.all.reduce((latest,item)=>Math.max(latest,Number(item.createdAt)||0),0);
+ const record={role:team,name:roundName,elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Math.max(Date.now(),previousLatest+1),label:team.toUpperCase()};
  rankingData[team].push(record);
  rankingData.all.push(record);
  rankingData[team].sort((a,b)=>a.elapsedMs-b.elapsedMs);
