@@ -178,6 +178,28 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
  font-size:13px;font-weight:950;
 }
 
+
+/* v4.9.1 team-name and winner overlay styles */
+.team-name-button{border:0;background:transparent;padding:3px 8px;border-radius:8px;font:inherit;font-weight:900;cursor:pointer;letter-spacing:.02em}
+.team-name-button:hover{background:rgba(15,23,42,.07)}
+.winner-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:18px;padding:4vw;overflow:hidden;background:#101827;color:#fff;cursor:pointer}
+.winner-overlay.hidden{display:none}
+.winner-panel{position:relative;z-index:2;width:min(88vw,1200px);min-height:55vh;border-radius:28px;padding:4vh 4vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5vh;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.winner-overlay.red-winner .winner-panel{background:linear-gradient(145deg,#b91c1c,#ef4444)}
+.winner-overlay.blue-winner .winner-panel{background:linear-gradient(145deg,#1d4ed8,#3b82f6)}
+.winner-team{font-size:clamp(28px,5vw,68px);font-weight:950;line-height:1.12;word-break:keep-all}
+.winner-player{font-size:clamp(24px,4vw,54px);font-weight:850;line-height:1.15;word-break:keep-all}
+.winner-time{font-size:clamp(64px,12vw,160px);font-weight:1000;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.winner-dismiss{position:absolute;bottom:20px;left:0;right:0;z-index:5;text-align:center;color:#e2e8f0;font-size:clamp(12px,1.5vw,18px)}
+.winner-overlay.rank-one-mode{flex-direction:row;gap:3vw}
+.winner-overlay.rank-one-mode .winner-panel{width:min(68vw,1050px);min-height:55vh}
+.winner-overlay.rank-one-mode .winner-rank-one{display:flex;align-items:center;justify-content:center;position:relative;z-index:3;color:#ffdf57;font-size:clamp(72px,15vw,210px);font-weight:1000;line-height:1;text-shadow:0 5px 0 #9a5b00,0 12px 30px rgba(0,0,0,.4);white-space:nowrap}
+.winner-rank-one.hidden{display:none}
+.winner-confetti{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.confetti-piece{position:absolute;top:-12vh;width:10px;height:18px;opacity:.95;animation:confetti-fall var(--fall,3.2s) linear forwards;transform:rotate(var(--rot,0deg))}
+@keyframes confetti-fall{to{transform:translate3d(var(--drift,40px),115vh,0) rotate(900deg);opacity:.8}}
+@media(max-width:700px){.winner-overlay.rank-one-mode{flex-direction:column;gap:1vh}.winner-overlay.rank-one-mode .winner-panel{width:90vw;min-height:48vh}.winner-overlay.rank-one-mode .winner-rank-one{font-size:clamp(60px,18vw,120px)}.winner-panel{width:90vw;min-height:48vh}}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -279,8 +301,8 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
     </div>
     <div class="row" style="justify-content:center"><button id="clearReaction" class="secondary">이번 기록 초기화</button></div>
     <div class="grid reaction-scores" style="margin-top:22px">
-     <div class="team arena-team red-team"><b class="red">RED TEAM</b><div id="redReaction" class="score red">--</div><span class="sub">초</span></div>
-     <div class="team arena-team blue-team"><b class="blue">BLUE TEAM</b><div id="blueReaction" class="score blue">--</div><span class="sub">초</span></div>
+     <div class="team arena-team red-team"><button type="button" id="redTeamName" class="team-name-button red">RED TEAM</button><div id="redReaction" class="score red">--</div><span class="sub">초</span></div>
+     <div class="team arena-team blue-team"><button type="button" id="blueTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueReaction" class="score blue">--</div><span class="sub">초</span></div>
     </div>
    </div>
   </div>
@@ -365,6 +387,9 @@ let reactionPlayerNames={red:'',blue:''};
 let activeReactionNames={red:'',blue:''};
 let activeReactionRoundId=null;
 const REACTION_NAMES_KEY='superkidsReactionPlayerNamesV1';
+const TEAM_NAMES_KEY='superkidsReactionTeamNamesV1';
+let reactionTeamNames={red:'',blue:''};
+let winnerOverlayRoundId=null;
 let reactionAttemptNo=Number(localStorage.getItem('superkidsReactionAttemptNoV1'))||0;
 const seenReactionResults=new Set();
 
@@ -395,6 +420,74 @@ function makeQr(el,url){
 }
 function setPhoneStatus(s){$('phoneConnection').textContent=s}
 
+
+
+function loadReactionTeamNames(){
+ try{reactionTeamNames=JSON.parse(localStorage.getItem(TEAM_NAMES_KEY)||'null')||{red:'',blue:''};}
+ catch(e){reactionTeamNames={red:'',blue:''};}
+ updateReactionTeamLabels();
+}
+function updateReactionTeamLabels(){
+ if($('redTeamName'))$('redTeamName').textContent=reactionTeamNames.red||'RED TEAM';
+ if($('blueTeamName'))$('blueTeamName').textContent=reactionTeamNames.blue||'BLUE TEAM';
+}
+function editReactionTeamName(team){
+ const current=reactionTeamNames[team]||'';
+ const entered=prompt((team==='red'?'RED':'BLUE')+' 팀 이름을 입력하세요. 비우면 기본 팀 이름으로 돌아갑니다.',current);
+ if(entered===null)return;
+ reactionTeamNames[team]=entered.trim();
+ localStorage.setItem(TEAM_NAMES_KEY,JSON.stringify(reactionTeamNames));
+ updateReactionTeamLabels();
+}
+function hideWinnerOverlay(){
+ const overlay=$('winnerOverlay');
+ if(overlay)overlay.classList.add('hidden');
+ const confetti=$('winnerConfetti');
+ if(confetti)confetti.innerHTML='';
+ winnerOverlayRoundId=null;
+}
+function showWinnerOverlay(winner,roundId,isNewOverallFirst){
+ if(winnerOverlayRoundId===roundId)return;
+ winnerOverlayRoundId=roundId;
+ const team=winner.role;
+ const overlay=$('winnerOverlay');
+ overlay.className='winner-overlay '+(team==='red'?'red-winner':'blue-winner')+(isNewOverallFirst?' rank-one-mode':'');
+ $('winnerTeam').textContent=reactionTeamNames[team]||(team==='red'?'RED TEAM':'BLUE TEAM');
+ $('winnerPlayer').textContent=winner.name||('측정 '+(winner.attemptNo||'')+'번');
+ $('winnerTime').textContent=(Number(winner.elapsedMs)/1000).toFixed(3)+'초';
+ $('winnerRankOne').classList.toggle('hidden',!isNewOverallFirst);
+ $('winnerConfetti').innerHTML='';
+ if(isNewOverallFirst){
+  const colors=['#ffd43b','#ffffff','#ff6b6b','#74c0fc','#69db7c','#da77f2'];
+  for(let i=0;i<150;i++){
+   const piece=document.createElement('i');piece.className='confetti-piece';
+   piece.style.left=(Math.random()*100)+'%';
+   piece.style.background=colors[i%colors.length];
+   piece.style.setProperty('--fall',(2.2+Math.random()*2.2)+'s');
+   piece.style.setProperty('--drift',((Math.random()-.5)*240)+'px');
+   piece.style.setProperty('--rot',(Math.random()*360)+'deg');
+   piece.style.animationDelay=(Math.random()*.9)+'s';
+   $('winnerConfetti').appendChild(piece);
+  }
+ }
+ overlay.classList.remove('hidden');
+}
+function checkAndAnnounceReactionWinner(roundId){
+ if(!roundId)return;
+ Promise.all([roomRef.child('reaction/red').once('value'),roomRef.child('reaction/blue').once('value')]).then(snaps=>{
+  const red=snaps[0].val(),blue=snaps[1].val();
+  if(!red||!blue||red.roundId!==roundId||blue.roundId!==roundId)return;
+  recordReactionResult('red',red);
+  recordReactionResult('blue',blue);
+  const winner=Number(red.elapsedMs)<=Number(blue.elapsedMs)
+   ?{...red,role:'red',name:String(red.playerName||activeReactionNames.red||'').trim()}
+   :{...blue,role:'blue',name:String(blue.playerName||activeReactionNames.blue||'').trim()};
+  const first=rankingData.all[0];
+  const isNewOverallFirst=!!first&&first.roundId===roundId&&first.role===winner.role;
+  showWinnerOverlay(winner,roundId,isNewOverallFirst);
+  clearReactionNamesAfterRoundIfComplete();
+ }).catch(err=>console.warn('승리 화면 표시 확인 실패',err));
+}
 
 function loadReactionPlayerNames(){
  try{reactionPlayerNames=JSON.parse(localStorage.getItem(REACTION_NAMES_KEY)||'null')||{red:'',blue:''};}
@@ -887,5 +980,17 @@ if(role&&roomId){
 }
 })();
 </script>
+
+<div id="winnerOverlay" class="winner-overlay hidden" role="dialog" aria-modal="true">
+ <div id="winnerConfetti" class="winner-confetti" aria-hidden="true"></div>
+ <div id="winnerPanel" class="winner-panel">
+  <div id="winnerTeam" class="winner-team">RED TEAM</div>
+  <div id="winnerPlayer" class="winner-player">선수 이름</div>
+  <div id="winnerTime" class="winner-time">0.000초</div>
+ </div>
+ <div id="winnerRankOne" class="winner-rank-one hidden">1위</div>
+ <div class="winner-dismiss">화면을 클릭하면 측정 화면으로 돌아갑니다</div>
+</div>
+
 </body>
 </html>
