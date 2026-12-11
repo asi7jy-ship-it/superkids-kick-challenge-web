@@ -422,7 +422,7 @@ function saveRankings(){
  localStorage.setItem(RANK_KEY,JSON.stringify(rankingData));
  renderRankings();
 }
-function renderRankList(id,items,latestRecord){
+function renderRankList(id,items,latestByTeam){
  const list=$(id);list.innerHTML='';
  const sorted=items.slice().sort((a,b)=>a.elapsedMs-b.elapsedMs).slice(0,5);
  if(!sorted.length){
@@ -430,6 +430,7 @@ function renderRankList(id,items,latestRecord){
  }
  sorted.forEach((item,index)=>{
   const li=document.createElement('li');
+  const latestRecord=latestByTeam && latestByTeam[item.role];
   if(latestRecord && item.role===latestRecord.role && item.roundId===latestRecord.roundId)li.classList.add('latest-record');
   const no=document.createElement('span');no.className='rank-no';no.textContent=String(index+1).padStart(2,'0');
 
@@ -450,17 +451,21 @@ function renderRankList(id,items,latestRecord){
   detail.append(measurement,time);
   person.append(name,detail);
   li.append(no,person);list.appendChild(li);
- } );
+ });
 }
 function renderRankings(){
  if(!$('redRankList'))return;
- const latestRecord=rankingData.all.reduce((latest,item)=>{
-  if(!latest||Number(item.createdAt||0)>Number(latest.createdAt||0))return item;
-  return latest;
- },null);
- renderRankList('redRankList',rankingData.red,latestRecord);
- renderRankList('blueRankList',rankingData.blue,latestRecord);
- renderRankList('allRankList',rankingData.all,latestRecord);
+ const latestByTeam={red:null,blue:null};
+ rankingData.all.forEach(item=>{
+  const team=item.role==='red'?'red':item.role==='blue'?'blue':null;
+  if(!team)return;
+  if(!latestByTeam[team]||Number(item.createdAt||0)>Number(latestByTeam[team].createdAt||0)){
+   latestByTeam[team]=item;
+  }
+ });
+ renderRankList('redRankList',rankingData.red,latestByTeam);
+ renderRankList('blueRankList',rankingData.blue,latestByTeam);
+ renderRankList('allRankList',rankingData.all,latestByTeam);
 }
 function editRankingName(item){
  const savedName=item.name && item.name!=='RED' && item.name!=='BLUE' ? item.name : '';
