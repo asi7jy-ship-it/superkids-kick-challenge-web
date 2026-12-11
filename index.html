@@ -650,7 +650,6 @@ function startTenSeconds(){
  const startB=Number($('blueScore').textContent)||0;
  const roundId=randomRoomId();
  const startButton=$('start10');
- startButton.textContent='카운트다운 중';
  startButton.disabled=true;
  $('roundResult').textContent='곧 측정이 시작됩니다.';
  $('timer').textContent='3';
@@ -680,7 +679,6 @@ function startTenSeconds(){
   $('timer').textContent='GO!';
   $('timer').className='arena-state go';
   $('start10').className='arena-state go';
-  $('start10').textContent='GO!';
   playGoSound();
   $('roundResult').textContent=selectedDuration+'초 측정 중입니다!';
 
@@ -698,13 +696,11 @@ function startTenSeconds(){
     $('timer').textContent='STOP!';
     $('timer').className='arena-state stop';
     $('start10').className='arena-state stop';
-    $('start10').textContent='STOP!';
     playStopSound();
     speedNeedsReadyReset=true;
     timerHandle=null;
     roundActive=false;
     startButton.disabled=false;
-    startButton.textContent='STOP!';
     roomRef.child('round').update({active:false,endedAt:endAt}).catch(err=>{
      $('roundResult').textContent='종료 기록 저장 실패: '+err.message;
     });
@@ -751,7 +747,6 @@ function startReaction(){
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
  $('reactionCue').textContent='READY!';
  $('reactionCue').className='arena-state waiting';
- playReadySound();
  $('reactionCue').disabled=true;
  $('clearReaction').disabled=true;
  pcReactionPerfFireAt=performance.now()+(fireAt-(Date.now()+serverTimeOffset));
