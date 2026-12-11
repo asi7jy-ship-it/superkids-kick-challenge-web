@@ -133,7 +133,9 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 </head>
 <body>
 
-<audio id="readySound" src="ready.mp3" preload="auto"></audio>
+<audio id="count3Sound" src="count3.mp3" preload="auto"></audio>
+<audio id="count2Sound" src="count2.mp3" preload="auto"></audio>
+<audio id="count1Sound" src="count1.mp3" preload="auto"></audio>
 <audio id="goSound" src="go.mp3" preload="auto"></audio>
 <audio id="stopSound" src="stop.mp3" preload="auto"></audio>
 
@@ -655,7 +657,7 @@ function startTenSeconds(){
  $('timer').textContent='3';
  $('timer').className='arena-state count';
  $('start10').className='arena-state count';
- playReadySound();
+ playCountdownSound(3);
  let countdown=3;
  if(timerHandle){cancelAnimationFrame(timerHandle);clearTimeout(timerHandle);}
  if(countdownHandle)clearInterval(countdownHandle);
@@ -666,7 +668,7 @@ function startTenSeconds(){
    $('timer').textContent=String(countdown);
    $('timer').className='arena-state count';
    $('start10').className='arena-state count';
-   playReadySound();
+   playCountdownSound(countdown);
    return;
   }
   clearInterval(countdownHandle);
@@ -731,7 +733,10 @@ function playCueSound(id,volume=1){
   if(result&&result.catch)result.catch(()=>{});
  }catch(e){}
 }
-function playReadySound(){playCueSound('readySound',0.9);}
+function playCountdownSound(number){
+ const soundId=number===3?'count3Sound':number===2?'count2Sound':'count1Sound';
+ playCueSound(soundId,0.82);
+}
 function playGoSound(){playCueSound('goSound',1);}
 function playStopSound(){playCueSound('stopSound',1);}
 function startReaction(){
