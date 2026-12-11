@@ -500,7 +500,7 @@ function recordReactionResult(team,result){
  const key=team+':'+result.roundId;
  if(seenReactionResults.has(key))return;
  seenReactionResults.add(key);
- const roundName=result.roundId===activeReactionRoundId?String(activeReactionNames[team]||'').trim():String(result.playerName||'').trim();
+ const roundName=String(result.playerName|| (result.roundId===activeReactionRoundId?activeReactionNames[team]:'') || '').trim();
  const previousLatest=rankingData.all.reduce((latest,item)=>Math.max(latest,Number(item.createdAt)||0),0);
  const record={role:team,name:roundName,elapsedMs:Number(result.elapsedMs),roundId:result.roundId,attemptNo:Number(result.attemptNo)||0,createdAt:Math.max(Date.now(),previousLatest+1),label:team.toUpperCase()};
  rankingData[team].push(record);
@@ -643,7 +643,7 @@ function startPC(c){
     if(v&&Number.isFinite(Number(v.elapsedMs))){
      $(r+'Reaction').textContent=(v.elapsedMs/1000).toFixed(3);
      recordReactionResult(r,v);
-     clearReactionNamesAfterRoundIfComplete();
+     checkAndAnnounceReactionWinner(v.roundId);
     }else{$(r+'Reaction').textContent='--'}
    });
   });
@@ -678,6 +678,10 @@ function startPC(c){
   });
   loadRankings();
   loadReactionPlayerNames();
+  loadReactionTeamNames();
+  $('redTeamName').onclick=()=>editReactionTeamName('red');
+  $('blueTeamName').onclick=()=>editReactionTeamName('blue');
+  $('winnerOverlay').onclick=hideWinnerOverlay;
   $('reactionRedName').addEventListener('change',saveReactionPlayerNames);
   $('reactionBlueName').addEventListener('change',saveReactionPlayerNames);
   $('resetRankings').onclick=()=>{
