@@ -40,7 +40,7 @@ label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;fle
 .arena-bottom .arena-state{flex:1;min-height:150px;width:100%;border:0;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(64px,11vw,150px);font-weight:950;letter-spacing:2px;color:#fff;background:#b91c1c;transition:background .12s,transform .12s}
 .arena-bottom .arena-state.go{background:#07843d;transform:scale(1.01)}
 .arena-bottom .arena-state.count{background:#b91c1c}
-.arena-bottom .arena-state.waiting{background:#991b1b}
+.arena-bottom .arena-state.waiting{background:#991b1b;cursor:pointer;border:0}\n.arena-bottom button.arena-state{appearance:none;-webkit-appearance:none}\n.arena-bottom .arena-state.count{background:#facc15;color:#422006}\n.arena-bottom .arena-state.stop{background:#334155;color:#fff;cursor:pointer}
 .arena-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .arena-actions button{font-size:clamp(16px,2vw,22px);padding:14px 24px}
 .arena-team.red-team{background:#fff0f0;border:2px solid #fecaca}
@@ -132,6 +132,11 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
+
+<audio id="readySound" src="ready.mp3" preload="auto"></audio>
+<audio id="goSound" src="go.mp3" preload="auto"></audio>
+<audio id="stopSound" src="stop.mp3" preload="auto"></audio>
+
 <div class="wrap">
 <header><div><h1>🥋 슈퍼키즈 킥 챌린지</h1><div class="sub">RED · BLUE 발차기 측정 시스템</div></div><span id="topStatus" class="status">설정 필요</span></header>
 
@@ -200,8 +205,8 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
  </div>
  </div>
  <div class="arena-bottom">
-  <div id="timer" class="arena-state waiting">준비!</div>
-  <div class="arena-actions"><button id="start10" class="bigbtn">준비!</button><button id="resetScores" class="secondary">점수 초기화</button></div>
+  <button id="start10" type="button" class="arena-state waiting"><span id="timer">READY</span></button>
+  <div class="arena-actions"><button id="resetScores" class="secondary">점수 초기화</button></div>
  </div>
 </div>
 
@@ -216,7 +221,7 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
      <div><label for="reactionRedName" class="red">RED 선수 이름</label><input id="reactionRedName" type="text" maxlength="16" placeholder="RED 선수 이름" autocomplete="off"></div>
      <div><label for="reactionBlueName" class="blue">BLUE 선수 이름</label><input id="reactionBlueName" type="text" maxlength="16" placeholder="BLUE 선수 이름" autocomplete="off"></div>
     </div>
-    <div class="row" style="justify-content:center"><button id="startReaction" class="bigbtn">반응 테스트 시작</button><button id="clearReaction" class="secondary">이번 기록 초기화</button></div>
+    <div class="row" style="justify-content:center"><button id="clearReaction" class="secondary">이번 기록 초기화</button></div>
     <div class="grid reaction-scores" style="margin-top:22px">
      <div class="team arena-team red-team"><b class="red">RED TEAM</b><div id="redReaction" class="score red">--</div><span class="sub">초</span></div>
      <div class="team arena-team blue-team"><b class="blue">BLUE TEAM</b><div id="blueReaction" class="score blue">--</div><span class="sub">초</span></div>
@@ -236,8 +241,8 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
  </div>
  </div>
  <div class="arena-bottom">
-  <div id="reactionCue" class="arena-state waiting">준비!</div>
-  <p class="sub" style="color:#e2e8f0;text-align:center;margin:8px 0 0">초록색 신호가 나타나면 패들을 움직이세요!</p>
+  <button id="reactionCue" type="button" class="arena-state waiting">READY!</button>
+  <p class="sub" style="color:#e2e8f0;text-align:center;margin:8px 0 0">GO! 신호가 나타나면 패들을 움직이세요!</p>
  </div>
 </div>
 </section>
@@ -297,7 +302,7 @@ let cfg=null, db=null, roomRef=null, timerHandle=null, roundActive=false, server
 let reactionSignalAt=0, reactionPerfFireAt=0, reactionRoundId=null, phoneCueAttemptNo=0, phoneCuePlayerName='', reactionArmed=false, reactionSubmitted=false;
 let phoneCount=0, lastHitAt=0, motionStarted=false, sensitivity=7;
 let phoneRound={active:false,startAt:0,endAt:0,id:null};
-let selectedDuration=10, countdownHandle=null, reactionTimeout=null, pcReactionPerfFireAt=0;
+let selectedDuration=10, countdownHandle=null, reactionTimeout=null, pcReactionPerfFireAt=0, speedNeedsReadyReset=false;
 const RANK_KEY='superkidsReactionLeaderboardV1';
 let rankingData={red:[],blue:[],all:[]};
 let reactionPlayerNames={red:'',blue:''};
@@ -572,6 +577,7 @@ function startPC(c){
   roomRef.child('players').onDisconnect().cancel();
   status('클라우드 연결됨');
   $('start10').onclick=startTenSeconds;
+  $('reactionCue').onclick=startReaction;
   document.querySelectorAll('.duration-btn').forEach(btn=>btn.onclick=()=>{
    if(roundActive)return;
    selectedDuration=Number(btn.dataset.seconds)||10;
@@ -609,7 +615,7 @@ function startPC(c){
    localStorage.removeItem('superkidsReactionAttemptNoV1');
    renderRankings();
   };
-  $('startReaction').onclick=startReaction;
+  $('reactionCue').onclick=startReaction;
   $('clearReaction').onclick=()=>{
    if(reactionTimeout)clearTimeout(reactionTimeout);
    roomRef.child('reaction').set(null);roomRef.child('cue').set(null);
@@ -617,8 +623,8 @@ function startPC(c){
    reactionPlayerNames={red:'',blue:''};activeReactionNames={red:'',blue:''};activeReactionRoundId=null;
    localStorage.setItem(REACTION_NAMES_KEY,JSON.stringify(reactionPlayerNames));
    $('redReaction').textContent='--';$('blueReaction').textContent='--';
-   $('reactionCue').textContent='준비!';$('reactionCue').className='arena-state waiting';
-   $('startReaction').disabled=false;$('clearReaction').disabled=false;
+   $('reactionCue').textContent='READY!';$('reactionCue').className='arena-state waiting';$('reactionCue').disabled=false;
+   $('reactionCue').disabled=false;$('clearReaction').disabled=false;
   };
   $('chooseSpeed').onclick=()=>showMode('speed');
   $('chooseReaction').onclick=()=>showMode('reaction');
@@ -630,6 +636,14 @@ function startPC(c){
 
 function startTenSeconds(){
  if(roundActive)return;
+ if(speedNeedsReadyReset){
+  speedNeedsReadyReset=false;
+  $('timer').textContent='READY';
+  $('timer').className='arena-state waiting';
+  $('start10').className='arena-state waiting';
+  $('start10').disabled=false;
+  return;
+ }
  roundActive=true;
  const duration=Math.max(10,Math.min(30,selectedDuration))*1000;
  const startR=Number($('redScore').textContent)||0;
@@ -641,7 +655,8 @@ function startTenSeconds(){
  $('roundResult').textContent='곧 측정이 시작됩니다.';
  $('timer').textContent='3';
  $('timer').className='arena-state count';
- playCountdownBeep();
+ $('start10').className='arena-state count';
+ playReadySound();
  let countdown=3;
  if(timerHandle){cancelAnimationFrame(timerHandle);clearTimeout(timerHandle);}
  if(countdownHandle)clearInterval(countdownHandle);
@@ -651,7 +666,8 @@ function startTenSeconds(){
   if(countdown>0){
    $('timer').textContent=String(countdown);
    $('timer').className='arena-state count';
-   playCountdownBeep();
+   $('start10').className='arena-state count';
+   playReadySound();
    return;
   }
   clearInterval(countdownHandle);
@@ -661,10 +677,11 @@ function startTenSeconds(){
   const endAt=startAt+duration;
   const perfStart=performance.now()+(startAt-(Date.now()+serverTimeOffset));
   const perfEnd=perfStart+duration;
-  $('timer').textContent='시작!';
+  $('timer').textContent='GO!';
   $('timer').className='arena-state go';
-  $('start10').textContent='측정 중';
-  playStartBeep();
+  $('start10').className='arena-state go';
+  $('start10').textContent='GO!';
+  playGoSound();
   $('roundResult').textContent=selectedDuration+'초 측정 중입니다!';
 
   roomRef.child('round').set({
@@ -678,13 +695,16 @@ function startTenSeconds(){
   const updateClock=()=>{
    const remaining=perfEnd-performance.now();
    if(remaining<=0){
-    $('timer').textContent='측정 종료';
-    $('timer').className='arena-state waiting';
-    $('start10').textContent='다시 준비!';
+    $('timer').textContent='STOP!';
+    $('timer').className='arena-state stop';
+    $('start10').className='arena-state stop';
+    $('start10').textContent='STOP!';
+    playStopSound();
+    speedNeedsReadyReset=true;
     timerHandle=null;
     roundActive=false;
     startButton.disabled=false;
-    startButton.textContent='다시 준비!';
+    startButton.textContent='STOP!';
     roomRef.child('round').update({active:false,endedAt:endAt}).catch(err=>{
      $('roundResult').textContent='종료 기록 저장 실패: '+err.message;
     });
@@ -704,25 +724,20 @@ function startTenSeconds(){
   timerHandle=requestAnimationFrame(waitForStart);
  },1000);
 }
-let arenaAudioContext=null;
-function playArenaTone(frequency=880,duration=0.16,volume=0.16){
+function playCueSound(id,volume=1){
+ const audio=$(id);
+ if(!audio)return;
  try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  if(!arenaAudioContext)arenaAudioContext=new AudioCtx();
-  if(arenaAudioContext.state==='suspended')arenaAudioContext.resume();
-  const oscillator=arenaAudioContext.createOscillator();
-  const gain=arenaAudioContext.createGain();
-  oscillator.type='sine';
-  oscillator.frequency.value=frequency;
-  gain.gain.setValueAtTime(volume,arenaAudioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001,arenaAudioContext.currentTime+duration);
-  oscillator.connect(gain);gain.connect(arenaAudioContext.destination);
-  oscillator.start();oscillator.stop(arenaAudioContext.currentTime+duration);
+  audio.pause();
+  audio.currentTime=0;
+  audio.volume=volume;
+  const result=audio.play();
+  if(result&&result.catch)result.catch(()=>{});
  }catch(e){}
 }
-function playCountdownBeep(){playArenaTone(620,0.12,0.13);}
-function playStartBeep(){playArenaTone(1040,0.34,0.22);}
+function playReadySound(){playCueSound('readySound',0.9);}
+function playGoSound(){playCueSound('goSound',1);}
+function playStopSound(){playCueSound('stopSound',1);}
 function startReaction(){
  if(reactionTimeout)cancelAnimationFrame(reactionTimeout);
  const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+serverTimeOffset+wait;
@@ -734,10 +749,10 @@ function startReaction(){
  reactionAttemptNo++;
  localStorage.setItem('superkidsReactionAttemptNoV1',String(reactionAttemptNo));
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
- $('reactionCue').textContent='대기하세요!';
+ $('reactionCue').textContent='READY!';
  $('reactionCue').className='arena-state waiting';
- playCountdownBeep();
- $('startReaction').disabled=true;
+ playReadySound();
+ $('reactionCue').disabled=true;
  $('clearReaction').disabled=true;
  pcReactionPerfFireAt=performance.now()+(fireAt-(Date.now()+serverTimeOffset));
  Promise.all([
@@ -747,18 +762,18 @@ function startReaction(){
   const showGoAtDeadline=()=>{
    const remaining=pcReactionPerfFireAt-performance.now();
    if(remaining>0){reactionTimeout=requestAnimationFrame(showGoAtDeadline);return;}
-   $('reactionCue').textContent='시작!';
+   $('reactionCue').textContent='GO!';
    $('reactionCue').className='arena-state go';
-   playStartBeep();
-   $('startReaction').disabled=false;
+   playGoSound();
+   $('reactionCue').disabled=false;
    $('clearReaction').disabled=false;
    reactionTimeout=null;
   };
   reactionTimeout=requestAnimationFrame(showGoAtDeadline);
  }).catch(err=>{
-  $('startReaction').disabled=false;
+  $('reactionCue').disabled=false;
   $('clearReaction').disabled=false;
-  $('reactionCue').textContent='연결 오류';
+  $('reactionCue').textContent='READY!';
   alert('반응속도 신호 전송 실패: '+err.message);
  });
 }
