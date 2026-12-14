@@ -233,6 +233,74 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
  .ranking-panel{overflow:hidden}
 }
 @media(max-width:850px){.mode-select-grid{grid-template-columns:1fr}}
+
+/* v5.2 dark arena + visible scoreboards */
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#f3f4f6;background:#080b12}
+html,body{background:#080b12!important;color:#f3f4f6!important}
+body{padding:14px}
+.wrap{max-width:1600px}
+header h1{color:#f8fafc}
+.sub,.rank-note,label{color:#aab4c4}
+.card,.mode-choice,.team,.ranking-section{background:#151c2b!important;color:#f3f4f6;border-color:#303b50!important;box-shadow:0 8px 26px rgba(0,0,0,.28)}
+button.secondary{background:#263247!important;color:#f8fafc!important}
+input{background:#0d1421!important;color:#fff!important;border-color:#46536a!important}
+input::placeholder{color:#8995a8}
+.status{background:#26344b;color:#e5edff}
+.rank-list li{background:#202b3e!important;color:#f8fafc}
+.rank-list li.empty{color:#8995a8}
+.rank-name-edit{color:#f8fafc!important}
+.rank-measurement,.rank-detail{color:#aab4c4!important}
+.rank-list li.latest-record{background:#263b60!important;border-color:#6d91d5!important}
+.rank-list li.latest-record .rank-name-edit,.rank-list li.latest-record .rank-detail,
+.rank-list li.latest-record .rank-measurement{color:#fff!important}
+.ranking-section.all-rank h3{color:#e5e7eb}
+.arena-bottom{background:#101827!important;border:1px solid #29364c;box-shadow:0 12px 36px rgba(0,0,0,.42)}
+.arena-team.red-team{background:#351d28!important;border-color:#7f3445!important}
+.arena-team.blue-team{background:#172b49!important;border-color:#315c91!important}
+.arena-team .score{color:#f8fafc}
+.power-note{background:#202b3e!important}
+.power-note .sub{color:#cbd5e1}
+.mode-choice{background:#151c2b!important;color:#fff!important}
+.mode-choice span{color:#aab4c4!important}
+.warn{background:#38251c;color:#ffd7b5}
+.good{background:#123427;color:#b9f6d5}
+.meter{background:#263247}
+#guide{background:#151c2b!important;color:#f3f4f6;border-color:#303b50}
+.code{background:#0d1421;color:#e5e7eb}
+.speed-arena .arena-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,.8fr);gap:12px;align-items:stretch}
+.speed-arena .speed-top-card{height:100%;min-height:0;overflow:auto}
+.speed-arena .speed-ranking-panel{height:100%;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.speed-arena .speed-ranking-panel .ranking-section{margin-top:12px}
+.speed-arena .speed-ranking-panel .rank-list{gap:8px}
+.speed-arena .speed-ranking-panel .rank-list li{padding:12px 10px;font-size:15px}
+.speed-arena .speed-ranking-panel .rank-time{font-size:15px}
+.speed-arena #soloSpeedPanel{background:#101827!important;border-color:#40506b!important}
+.speed-arena #soloSpeedPanel .score{font-size:clamp(72px,8vw,118px);color:#fff}
+.speed-arena #soloSpeedPanel .personal-name-wrap{width:100%}
+.speed-arena .arena-bottom{flex:0 0 34vh;min-height:190px;max-height:38vh}
+.speed-arena .arena-bottom .arena-state{min-height:0;height:100%;font-size:clamp(64px,10vw,150px)}
+.reaction-arena .arena-top{min-height:0}
+.reaction-arena .reaction-layout{grid-template-columns:minmax(0,1.4fr) minmax(340px,.9fr);gap:12px}
+.reaction-arena .reaction-main .card{background:#151c2b!important;color:#f8fafc}
+.reaction-arena .ranking-panel{background:#151c2b!important;color:#f8fafc}
+.reaction-arena .ranking-section{background:#101827!important}
+.reaction-arena .arena-bottom{flex:0 0 34vh;min-height:190px;max-height:38vh}
+.reaction-arena .arena-bottom .arena-state{min-height:0;height:75%;font-size:clamp(64px,10vw,150px)}
+.reaction-arena .live-reaction-time{font-size:clamp(34px,5vw,72px);margin:4px 0}
+.reaction-arena .rank-actions{margin-top:auto}
+@media(min-width:1000px) and (min-height:650px){
+ .speed-arena .arena-top{grid-template-columns:minmax(0,1.7fr) minmax(290px,.8fr)}
+ .speed-arena .speed-top-card,.speed-arena .speed-ranking-panel{min-height:0}
+ .speed-arena .arena-bottom{flex-basis:31vh}
+ .reaction-arena .arena-bottom{flex-basis:31vh}
+}
+@media(max-width:999px){
+ .speed-arena .arena-top{display:flex;flex-direction:column;overflow:visible}
+ .speed-arena .speed-ranking-panel{height:auto;max-height:none}
+ .speed-arena .arena-bottom,.reaction-arena .arena-bottom{max-height:none;flex-basis:auto}
+ .reaction-arena .reaction-layout{grid-template-columns:1fr}
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -292,7 +360,7 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
  <div class="card"><h2>측정 안내</h2><p class="sub">휴대폰은 패들 뒷면 중앙에 단단히 고정하세요. 스피드 발차기 POWER는 PC 화면에서 조절할 수 있습니다.</p><div class="row"><button id="newRoom" class="secondary">새 경기방 만들기</button><button id="showSetup" class="secondary">연결 설정 변경</button></div></div>
 </div>
 
-<div id="speedScreen" class="hidden arena-screen">
+<div id="speedScreen" class="hidden arena-screen speed-arena">
  <div class="row" style="justify-content:space-between;margin:8px 0 14px"><h2>스피드 발차기</h2><button class="secondary backHome">처음 화면</button></div>
  <div class="arena-top">
  <div class="card speed-top-card">
@@ -326,8 +394,12 @@ ol{padding-left:22px;line-height:1.7}.code{font-family:ui-monospace,monospace;ba
   <div id="soloSpeedPanel" class="team arena-team hidden">
    <div class="personal-name-wrap"><label for="soloSpeedPlayerName">참가자 이름</label><input id="soloSpeedPlayerName" type="text" maxlength="16" placeholder="참가자 이름" autocomplete="off"></div>
    <h2 id="soloSpeedName">개인전</h2><div id="soloScore" class="score">0</div><span class="sub">회</span>
-   <div class="personal-speed-ranking"><b>개인 스피드 TOP 5</b><ol id="soloSpeedRankList" class="rank-list"></ol></div>
   </div>
+  <aside id="speedRankingPanel" class="card ranking-panel speed-ranking-panel hidden">
+   <div class="row" style="justify-content:space-between;align-items:center"><h2>개인 스피드 TOP 5</h2><span class="status">많은 순</span></div>
+   <div class="ranking-section all-rank"><h3>개인 TOP 5</h3><ol id="soloSpeedRankList" class="rank-list"></ol></div>
+   <p class="rank-note">발차기 횟수가 많은 순서로 표시됩니다.</p>
+  </aside>
   <p id="roundResult" class="sub" style="text-align:center;margin:4px 0">측정 시간을 선택하고 시작하세요.</p>
  </div>
  </div>
@@ -1088,6 +1160,7 @@ function showMode(mode){
  hide('homeScreen');
  const personal=selectedMode==='personal';
  $('soloSpeedPanel').classList.toggle('hidden',!personal);
+ $('speedRankingPanel').classList.toggle('hidden',!personal);
  document.querySelectorAll('.red-power,.blue-power').forEach(el=>el.classList.toggle('hidden',personal));
  document.querySelectorAll('.arena-team.red-team,.arena-team.blue-team').forEach(el=>el.classList.toggle('hidden',personal));
  $('teamReactionNames').classList.toggle('hidden',personal);$('soloReactionName').classList.toggle('hidden',!personal);
