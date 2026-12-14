@@ -341,6 +341,133 @@ input::placeholder{color:#8995a8}
  .reaction-arena .arena-bottom .reaction-trigger{min-height:200px}
 }
 
+
+/* v6.0: rebuild PC interface to match the neon Kick Challenge concept */
+:root{color-scheme:dark}
+html,body{margin:0!important;background:#030711!important;color:#f8fbff!important;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+body{padding:0!important;overflow:hidden}
+.wrap{width:min(96vw,1800px)!important;max-width:none!important;height:100vh!important;max-height:100vh!important;margin:0 auto!important;padding:14px 18px!important;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+#pc{flex:1;min-height:0;overflow:hidden}
+.hidden{display:none!important}
+.neon-mode-screen{height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 45%,#0b1c39 0,#030711 68%)}
+.neon-brand{display:flex;align-items:center;gap:16px;color:#fff}
+.brand-mark{font-size:52px;filter:drop-shadow(0 0 12px #248cff)}
+.brand-small{font-size:15px;font-weight:800;letter-spacing:.08em}
+.brand-title{font-size:clamp(34px,4vw,64px);font-weight:1000;line-height:1.05;letter-spacing:.02em}
+.brand-en{font-size:13px;letter-spacing:.25em;color:#a8c7f5;font-weight:800}
+.mode-select-heading{font-size:clamp(28px,3vw,46px);font-weight:950;margin-top:48px;text-shadow:0 0 20px #147bff}
+.neon-subtitle{color:#a9bdd8;font-size:17px;margin:10px 0 30px}
+.neon-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(300px,480px));gap:24px;width:min(100%,1000px)}
+.neon-mode-card{border:2px solid #398fff;border-radius:24px;min-height:230px;background:linear-gradient(145deg,#08172f,#0c2b58);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 0 14px #087dff77,inset 0 0 30px #087dff22;cursor:pointer;transition:.18s}
+.neon-mode-card:hover,.neon-mode-card:focus{transform:translateY(-3px);box-shadow:0 0 24px #168bff}
+.neon-mode-card strong{font-size:clamp(30px,3vw,44px);font-weight:1000}
+.neon-mode-card span:last-child{font-size:16px;color:#c4d7f1}
+.mode-emoji{font-size:48px}
+.neon-mode-card.team{border-color:#e34a57;background:linear-gradient(145deg,#260d1a,#4b1726);box-shadow:0 0 14px #f43f5e55,inset 0 0 30px #f43f5e22}
+.mode-setup-row{margin-top:28px}
+.neon-utility{background:linear-gradient(#17243a,#0d1728);border:1px solid #7186a5;color:#fff;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:850;cursor:pointer}
+.neon-header{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:92px;padding:2px 4px 12px;border-bottom:1px solid #1a3456}
+.neon-brand.compact .brand-mark{font-size:40px}
+.neon-brand.compact .brand-title{font-size:34px}
+.neon-brand.compact .brand-small{font-size:11px}
+.neon-brand.compact .brand-en{font-size:10px}
+.header-tools{display:flex;align-items:center;gap:10px}
+.neon-icon-btn{min-width:72px;min-height:68px;border:2px solid #7187a5;border-radius:15px;background:linear-gradient(145deg,#18263a,#08111f);color:#fff;font-size:27px;font-weight:900;cursor:pointer}
+.neon-icon-btn small{display:block;font-size:11px}
+.neon-tabs{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid #126bcb;border-radius:18px;box-shadow:0 0 14px #087dff55}
+.mode-indicator{padding:10px 16px;font-size:19px;font-weight:900;color:#dbeafe}
+.neon-tab{border:1px solid #536985;background:#101b2c;color:#dce9fa;border-radius:13px;padding:13px 18px;font-size:18px;font-weight:900;cursor:pointer}
+.neon-tab.active{border:2px solid #1d9bff;color:#fff;background:linear-gradient(135deg,#063c83,#075ac0);box-shadow:0 0 14px #078bff}
+.neon-arena{height:100%;min-height:0;display:flex;flex-direction:column;gap:12px}
+.neon-arena-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(370px,1fr);gap:18px;flex:1;min-height:0}
+.neon-main-panel,.neon-ranking-panel{min-height:0;border:2px solid #54789e;border-radius:24px;background:linear-gradient(145deg,#071426,#050b17);box-shadow:0 0 15px #0d7cff33,inset 0 0 22px #0c4a8a22;padding:18px;overflow:hidden;position:relative}
+.neon-player-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 16px;border:1px solid #405a7b;border-radius:18px;background:linear-gradient(90deg,#142238,#0b1525);margin-bottom:16px;min-height:82px}
+.player-name-box{display:flex;align-items:center;gap:12px;min-width:0}
+.player-name-box>span,.duration-box>span{font-size:16px;color:#d4e5f8;font-weight:800;white-space:nowrap}
+.player-name-display{font-size:clamp(26px,3vw,48px);font-weight:1000;color:#fff;white-space:nowrap}
+.name-edit-label{font-size:24px;color:#8fc8ff;cursor:pointer}
+.player-name-box input{width:150px;max-width:18vw;padding:7px 9px;border-radius:8px;background:#0a1423;color:#fff;border:1px solid #45617f}
+.duration-box{display:flex;align-items:center;gap:12px}
+.duration-picks{display:flex;gap:8px}
+.duration-btn{border:2px solid #60758e;background:#101a2a;color:#fff;border-radius:12px;padding:12px 18px;font-size:19px;font-weight:900;cursor:pointer}
+.duration-btn.selected{border-color:#1c9cff;background:linear-gradient(145deg,#0758bd,#087eff);box-shadow:0 0 13px #168bff}
+.neon-score-panel{height:calc(100% - 190px);min-height:260px;position:relative;border:3px solid #00aaff;border-radius:28px;background:radial-gradient(ellipse at 50% 100%,#0759c4 0,#06204b 55%,#041329 100%);box-shadow:0 0 18px #00aaff,inset 0 0 35px #087dff77;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.neon-score-panel:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 70px,#168bff14 72px 95px);pointer-events:none}
+.kick-silhouette{position:absolute;left:7%;top:28%;font-size:90px;opacity:.32}
+.score-caption{font-size:clamp(25px,2.6vw,42px);font-weight:950;z-index:1}
+.neon-big-score{font-size:clamp(110px,15vw,230px)!important;line-height:.9!important;font-weight:1000!important;color:#fff!important;text-shadow:0 0 20px #8ccaff;z-index:1}
+.score-unit{font-size:clamp(35px,4vw,62px);font-weight:1000;z-index:1}
+.team-speed-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.team-speed-grid .team{border-radius:18px;padding:18px;background:#101b2b;border:2px solid #425a76}
+.team-speed-grid .red-team{border-color:#c43c50;background:#30121e}
+.team-speed-grid .blue-team{border-color:#286fc5;background:#0c2140}
+.team-speed-grid .score{font-size:clamp(70px,9vw,130px);font-weight:1000}
+.power-drawer{margin-top:12px}
+.power-drawer details{color:#d5e6fa;background:#0d1829;border:1px solid #304b6b;border-radius:12px;padding:8px 14px}
+.power-drawer summary{cursor:pointer;font-weight:850}
+.power-drawer .power-controls{grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.power-drawer input{width:100%}
+.power-drawer .team{padding:10px;background:#101b2b;border-radius:10px}
+.power-note{padding:5px 12px;color:#9fb7d5}
+.neon-muted,.rank-note{color:#a9bdd8;font-size:13px}
+.neon-ranking-panel{display:flex;flex-direction:column}
+.ranking-title{margin:-18px -18px 14px;padding:18px 14px;text-align:center;background:linear-gradient(100deg,#09264a,#0757b8,#09264a);border-bottom:2px solid #168bff;font-size:clamp(22px,2.3vw,34px);font-weight:1000;display:flex;align-items:center;justify-content:center;gap:14px}
+.ranking-title span:last-child{font-size:12px;background:#18395f;border-radius:20px;padding:6px 10px}
+.ranking-table-head{display:grid;grid-template-columns:.65fr 1.2fr .9fr;background:#101c2d;border-radius:12px;padding:10px;text-align:center;color:#d9eaff}
+.neon-rank-list{display:flex;flex-direction:column;gap:8px;list-style:none;padding:0;margin:10px 0;flex:1;min-height:0}
+.neon-rank-list li{display:grid;grid-template-columns:.65fr 1.2fr .9fr;align-items:center;text-align:center;padding:12px 10px;border-radius:12px;background:linear-gradient(90deg,#111f32,#17263b);border:1px solid #293e59;color:#fff;font-size:clamp(15px,1.3vw,21px);font-weight:850;min-height:48px}
+.neon-rank-list li.latest-record{border:2px solid #f7c928;background:linear-gradient(90deg,#483600,#18263b);box-shadow:0 0 13px #f7c92877}
+.neon-rank-list .rank-person{display:contents}
+.neon-rank-list .rank-name-edit{grid-column:2;grid-row:1;text-align:center;font-size:inherit;color:#fff}
+.neon-rank-list .rank-detail{display:none}
+.neon-rank-list .rank-time{grid-column:3;grid-row:1;text-align:center;font-size:inherit;color:#fff}
+.neon-rank-list li:before{content:counter(list-item) "위";grid-column:1}
+.rank-actions{margin-top:auto;display:flex;justify-content:flex-end}
+.rank-note{margin-top:8px}
+.neon-start-bar{height:112px;min-height:90px;border:2px solid #178cff;border-radius:20px;background:#050d1b;box-shadow:0 0 14px #087dff77;display:flex;align-items:center;justify-content:center;gap:24px;padding:10px}
+.start-caption{font-size:clamp(22px,2.2vw,34px);font-weight:950;color:#e7f2ff}
+.neon-start-button{min-width:300px;height:80px;border:2px solid #1e9bff;border-radius:15px;background:linear-gradient(120deg,#05275a,#087dff);color:#fff;font-size:clamp(36px,4vw,58px);font-weight:1000;box-shadow:0 0 15px #168bff;cursor:pointer}
+.neon-start-button.count{background:linear-gradient(120deg,#694500,#d69b00);border-color:#ffe26b}
+.neon-start-button.go{background:linear-gradient(120deg,#00602a,#00bd57);border-color:#4bff9a}
+.neon-start-button.stop{background:linear-gradient(120deg,#7c101b,#e11d32);border-color:#ff6472}
+.neon-reaction-bar{height:32vh;min-height:190px;max-height:280px;border:2px solid #54789e;border-radius:24px;padding:10px;background:#050d1b;box-shadow:0 0 14px #087dff44}
+.reaction-trigger{width:100%;height:100%;border:3px solid #168bff;border-radius:20px;background:linear-gradient(140deg,#071c42,#083b82);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 18px #168bff,inset 0 0 30px #168bff44}
+.reaction-trigger #reactionCueLabel{font-size:clamp(65px,8vw,125px);font-weight:1000;line-height:1}
+.reaction-trigger .live-reaction-time{font-size:clamp(50px,6vw,90px);font-weight:1000;color:#d9edff;line-height:1.05;margin:5px 0 0}
+.reaction-trigger.go{background:linear-gradient(140deg,#005322,#00a94a);border-color:#00ff75;box-shadow:0 0 22px #00ff75,inset 0 0 35px #00ff7544}
+.reaction-trigger.go #reactionCueLabel,.reaction-trigger.go .live-reaction-time{color:#fff;text-shadow:0 0 20px #00ff75}
+.reaction-help{color:#9db5d4;text-align:center;margin-top:14px;font-size:15px}
+.reaction-team-results{margin-top:20px}
+.neon-reaction-result{height:50%;min-height:220px;border:3px solid #168bff;border-radius:22px;background:linear-gradient(140deg,#071c42,#083b82);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 18px #168bff55}
+.neon-reaction-result .score{font-size:clamp(70px,10vw,140px);font-weight:1000}
+.team-name-fields{display:flex;gap:12px}
+.team-name-fields>div{display:flex;flex-direction:column;gap:5px}
+.team-name-fields input{max-width:150px}
+.neon-home{height:100%;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.neon-connect-card{border:2px solid #54789e;border-radius:20px;background:#0a1424;padding:18px;box-shadow:0 0 14px #087dff33}
+.section-title{font-size:24px;font-weight:950}
+.neon-qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.neon-qr-card{border:2px solid #3e638a;border-radius:16px;padding:14px;text-align:center;background:#101d30}
+.neon-qr-card.red-qr{border-color:#bd354b}.neon-qr-card.blue-qr{border-color:#2679d2}
+.neon-qr-card .qr{background:#fff;padding:12px;width:max-content;margin:10px auto;border-radius:8px}
+.solo-qr{width:min(100%,400px);margin:12px auto}
+.neon-utility-row{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.mode-pick-card .neon-mode-card{min-height:130px}
+.mode-pick-card .mode-emoji{font-size:30px}
+.mode-pick-card .neon-mode-card strong{font-size:24px}
+#modeSelectScreen~*{}
+@media(max-width:1050px){
+ body{overflow:auto}.wrap{height:auto!important;min-height:100vh;overflow:visible}
+ .neon-header{flex-wrap:wrap}.neon-arena{height:auto}.neon-arena-grid{grid-template-columns:1fr}
+ .neon-main-panel{min-height:480px}.neon-ranking-panel{min-height:420px}
+ .neon-start-bar{margin-bottom:10px}.neon-tabs{order:3;width:100%;justify-content:center}
+}
+@media(max-height:760px) and (min-width:1051px){
+ .wrap{padding:8px 14px!important;gap:6px}.neon-header{min-height:70px}.neon-brand.compact .brand-title{font-size:28px}
+ .neon-main-panel,.neon-ranking-panel{padding:12px}.ranking-title{margin:-12px -12px 10px;padding:12px}
+ .neon-score-panel{min-height:190px}.neon-start-bar{height:84px;min-height:80px}
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -371,122 +498,132 @@ input::placeholder{color:#8995a8}
 </section>
 
 <section id="pc" class="hidden">
-<div id="modeSelectScreen" class="card">
- <h2 style="text-align:center">측정 방식을 선택하세요</h2>
- <p class="sub" style="text-align:center">QR코드를 만들기 전에 경기 방식을 선택합니다.</p>
- <div class="mode-select-grid">
-  <button id="selectPersonalMode" class="mode-choice mode-select-card"><strong>👤 개인전</strong><span>핸드폰 1대 · 참가자별 기록 경쟁</span></button>
-  <button id="selectTeamMode" class="mode-choice mode-select-card"><strong>🏆 팀 대결</strong><span>핸드폰 2대 · RED / BLUE 대결</span></button>
+
+<div id="modeSelectScreen" class="neon-mode-screen">
+ <div class="neon-brand"><div class="brand-mark">🥋</div><div><div class="brand-small">태아일체 슈퍼키즈 태권도장</div><div class="brand-title">킥 챌린지</div><div class="brand-en">KICK CHALLENGE</div></div></div>
+ <div class="mode-select-heading">측정 방식을 선택하세요</div>
+ <p class="neon-subtitle">QR코드를 만들기 전에 경기 방식을 선택합니다.</p>
+ <div class="neon-mode-grid">
+  <button id="selectPersonalMode" class="neon-mode-card personal"><span class="mode-emoji">👤</span><strong>개인전</strong><span>핸드폰 1대 · 참가자별 기록 경쟁</span></button>
+  <button id="selectTeamMode" class="neon-mode-card team"><span class="mode-emoji">🏆</span><strong>팀 대결</strong><span>핸드폰 2대 · RED / BLUE 대결</span></button>
  </div>
- <div class="row" style="justify-content:center;margin-top:18px"><button id="modeShowSetup" class="secondary">연결 설정 변경</button></div>
-</div>
-<div id="homeScreen" class="hidden">
- <div class="card" id="connectionPanel">
-  <div class="row" style="justify-content:space-between"><div><h2 id="connectionTitle">스마트폰 연결</h2><p id="connectionHelp" class="sub">스마트폰으로 QR코드를 촬영하세요.</p></div><span id="roomBadge" class="status"></span></div>
-  <div id="teamQrGrid" class="grid">
-   <div class="team"><h2 class="red">RED</h2><div id="qrRed" class="qr"></div><div id="redState" class="sub">연결 대기</div></div>
-   <div class="team"><h2 class="blue">BLUE</h2><div id="qrBlue" class="qr"></div><div id="blueState" class="sub">연결 대기</div></div>
-  </div>
-  <div id="personalQrPanel" class="hidden team"><h2>개인전 센서</h2><div id="personalQr"></div><div id="soloState" class="sub">연결 대기</div></div>
-  <div class="row" style="justify-content:center;margin-top:8px"><button id="changeMode" class="secondary">측정 방식 변경</button></div>
- </div>
- <div class="card">
-  <h2>측정 모드를 선택하세요</h2>
-  <div class="mode-pick">
-   <button id="chooseSpeed" class="mode-choice"><strong>🥋 스피드 발차기</strong><span>정해진 시간 동안 발차기 횟수 측정</span></button>
-   <button id="chooseReaction" class="mode-choice"><strong>⚡ 반응속도 측정</strong><span>시작 신호에 반응하는 속도 측정</span></button>
-  </div>
- </div>
- <div class="card"><h2>측정 안내</h2><p class="sub">휴대폰은 패들 뒷면 중앙에 단단히 고정하세요. 스피드 발차기 POWER는 PC 화면에서 조절할 수 있습니다.</p><div class="row"><button id="newRoom" class="secondary">새 경기방 만들기</button><button id="showSetup" class="secondary">연결 설정 변경</button></div></div>
+ <div class="mode-setup-row"><button id="modeShowSetup" class="neon-utility">⚙ 연결 설정 변경</button></div>
 </div>
 
-<div id="speedScreen" class="hidden arena-screen speed-arena">
- <div class="row" style="justify-content:space-between;margin:8px 0 14px"><h2>스피드 발차기</h2><button class="secondary backHome">처음 화면</button></div>
- <div class="arena-top">
- <div class="card speed-top-card">
-  <h2>POWER 설정</h2>
-  <p class="sub">슬라이더를 움직이면 해당 팀 휴대폰에 즉시 적용됩니다.</p>
-  <div class="grid power-controls">
-   <div class="team power-control red-power">
-    <label for="redPower">RED POWER <strong id="redPowerValue">7.0kg</strong></label>
-    <input id="redPower" type="range" min="3.0" max="10.0" step="0.1" value="7.0" style="padding:0;margin:10px 0;width:100%">
-    <p class="sub">감지 기준 <strong id="redPowerThreshold">9.0 m/s²</strong></p>
+<div id="homeScreen" class="hidden neon-home">
+ <div class="neon-header">
+  <div class="neon-brand compact"><div class="brand-mark">🥋</div><div><div class="brand-small">태아일체 슈퍼키즈 태권도장</div><div class="brand-title">킥 챌린지</div><div class="brand-en">KICK CHALLENGE</div></div></div>
+  <div class="header-tools"><button id="showSetup" class="neon-utility">⚙ 설정</button></div>
+ </div>
+ <div class="neon-connect-card">
+  <div class="section-title">스마트폰 연결 <span id="roomBadge" class="status"></span></div>
+  <p id="connectionHelp" class="neon-muted">스마트폰으로 QR코드를 촬영하세요.</p>
+  <div id="teamQrGrid" class="neon-qr-grid">
+   <div class="neon-qr-card red-qr"><h2>RED SENSOR</h2><div id="qrRed" class="qr"></div><div id="redState" class="neon-muted">연결 대기</div></div>
+   <div class="neon-qr-card blue-qr"><h2>BLUE SENSOR</h2><div id="qrBlue" class="qr"></div><div id="blueState" class="neon-muted">연결 대기</div></div>
+  </div>
+  <div id="personalQrPanel" class="neon-qr-card solo-qr hidden"><h2>PERSONAL SENSOR</h2><div id="personalQr"></div><div id="soloState" class="neon-muted">연결 대기</div></div>
+  <div class="neon-utility-row"><button id="changeMode" class="neon-utility">측정 방식 변경</button><button id="newRoom" class="neon-utility">새 경기방 만들기</button></div>
+ </div>
+ <div class="neon-connect-card mode-pick-card">
+  <div class="section-title">측정 종목 선택</div>
+  <div class="neon-mode-grid two">
+   <button id="chooseSpeed" class="neon-mode-card selected"><span class="mode-emoji">🥋</span><strong>스피드 발차기</strong><span>정해진 시간 동안 발차기 횟수 측정</span></button>
+   <button id="chooseReaction" class="neon-mode-card"><span class="mode-emoji">⚡</span><strong>반응속도 측정</strong><span>랜덤 신호에 반응하는 속도 측정</span></button>
+  </div>
+ </div>
+</div>
+
+<div id="speedScreen" class="hidden arena-screen speed-arena neon-arena">
+ <header class="neon-header">
+  <div class="neon-brand compact"><div class="brand-mark">🥋</div><div><div class="brand-small">태아일체 슈퍼키즈 태권도장</div><div class="brand-title">킥 챌린지</div><div class="brand-en">KICK CHALLENGE</div></div></div>
+  <nav class="neon-tabs">
+   <span class="mode-indicator" id="speedModeLabel">👤 개인전</span>
+   <button class="neon-tab active nav-speed">🥋 스피드 발차기</button>
+   <button class="neon-tab nav-reaction">◉ 반응속도 측정</button>
+  </nav>
+  <div class="header-tools"><button class="backHome neon-icon-btn">⌂<small>처음으로</small></button><button class="neon-icon-btn nav-settings">⚙<small>설정</small></button><button id="resetScores" class="neon-icon-btn">⟳<small>점수 초기화</small></button></div>
+ </header>
+ <div class="neon-arena-grid">
+  <main class="neon-main-panel">
+   <div class="neon-player-bar">
+    <div class="player-name-box"><span>참가자</span><div id="soloSpeedName" class="player-name-display">개인전</div><label class="name-edit-label" for="soloSpeedPlayerName">✎</label><input id="soloSpeedPlayerName" type="text" maxlength="16" placeholder="참가자 이름" autocomplete="off"></div>
+    <div class="duration-box"><span>측정 시간</span><div class="duration-picks"><button class="duration-btn selected" data-seconds="10">10초</button><button class="duration-btn" data-seconds="20">20초</button><button class="duration-btn" data-seconds="30">30초</button></div></div>
    </div>
-   <div class="team power-control blue-power">
-    <label for="bluePower">BLUE POWER <strong id="bluePowerValue">7.0kg</strong></label>
-    <input id="bluePower" type="range" min="3.0" max="10.0" step="0.1" value="7.0" style="padding:0;margin:10px 0;width:100%">
-    <p class="sub">감지 기준 <strong id="bluePowerThreshold">9.0 m/s²</strong></p>
+   <div class="team-speed-grid">
+    <div class="team arena-team red-team"><button type="button" id="redSpeedTeamName" class="team-name-button red">RED TEAM</button><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
+    <div class="team arena-team blue-team"><button type="button" id="blueSpeedTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
    </div>
-  </div>
-  <div class="card power-note">
-   <p class="sub" style="margin:0">3.0kg = 약한 발차기도 감지 · 10.0kg = 강한 발차기만 감지</p>
-  </div>
-  <h2>측정 시간 선택</h2>
-  <div class="duration-picks">
-   <button class="duration-btn selected" data-seconds="10">10초</button>
-   <button class="duration-btn" data-seconds="20">20초</button>
-   <button class="duration-btn" data-seconds="30">30초</button>
-  </div>
-  <div class="grid">
-   <div class="team arena-team red-team"><button type="button" id="redSpeedTeamName" class="team-name-button red">RED TEAM</button><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
-   <div class="team arena-team blue-team"><button type="button" id="blueSpeedTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
-  </div>
-  <div id="soloSpeedPanel" class="team arena-team hidden">
-   <div class="personal-name-wrap"><label for="soloSpeedPlayerName">참가자 이름</label><input id="soloSpeedPlayerName" type="text" maxlength="16" placeholder="참가자 이름" autocomplete="off"></div>
-   <h2 id="soloSpeedName">개인전</h2><div id="soloScore" class="score">0</div><span class="sub">회</span>
-  </div>
-  <aside id="speedRankingPanel" class="card ranking-panel speed-ranking-panel hidden">
-   <div class="row" style="justify-content:space-between;align-items:center"><h2>개인 스피드 TOP 5</h2><span class="status">많은 순</span></div>
-   <div class="ranking-section all-rank"><h3>개인 TOP 5</h3><ol id="soloSpeedRankList" class="rank-list"></ol></div>
+   <div id="soloSpeedPanel" class="neon-score-panel">
+    <div class="kick-silhouette">🥋</div><div class="score-caption">발차기 횟수</div><div id="soloScore" class="score neon-big-score">0</div><div class="score-unit">회</div>
+   </div>
+   <div class="power-drawer">
+    <details><summary>⚙ POWER 감도 설정</summary>
+     <div class="grid power-controls">
+      <div class="team power-control red-power"><label for="redPower">RED POWER <strong id="redPowerValue">7.0kg</strong></label><input id="redPower" type="range" min="3.0" max="10.0" step="0.1" value="7.0"><p class="sub">감지 기준 <strong id="redPowerThreshold">9.0 m/s²</strong></p></div>
+      <div class="team power-control blue-power"><label for="bluePower">BLUE POWER <strong id="bluePowerValue">7.0kg</strong></label><input id="bluePower" type="range" min="3.0" max="10.0" step="0.1" value="7.0"><p class="sub">감지 기준 <strong id="bluePowerThreshold">9.0 m/s²</strong></p></div>
+     </div>
+     <div class="power-note"><p class="sub">3.0kg = 약한 발차기도 감지 · 10.0kg = 강한 발차기만 감지</p></div>
+    </details>
+   </div>
+   <p id="roundResult" class="neon-muted">측정 시간을 선택하고 시작하세요.</p>
+  </main>
+  <aside id="speedRankingPanel" class="neon-ranking-panel">
+   <div class="ranking-title">🏆 개인전 기록 TOP 5 <span>많은 순</span></div>
+   <div class="ranking-table-head"><b>순위</b><b>이름</b><b>기록(10초)</b></div>
+   <ol id="soloSpeedRankList" class="rank-list neon-rank-list"></ol>
+   <div class="rank-actions"><button id="resetSpeedRankings" class="neon-utility">순위표 초기화</button></div>
    <p class="rank-note">발차기 횟수가 많은 순서로 표시됩니다.</p>
   </aside>
-  <p id="roundResult" class="sub" style="text-align:center;margin:4px 0">측정 시간을 선택하고 시작하세요.</p>
  </div>
- </div>
- <div class="arena-bottom">
-  <button id="start10" type="button" class="arena-state waiting"><span id="timer">READY</span></button>
-  <div class="arena-actions"><button id="resetScores" class="secondary">점수 초기화</button></div>
+ <div class="neon-start-bar">
+  <div class="start-caption">측정 준비 중</div><button id="start10" class="neon-start-button"><span id="timer">시작!</span></button>
  </div>
 </div>
 
-<div id="reactionScreen" class="hidden arena-screen reaction-arena">
- <div class="row" style="justify-content:space-between;margin:8px 0 14px"><h2>반응속도 측정</h2><button class="secondary backHome">처음 화면</button></div>
- <div class="arena-top">
- <div class="reaction-layout">
-  <div class="reaction-main">
-   <div class="card">
-    <p class="sub" style="text-align:center;font-size:16px">먼저 선수 이름을 입력한 뒤 시작 버튼을 누르세요. 신호가 초록색으로 바뀌면 패들을 움직이세요.</p>
-    <div class="grid reaction-name-fields" style="margin:12px 0 18px" id="teamReactionNames">
-     <div><label for="reactionRedName" class="red">RED 선수 이름</label><input id="reactionRedName" type="text" maxlength="16" placeholder="RED 선수 이름" autocomplete="off"></div>
-     <div><label for="reactionBlueName" class="blue">BLUE 선수 이름</label><input id="reactionBlueName" type="text" maxlength="16" placeholder="BLUE 선수 이름" autocomplete="off"></div>
+<div id="reactionScreen" class="hidden arena-screen reaction-arena neon-arena">
+ <header class="neon-header">
+  <div class="neon-brand compact"><div class="brand-mark">🥋</div><div><div class="brand-small">태아일체 슈퍼키즈 태권도장</div><div class="brand-title">킥 챌린지</div><div class="brand-en">KICK CHALLENGE</div></div></div>
+  <nav class="neon-tabs">
+   <span class="mode-indicator" id="reactionModeLabel">👤 개인전</span>
+   <button class="neon-tab nav-speed">🥋 스피드 발차기</button>
+   <button class="neon-tab active nav-reaction">◉ 반응속도 측정</button>
+  </nav>
+  <div class="header-tools"><button class="backHome neon-icon-btn">⌂<small>처음으로</small></button><button class="neon-icon-btn nav-settings" class="neon-icon-btn">⚙<small>설정</small></button><button id="clearReaction" class="neon-icon-btn">⟳<small>이번 기록 초기화</small></button></div>
+ </header>
+ <div class="neon-arena-grid">
+  <main class="neon-main-panel reaction-main-panel">
+   <div class="neon-player-bar">
+    <div class="player-name-box"><span>참가자</span><div id="reactionSoloNameDisplay" class="player-name-display">참가자 이름</div><label class="name-edit-label" for="reactionSoloName">✎</label><input id="reactionSoloName" type="text" maxlength="16" placeholder="참가자 이름" autocomplete="off"></div>
+    <div id="teamReactionNames" class="team-name-fields">
+     <div><label for="reactionRedName">RED 선수</label><input id="reactionRedName" type="text" maxlength="16" placeholder="RED 선수 이름" autocomplete="off"></div>
+     <div><label for="reactionBlueName">BLUE 선수</label><input id="reactionBlueName" type="text" maxlength="16" placeholder="BLUE 선수 이름" autocomplete="off"></div>
     </div>
-    <div id="soloReactionName" class="personal-name-wrap hidden"><label for="reactionSoloName">참가자 이름</label><input id="reactionSoloName" type="text" maxlength="16" placeholder="참가자 이름" autocomplete="off"></div>
-    <div class="row" style="justify-content:center"><button id="clearReaction" class="secondary">이번 기록 초기화</button></div>
-    <div class="grid reaction-scores" id="teamReactionScores" style="margin-top:22px">
-     <div class="team arena-team red-team"><button type="button" id="redTeamName" class="team-name-button red">RED TEAM</button><div id="redReaction" class="score red">--</div><span class="sub">초</span></div>
-     <div class="team arena-team blue-team"><button type="button" id="blueTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueReaction" class="score blue">--</div><span class="sub">초</span></div>
-    </div>
-    <div id="soloReactionScore" class="team hidden"><h2>개인 기록</h2><div id="soloReaction" class="score">--</div><span class="sub">초</span></div>
    </div>
-  </div>
-  <aside class="card ranking-panel">
-   <div class="row" style="justify-content:space-between;align-items:center"><h2 id="rankingTitle">반응속도 TOP 5</h2><span class="status">빠른 순</span></div>
-   <div class="ranking-columns" id="teamRankingColumns">
-    <div class="ranking-section red-rank"><h3>RED TOP 5</h3><ol id="redRankList" class="rank-list"></ol></div>
-    <div class="ranking-section blue-rank"><h3>BLUE TOP 5</h3><ol id="blueRankList" class="rank-list"></ol></div>
-    <div class="ranking-section all-rank"><h3>전체 TOP 5</h3><ol id="allRankList" class="rank-list"></ol></div>
+   <div id="soloReactionScore" class="neon-reaction-result"><div class="score-caption">개인 기록</div><div id="soloReaction" class="score">--</div><span>초</span></div>
+   <div id="teamReactionScores" class="team-speed-grid reaction-team-results">
+    <div class="team arena-team red-team"><button type="button" id="redTeamName" class="team-name-button red">RED TEAM</button><div id="redReaction" class="score red">--</div><span class="sub">초</span></div>
+    <div class="team arena-team blue-team"><button type="button" id="blueTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueReaction" class="score blue">--</div><span class="sub">초</span></div>
    </div>
-   <div id="soloRankingColumns" class="ranking-columns hidden"><div class="ranking-section all-rank"><h3>개인 TOP 5</h3><ol id="soloRankList" class="rank-list"></ol></div></div>
-   <div class="rank-actions"><button id="resetRankings" class="secondary">순위표 초기화</button></div>
-   <p class="rank-note">순위 기록은 이 PC 브라우저에 저장됩니다. 이번 기록 초기화와 순위표 초기화는 서로 별도로 작동합니다.</p>
+   <div class="reaction-help">랜덤 대기 후 초록색 GO 신호가 켜지면 패들을 움직이세요.</div>
+  </main>
+  <aside class="neon-ranking-panel">
+   <div class="ranking-title"><span id="rankingTitle">🏆 개인전 반응속도 TOP 5</span><span>빠른 순</span></div>
+   <div id="teamRankingColumns" class="ranking-columns team-ranks">
+    <div class="ranking-section red-rank"><h3>RED TOP 5</h3><ol id="redRankList" class="rank-list neon-rank-list"></ol></div>
+    <div class="ranking-section blue-rank"><h3>BLUE TOP 5</h3><ol id="blueRankList" class="rank-list neon-rank-list"></ol></div>
+    <div class="ranking-section all-rank"><h3>전체 TOP 5</h3><ol id="allRankList" class="rank-list neon-rank-list"></ol></div>
+   </div>
+   <div id="soloRankingColumns" class="ranking-columns hidden"><div class="ranking-section all-rank"><h3>개인 TOP 5</h3><ol id="soloRankList" class="rank-list neon-rank-list"></ol></div></div>
+   <div class="rank-actions"><button id="resetRankings" class="neon-utility">순위표 초기화</button></div>
+   <p class="rank-note">기록은 이 PC 브라우저에 저장됩니다.</p>
   </aside>
  </div>
+ <div class="neon-reaction-bar">
+  <button id="reactionCue" type="button" class="reaction-trigger waiting"><span id="reactionCueLabel">시작</span><span id="liveReactionTime" class="live-reaction-time">0.000초</span></button>
  </div>
- <div class="arena-bottom">
-  <button id="reactionCue" type="button" class="arena-state waiting reaction-trigger">
-   <span id="reactionCueLabel">시작</span>
-   <span id="liveReactionTime" class="live-reaction-time">0.000초</span>
-  </button>
+ <div class="hidden">
+  <button id="clearReactionHidden">이번 기록 초기화</button>
  </div>
 </div>
 </section>
@@ -967,6 +1104,9 @@ function startPC(c,mode='team'){
   status('클라우드 연결됨');
   $('start10').onclick=startTenSeconds;
   $('reactionCue').onclick=startReaction;
+  $('soloSpeedPlayerName').addEventListener('input',()=>{$('soloSpeedName').textContent=$('soloSpeedPlayerName').value.trim()||'개인전'});
+  $('reactionSoloName').addEventListener('input',()=>{$('reactionSoloNameDisplay').textContent=$('reactionSoloName').value.trim()||'참가자 이름'});
+  const speedReset=$('resetSpeedRankings'); if(speedReset) speedReset.onclick=()=>$('resetRankings').click();
   document.querySelectorAll('.duration-btn').forEach(btn=>btn.onclick=()=>{
    if(roundActive)return;
    selectedDuration=Number(btn.dataset.seconds)||10;
@@ -1024,6 +1164,10 @@ function startPC(c,mode='team'){
   };
   $('chooseSpeed').onclick=()=>showMode('speed');
   $('chooseReaction').onclick=()=>showMode('reaction');
+  document.querySelectorAll('.nav-speed').forEach(b=>b.onclick=()=>showMode('speed'));
+  document.querySelectorAll('.nav-reaction').forEach(b=>b.onclick=()=>showMode('reaction'));
+  document.querySelectorAll('.nav-settings').forEach(b=>b.onclick=()=>{$('setup').classList.remove('hidden');$('guide').classList.remove('hidden');$('pc').classList.add('hidden')});
+  document.querySelectorAll('.nav-clear-reaction').forEach(b=>b.onclick=()=>$('clearReaction').click());
   document.querySelectorAll('.backHome').forEach(btn=>btn.onclick=showHome);
   $('newRoom').onclick=()=>{if(roundActive){alert('측정이 끝난 뒤 새 경기방을 만들어 주세요.');return}if(confirm('새 경기방을 만들까요? 기존 QR은 더 이상 사용하지 마세요.'))startPC(c,selectedMode)};
   $('selectPersonalMode').onclick=()=>{showPC();show('homeScreen');hide('modeSelectScreen');startPC(c,'personal');};
