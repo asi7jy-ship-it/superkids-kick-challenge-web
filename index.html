@@ -530,6 +530,33 @@ body.phone-mode .wrap{display:block!important}
 #personalQr.qr canvas{display:block!important;width:220px!important;height:220px!important}
 #personalQr.qr img{display:none!important}
 
+
+/* v6.0.5: explicitly restore desktop app visibility */
+@media (min-width: 851px){
+ body:not(.phone-mode) #pc:not(.hidden){
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  min-height:calc(100vh - 100px)!important;
+ }
+ body:not(.phone-mode) #pc:not(.hidden) #modeSelectScreen:not(.hidden){
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+ }
+ body:not(.phone-mode) #pc:not(.hidden) #homeScreen:not(.hidden){
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+ }
+ body:not(.phone-mode) #pc:not(.hidden) #speedScreen:not(.hidden),
+ body:not(.phone-mode) #pc:not(.hidden) #reactionScreen:not(.hidden){
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+ }
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
