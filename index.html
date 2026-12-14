@@ -1030,242 +1030,179 @@ html,body{background:#020711!important}
 }
 
 
-/* ===== v5.8 countdown layout + fixed five-place ranking ===== */
+/* ===== CLEAN DESKTOP FOOTER + FIVE-PLACE RANKING ===== */
 @media (min-width: 1101px) {
- .arena-bottom .arena-state {
-  display:grid !important;
-  grid-template-columns:minmax(180px, .72fr) minmax(0,1.28fr) !important;
-  align-items:center !important;
-  justify-content:stretch !important;
-  gap:clamp(12px,1.4vw,24px) !important;
-  padding:8px 14px !important;
- }
- .remaining-clock {
-  display:flex !important; align-items:center !important; justify-content:center !important;
-  min-width:0 !important; height:100% !important;
-  color:#fff !important; font-size:clamp(42px,5vw,76px) !important;
-  font-weight:1000 !important; font-variant-numeric:tabular-nums !important;
-  letter-spacing:-2px !important; text-shadow:0 0 12px #ffffff55 !important;
-  white-space:nowrap !important;
- }
- .remaining-clock.urgent {
-  color:#ff4545 !important;
-  text-shadow:0 0 12px #ff2424,0 0 24px #ff242488 !important;
-  animation:remainingBlink .48s steps(2,end) infinite !important;
- }
- .remaining-clock.finished { color:#ff4545 !important; animation:none !important; }
- @keyframes remainingBlink { 50% { opacity:.28; } }
- .countdown-boxes {
-  width:100% !important; min-width:0 !important;
-  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-  gap:clamp(7px,.8vw,13px) !important;
- }
- .countdown-step.active {
-  color:#fff !important;
-  border-color:#ff9c25 !important;
-  background:linear-gradient(145deg,#ff9b21,#a94b05) !important;
-  box-shadow:0 0 18px #ff941dcc,inset 0 0 15px #ffe0a077 !important;
-  transform:none !important;
- }
- .countdown-step.go-step.active,
- .countdown-step.go-step-active {
-  color:#fff !important;
-  border-color:#00f58b !important;
-  background:linear-gradient(145deg,#00a85d,#075a3b) !important;
-  box-shadow:0 0 18px #00ef8cbb,inset 0 0 15px #a0ffd177 !important;
- }
- .speed-ranking-panel .ranking-section {
-  flex:1 1 auto !important; min-height:0 !important;
-  margin:8px 14px 10px !important; overflow:hidden !important;
- }
- .speed-ranking-panel .rank-list {
-  height:100% !important; min-height:0 !important;
-  display:grid !important; grid-template-rows:repeat(5,minmax(0,1fr)) !important;
-  gap:7px !important;
- }
- .speed-ranking-panel .rank-list li {
-  min-height:0 !important; height:100% !important;
-  box-sizing:border-box !important;
-  padding:5px 12px !important;
-  grid-template-columns:.9fr 1.45fr .9fr !important;
-  overflow:hidden !important;
- }
- .speed-ranking-panel .rank-list li.empty-slot {
-  background:linear-gradient(100deg,#0d192a,#081321) !important;
-  border:1px solid #263b56 !important;
-  box-shadow:none !important;
-  opacity:.62 !important;
- }
- .speed-ranking-panel .rank-list li.empty-slot .rank-no,
- .speed-ranking-panel .rank-list li.empty-slot .rank-name-edit,
- .speed-ranking-panel .rank-list li.empty-slot .rank-time {
-  color:#71839a !important;
- }
- .speed-ranking-panel .rank-note { flex:0 0 auto !important; margin:0 16px 12px !important; }
-}
-
-
-/* ===== v5.9 footer alignment and proportional sizing ===== */
-@media (min-width: 1101px) {
-  .arena-bottom {
-    align-items: center !important;
-    justify-content: center !important;
+  .speed-ranking-panel .ranking-section {
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    margin:8px 14px 10px !important;
+    overflow:hidden !important;
   }
-  .arena-bottom .arena-state {
-    align-items: center !important;
-    align-content: center !important;
-    justify-content: center !important;
-    height: 100% !important;
-    box-sizing: border-box !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-  .arena-bottom .remaining-clock {
-    align-self: center !important;
-    justify-self: center !important;
-    height: 100% !important;
-    line-height: 1 !important;
-    font-size: clamp(52px, 6vw, 91px) !important;
-    transform: translateY(0) !important;
-  }
-  .arena-bottom .countdown-boxes {
-    align-self: center !important;
-    justify-self: stretch !important;
-    height: 80% !important;
-    min-height: 0 !important;
-    margin: auto 0 !important;
-  }
-  .arena-bottom .countdown-step {
-    min-height: 0 !important;
-    height: 100% !important;
-    box-sizing: border-box !important;
-    transform: none !important;
-  }
-}
-
-
-/* ===== v5.10: align footer content to the reset button's vertical center ===== */
-@media (min-width: 1101px) {
-  .arena-bottom.speed-bottom {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: stretch !important;
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
-    box-sizing: border-box !important;
-  }
-  .arena-bottom.speed-bottom > #start10.arena-state {
-    align-self: center !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    line-height: normal !important;
-    transform: none !important;
-    box-sizing: border-box !important;
-  }
-  .arena-bottom.speed-bottom #remainingClock {
-    align-self: center !important;
-    height: auto !important;
-    min-height: 0 !important;
-    line-height: 1 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-  }
-  .arena-bottom.speed-bottom .countdown-boxes {
-    align-self: center !important;
-    height: 80% !important;
-    min-height: 0 !important;
-    margin-top: auto !important;
-    margin-bottom: auto !important;
-    transform: none !important;
-  }
-  .arena-bottom.speed-bottom .countdown-step {
-    align-self: center !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    line-height: 1 !important;
-    transform: none !important;
-  }
-  .arena-bottom.speed-bottom .arena-actions {
-    align-self: center !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: 100% !important;
-    margin: 0 !important;
-  }
-  .arena-bottom.speed-bottom .arena-actions button {
-    align-self: center !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-  }
-}
-
-
-/* ===== v5.11: keep the speed footer geometry identical in READY / COUNT / GO / STOP ===== */
-@media (min-width: 1101px) {
-  .speed-bottom #start10.arena-state,
-  .speed-bottom #start10.arena-state.waiting,
-  .speed-bottom #start10.arena-state.count,
-  .speed-bottom #start10.arena-state.go,
-  .speed-bottom #start10.arena-state.stop {
-    display:grid !important;
-    grid-template-columns:minmax(180px,.72fr) minmax(0,1.28fr) !important;
-    align-items:center !important;
-    justify-content:stretch !important;
-    gap:clamp(12px,1.4vw,24px) !important;
+  .speed-ranking-panel .rank-list {
     height:100% !important;
     min-height:0 !important;
+    display:grid !important;
+    grid-template-rows:repeat(5,minmax(0,1fr)) !important;
+    gap:7px !important;
+  }
+  .speed-ranking-panel .rank-list li {
+    min-height:0 !important;
+    height:100% !important;
+    box-sizing:border-box !important;
+    padding:5px 12px !important;
+    grid-template-columns:.9fr 1.45fr .9fr !important;
+    overflow:hidden !important;
+  }
+  .speed-ranking-panel .rank-list li.empty-slot {
+    background:linear-gradient(100deg,#0d192a,#081321) !important;
+    border:1px solid #263b56 !important;
+    box-shadow:none !important;
+    opacity:.62 !important;
+  }
+  .speed-ranking-panel .rank-list li.empty-slot .rank-no,
+  .speed-ranking-panel .rank-list li.empty-slot .rank-name-edit,
+  .speed-ranking-panel .rank-list li.empty-slot .rank-time {
+    color:#71839a !important;
+  }
+  .speed-ranking-panel .rank-note {
+    flex:0 0 auto !important;
+    margin:0 16px 12px !important;
+  }
+
+  /* Footer is a fixed two-column row. Only colors/text may change by state. */
+  .speed-arena .arena-bottom.speed-bottom {
+    flex:0 0 96px !important;
+    height:96px !important;
+    min-height:96px !important;
+    max-height:96px !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto !important;
+    align-items:center !important;
+    justify-content:stretch !important;
+    gap:12px !important;
+    padding:8px 12px !important;
+    overflow:hidden !important;
+  }
+  .speed-arena .arena-bottom.speed-bottom > #start10.arena-state {
+    width:100% !important;
+    height:100% !important;
+    min-height:0 !important;
+    max-height:none !important;
+    box-sizing:border-box !important;
     margin:0 !important;
     padding:8px 14px !important;
-    box-sizing:border-box !important;
+    display:grid !important;
+    grid-template-columns:minmax(150px,.72fr) minmax(0,1.28fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    align-items:center !important;
+    justify-content:stretch !important;
+    align-content:center !important;
+    gap:clamp(10px,1.2vw,20px) !important;
     border:0 !important;
     border-radius:15px !important;
     background:transparent !important;
+    color:inherit !important;
     box-shadow:none !important;
     transform:none !important;
-    outline:none !important;
+    box-shadow:none !important;
+    line-height:1 !important;
+    font-size:clamp(22px,2.4vw,38px) !important;
+    letter-spacing:0 !important;
+    overflow:hidden !important;
   }
-  .speed-bottom #start10.arena-state.count,
-  .speed-bottom #start10.arena-state.go,
-  .speed-bottom #start10.arena-state.stop {
-    color:inherit !important;
+  .speed-arena .arena-bottom.speed-bottom > #start10.arena-state.waiting,
+  .speed-arena .arena-bottom.speed-bottom > #start10.arena-state.count,
+  .speed-arena .arena-bottom.speed-bottom > #start10.arena-state.go,
+  .speed-arena .arena-bottom.speed-bottom > #start10.arena-state.stop {
+    height:100% !important;
+    min-height:0 !important;
+    transform:none !important;
   }
-  .speed-bottom #remainingClock {
+  .speed-arena .arena-bottom.speed-bottom #remainingClock {
+    grid-column:1 !important;
+    grid-row:1 !important;
     display:flex !important;
     align-items:center !important;
     justify-content:center !important;
+    justify-self:stretch !important;
     align-self:center !important;
-    justify-self:center !important;
+    width:100% !important;
+    min-width:0 !important;
     height:100% !important;
+    margin:0 !important;
+    padding:0 !important;
+    font-size:clamp(46px,4.6vw,70px) !important;
+    line-height:1 !important;
+    letter-spacing:-2px !important;
+    font-weight:1000 !important;
+    white-space:nowrap !important;
+    transform:none !important;
+  }
+  .speed-arena .arena-bottom.speed-bottom .countdown-boxes {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    align-items:stretch !important;
+    justify-items:stretch !important;
+    align-self:center !important;
+    justify-self:stretch !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    gap:clamp(7px,.8vw,13px) !important;
+    transform:none !important;
+  }
+  .speed-arena .arena-bottom.speed-bottom .countdown-step {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    box-sizing:border-box !important;
     margin:0 !important;
     padding:0 !important;
     line-height:1 !important;
     transform:none !important;
   }
-  .speed-bottom .countdown-boxes {
-    display:grid !important;
-    align-self:center !important;
-    justify-self:stretch !important;
-    height:80% !important;
-    min-height:0 !important;
-    margin:0 !important;
-    transform:none !important;
+  .speed-arena .arena-bottom.speed-bottom .countdown-step.active {
+    color:#fff !important;
+    border-color:#ff9c25 !important;
+    background:linear-gradient(145deg,#ff9b21,#a94b05) !important;
+    box-shadow:0 0 18px #ff941dcc,inset 0 0 15px #ffe0a077 !important;
   }
-  .speed-bottom .countdown-step {
-    height:100% !important;
-    min-height:0 !important;
-    margin:0 !important;
-    transform:none !important;
+  .speed-arena .arena-bottom.speed-bottom .countdown-step.go-step.active,
+  .speed-arena .arena-bottom.speed-bottom .countdown-step.go-step-active {
+    color:#fff !important;
+    border-color:#00f58b !important;
+    background:linear-gradient(145deg,#00a85d,#075a3b) !important;
+    box-shadow:0 0 18px #00ef8cbb,inset 0 0 15px #a0ffd177 !important;
   }
-  .speed-bottom #start10:focus,
-  .speed-bottom #start10:focus-visible {
+  .speed-arena .arena-bottom.speed-bottom #start10:focus,
+  .speed-arena .arena-bottom.speed-bottom #start10:focus-visible {
     outline:none !important;
+  }
+  .speed-arena .arena-bottom.speed-bottom .arena-actions {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    align-self:center !important;
+    height:100% !important;
+    margin:0 !important;
+  }
+  .speed-arena .arena-bottom.speed-bottom .arena-actions button {
+    align-self:center !important;
+    height:60px !important;
+    min-height:60px !important;
+    margin:0 !important;
+    white-space:nowrap !important;
   }
 }
 
