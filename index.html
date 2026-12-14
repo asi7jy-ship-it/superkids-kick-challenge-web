@@ -631,6 +631,239 @@ html,body{background:#020711!important}
  .arena-bottom{position:relative!important}
 }
 
+
+
+/* ===== APPROVED PERSONAL SPEED UI — faithful layout pass ===== */
+@media (min-width: 1101px) {
+  .wrap {
+    width: 100% !important;
+    height: 100dvh !important;
+    padding: 8px 20px 12px !important;
+    gap: 8px !important;
+  }
+  .app-header {
+    height: 112px !important;
+    min-height: 112px !important;
+    grid-template-columns: minmax(330px, 0.9fr) auto minmax(300px, 0.9fr) !important;
+    gap: 14px !important;
+    padding: 0 4px 8px !important;
+    position: relative !important;
+  }
+  .brand-logo {
+    width: min(440px, 29vw) !important;
+    max-height: 100px !important;
+  }
+  #topStatus { display: none !important; }
+  .dashboard-nav {
+    justify-self: end !important;
+    gap: 12px !important;
+  }
+  .dashboard-nav #navSpeed,
+  .dashboard-nav #navReaction { display: none !important; }
+  .dashboard-nav button {
+    min-width: 92px !important;
+    min-height: 86px !important;
+    padding: 8px 12px !important;
+    border: 2px solid #8199b8 !important;
+    border-radius: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 2px !important;
+    font-size: 25px !important;
+    line-height: 1.05 !important;
+    background: linear-gradient(145deg,#17263b,#07111f) !important;
+    box-shadow: inset 0 0 12px #8bbcff18, 0 0 6px #8bbcff22 !important;
+  }
+  .dashboard-nav button span {
+    display: block !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+  }
+  #pc { min-height: 0 !important; }
+  .speed-arena {
+    position: relative !important;
+    gap: 12px !important;
+    padding-top: 48px !important;
+  }
+  .speed-arena .screen-titlebar {
+    position: absolute !important;
+    top: -105px !important;
+    left: 29% !important;
+    width: 45% !important;
+    height: 92px !important;
+    min-height: 92px !important;
+    flex: none !important;
+    gap: 22px !important;
+    z-index: 5 !important;
+  }
+  .speed-arena .screen-mode-chip,
+  .speed-arena .screen-current {
+    height: 82px !important;
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+    padding: 0 20px !important;
+    border: 3px solid #168fff !important;
+    border-radius: 26px !important;
+    background: linear-gradient(110deg,#061d42,#07172b) !important;
+    box-shadow: 0 0 18px #168bffbb,inset 0 0 22px #168bff44 !important;
+  }
+  .speed-arena .screen-mode-chip strong,
+  .speed-arena .screen-current strong {
+    font-size: clamp(28px,2.5vw,46px) !important;
+    font-weight: 1000 !important;
+    white-space: nowrap !important;
+  }
+  .speed-arena .screen-mode-chip .chip-icon,
+  .speed-arena .screen-current span { font-size: 40px !important; }
+  .speed-arena .screen-titlebar .backHome { display: none !important; }
+
+  .speed-dashboard {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    grid-template-columns: minmax(0,1.38fr) minmax(0,.98fr) !important;
+    gap: 20px !important;
+  }
+  .speed-main-card,
+  .speed-ranking-panel {
+    border: 3px solid #7c9fc5 !important;
+    border-radius: 32px !important;
+    background: linear-gradient(145deg,#071426,#030a16 78%) !important;
+    box-shadow: 0 0 18px #168bff3b,inset 0 0 30px #0b3b7033 !important;
+  }
+  .speed-main-card { padding: 26px !important; gap: 20px !important; }
+  .speed-participant-bar {
+    min-height: 112px !important;
+    padding: 12px 20px !important;
+    border: 2px solid #536f91 !important;
+    border-radius: 24px !important;
+    background: linear-gradient(100deg,#101d31,#081323) !important;
+  }
+  .personal-participant .participant-tag {
+    font-size: 22px !important;
+    padding: 13px 22px !important;
+    border-radius: 30px !important;
+  }
+  .personal-participant input {
+    font-size: clamp(34px,3.5vw,58px) !important;
+    font-weight: 1000 !important;
+    color: #fff !important;
+    min-width: 130px !important;
+  }
+  .duration-block { gap: 15px !important; padding-left: 22px !important; }
+  .duration-block>span { font-size: 22px !important; font-weight: 950 !important; }
+  .duration-picks { gap: 10px !important; }
+  .duration-picks button {
+    min-width: 92px !important;
+    min-height: 72px !important;
+    border: 2px solid #7c93b1 !important;
+    border-radius: 17px !important;
+    font-size: 24px !important;
+    font-weight: 950 !important;
+  }
+  .kick-count-panel { flex: 1 1 auto !important; min-height: 0 !important; }
+  .solo-speed-display {
+    border: 4px solid #00caff !important;
+    border-radius: 38px !important;
+    background:
+      linear-gradient(135deg,transparent 0 72%,#168bff28 72% 78%,transparent 78%),
+      linear-gradient(145deg,#0758c7 0%,#06317a 45%,#03132f 100%) !important;
+    box-shadow: 0 0 25px #00bfffdd,inset 0 0 55px #148aff99 !important;
+  }
+  .solo-speed-display:before {
+    content: "🥋" !important;
+    left: 5% !important; top: 25% !important;
+    font-size: clamp(90px,8vw,150px) !important;
+    opacity: .28 !important;
+    filter: grayscale(1) brightness(1.7) !important;
+  }
+  .solo-count-label {
+    font-size: clamp(34px,3.2vw,52px) !important;
+    margin-bottom: 14px !important;
+    text-shadow: 0 0 18px #b7eaff !important;
+  }
+  .solo-kick-count { gap: 20px !important; }
+  .speed-arena.personal-mode #soloSpeedPanel .score {
+    font-size: clamp(190px,22vw,390px) !important;
+    line-height: .82 !important;
+    font-weight: 1000 !important;
+    letter-spacing: -.09em !important;
+  }
+  .count-unit { font-size: clamp(58px,6vw,100px) !important; font-weight: 1000 !important; }
+
+  .speed-ranking-panel { padding: 0 !important; }
+  .ranking-banner {
+    height: 92px !important; min-height: 92px !important;
+    background: linear-gradient(100deg,#03132d,#0753b4 55%,#087de5) !important;
+    border-bottom: 3px solid #159dff !important;
+    box-shadow: inset 0 -12px 22px #168bff55 !important;
+  }
+  .ranking-banner>span { font-size: 48px !important; }
+  .ranking-banner strong { font-size: clamp(30px,2.5vw,44px) !important; font-weight: 1000 !important; }
+  .ranking-table-head {
+    height: 62px !important; margin: 10px 18px 2px !important;
+    grid-template-columns: 1fr 1.5fr 1fr !important;
+    font-size: 23px !important; border-radius: 16px !important;
+  }
+  .speed-ranking-panel .ranking-section { margin: 8px 18px !important; }
+  .rank-list { gap: 8px !important; }
+  .rank-list li {
+    min-height: 80px !important; padding: 10px 16px !important;
+    grid-template-columns: 92px minmax(0,1fr) 120px !important;
+    border: 1px solid #334b69 !important; border-radius: 18px !important;
+    background: linear-gradient(100deg,#111e31,#081321) !important;
+    font-size: clamp(21px,1.8vw,31px) !important;
+  }
+  .rank-list .rank-no { font-size: clamp(23px,2vw,34px) !important; font-weight: 1000 !important; }
+  .rank-person { justify-content: center !important; }
+  .rank-name-edit { font-size: clamp(21px,1.8vw,31px) !important; font-weight: 1000 !important; }
+  .rank-time { font-size: clamp(23px,2vw,34px) !important; font-weight: 1000 !important; }
+  .rank-list li.latest-record {
+    border: 3px solid #ffe02e !important;
+    background: linear-gradient(100deg,#4b3a08,#1b1b16) !important;
+    box-shadow: 0 0 20px #ffd52bbb !important;
+  }
+  .rank-list li:nth-child(2) .rank-no { color: #e4edf7 !important; }
+  .rank-list li:nth-child(3) .rank-no { color: #ffad72 !important; }
+  .speed-ranking-panel .rank-note {
+    margin: auto 18px 16px !important;
+    font-size: 13px !important; color: #9fb8d8 !important;
+  }
+  .arena-bottom {
+    flex: 0 0 116px !important; min-height: 116px !important; max-height: 116px !important;
+    padding: 8px 14px !important; gap: 14px !important;
+    border: 3px solid #7697bd !important; border-radius: 24px !important;
+    background: linear-gradient(90deg,#030914,#07162a,#030914) !important;
+    box-shadow: 0 0 20px #168bff88 !important;
+  }
+  .arena-bottom .arena-state {
+    min-height: 0 !important; height: 100% !important;
+    border: 3px solid #168fff !important; border-radius: 20px !important;
+    background: linear-gradient(90deg,#091a32,#07152b,#091a32) !important;
+    box-shadow: 0 0 18px #168bffbb,inset 0 0 24px #168bff44 !important;
+    font-size: clamp(38px,4.4vw,68px) !important; font-weight: 1000 !important;
+  }
+  .arena-bottom .arena-state.count {
+    background: linear-gradient(90deg,#3d2b06,#171a26) !important;
+    border-color: #ffd62e !important; color: #ffe16c !important;
+  }
+  .arena-bottom .arena-state.go {
+    background: linear-gradient(90deg,#004d2c,#062e24) !important;
+    border-color: #00f58b !important; color: #fff !important;
+  }
+  .arena-bottom .arena-state.stop {
+    background: linear-gradient(90deg,#4a101b,#1b1018) !important;
+    border-color: #ff405f !important; color: #fff !important;
+  }
+  .arena-actions button {
+    min-height: 68px !important; padding: 12px 18px !important;
+    border: 2px solid #7e94b1 !important; border-radius: 16px !important;
+    font-size: 17px !important; font-weight: 950 !important;
+  }
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
