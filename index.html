@@ -342,360 +342,62 @@ input::placeholder{color:#8995a8}
 }
 
 
-/* v6.0: rebuild PC interface to match the neon Kick Challenge concept */
-:root{color-scheme:dark}
-html,body{margin:0!important;background:#030711!important;color:#f8fbff!important;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+/* ===== v5.4 NEON ARENA UI: consolidated layout based on the supplied reference ===== */
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:#030711;color:#f7f9ff}
+html,body{margin:0!important;min-height:100%;background:#030711!important;color:#f7f9ff!important}
 body{padding:0!important;overflow:hidden}
-.wrap{width:min(96vw,1800px)!important;max-width:none!important;height:100vh!important;max-height:100vh!important;margin:0 auto!important;padding:14px 18px!important;display:flex;flex-direction:column;gap:10px;overflow:hidden}
-#pc{flex:1;min-height:0;overflow:hidden}
-.hidden{display:none!important}
-.neon-mode-screen{height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 45%,#0b1c39 0,#030711 68%)}
-.neon-brand{display:flex;align-items:center;gap:16px;color:#fff}
-.brand-mark{font-size:52px;filter:drop-shadow(0 0 12px #248cff)}
-.brand-small{font-size:15px;font-weight:800;letter-spacing:.08em}
-.brand-title{font-size:clamp(34px,4vw,64px);font-weight:1000;line-height:1.05;letter-spacing:.02em}
-.brand-en{font-size:13px;letter-spacing:.25em;color:#a8c7f5;font-weight:800}
-.mode-select-heading{font-size:clamp(28px,3vw,46px);font-weight:950;margin-top:48px;text-shadow:0 0 20px #147bff}
-.neon-subtitle{color:#a9bdd8;font-size:17px;margin:10px 0 30px}
-.neon-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(300px,480px));gap:24px;width:min(100%,1000px)}
-.neon-mode-card{border:2px solid #398fff;border-radius:24px;min-height:230px;background:linear-gradient(145deg,#08172f,#0c2b58);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 0 14px #087dff77,inset 0 0 30px #087dff22;cursor:pointer;transition:.18s}
-.neon-mode-card:hover,.neon-mode-card:focus{transform:translateY(-3px);box-shadow:0 0 24px #168bff}
-.neon-mode-card strong{font-size:clamp(30px,3vw,44px);font-weight:1000}
-.neon-mode-card span:last-child{font-size:16px;color:#c4d7f1}
-.mode-emoji{font-size:48px}
-.neon-mode-card.team{border-color:#e34a57;background:linear-gradient(145deg,#260d1a,#4b1726);box-shadow:0 0 14px #f43f5e55,inset 0 0 30px #f43f5e22}
-.mode-setup-row{margin-top:28px}
-.neon-utility{background:linear-gradient(#17243a,#0d1728);border:1px solid #7186a5;color:#fff;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:850;cursor:pointer}
-.neon-header{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:92px;padding:2px 4px 12px;border-bottom:1px solid #1a3456}
-.neon-brand.compact .brand-mark{font-size:40px}
-.neon-brand.compact .brand-title{font-size:34px}
-.neon-brand.compact .brand-small{font-size:11px}
-.neon-brand.compact .brand-en{font-size:10px}
-.header-tools{display:flex;align-items:center;gap:10px}
-.neon-icon-btn{min-width:72px;min-height:68px;border:2px solid #7187a5;border-radius:15px;background:linear-gradient(145deg,#18263a,#08111f);color:#fff;font-size:27px;font-weight:900;cursor:pointer}
-.neon-icon-btn small{display:block;font-size:11px}
-.neon-tabs{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid #126bcb;border-radius:18px;box-shadow:0 0 14px #087dff55}
-.mode-indicator{padding:10px 16px;font-size:19px;font-weight:900;color:#dbeafe}
-.neon-tab{border:1px solid #536985;background:#101b2c;color:#dce9fa;border-radius:13px;padding:13px 18px;font-size:18px;font-weight:900;cursor:pointer}
-.neon-tab.active{border:2px solid #1d9bff;color:#fff;background:linear-gradient(135deg,#063c83,#075ac0);box-shadow:0 0 14px #078bff}
-.neon-arena{height:100%;min-height:0;display:flex;flex-direction:column;gap:12px}
-.neon-arena-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(370px,1fr);gap:18px;flex:1;min-height:0}
-.neon-main-panel,.neon-ranking-panel{min-height:0;border:2px solid #54789e;border-radius:24px;background:linear-gradient(145deg,#071426,#050b17);box-shadow:0 0 15px #0d7cff33,inset 0 0 22px #0c4a8a22;padding:18px;overflow:hidden;position:relative}
-.neon-player-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 16px;border:1px solid #405a7b;border-radius:18px;background:linear-gradient(90deg,#142238,#0b1525);margin-bottom:16px;min-height:82px}
-.player-name-box{display:flex;align-items:center;gap:12px;min-width:0}
-.player-name-box>span,.duration-box>span{font-size:16px;color:#d4e5f8;font-weight:800;white-space:nowrap}
-.player-name-display{font-size:clamp(26px,3vw,48px);font-weight:1000;color:#fff;white-space:nowrap}
-.name-edit-label{font-size:24px;color:#8fc8ff;cursor:pointer}
-.player-name-box input{width:150px;max-width:18vw;padding:7px 9px;border-radius:8px;background:#0a1423;color:#fff;border:1px solid #45617f}
-.duration-box{display:flex;align-items:center;gap:12px}
-.duration-picks{display:flex;gap:8px}
-.duration-btn{border:2px solid #60758e;background:#101a2a;color:#fff;border-radius:12px;padding:12px 18px;font-size:19px;font-weight:900;cursor:pointer}
-.duration-btn.selected{border-color:#1c9cff;background:linear-gradient(145deg,#0758bd,#087eff);box-shadow:0 0 13px #168bff}
-.neon-score-panel{height:calc(100% - 190px);min-height:260px;position:relative;border:3px solid #00aaff;border-radius:28px;background:radial-gradient(ellipse at 50% 100%,#0759c4 0,#06204b 55%,#041329 100%);box-shadow:0 0 18px #00aaff,inset 0 0 35px #087dff77;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.neon-score-panel:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 70px,#168bff14 72px 95px);pointer-events:none}
-.kick-silhouette{position:absolute;left:7%;top:28%;font-size:90px;opacity:.32}
-.score-caption{font-size:clamp(25px,2.6vw,42px);font-weight:950;z-index:1}
-.neon-big-score{font-size:clamp(110px,15vw,230px)!important;line-height:.9!important;font-weight:1000!important;color:#fff!important;text-shadow:0 0 20px #8ccaff;z-index:1}
-.score-unit{font-size:clamp(35px,4vw,62px);font-weight:1000;z-index:1}
-.team-speed-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.team-speed-grid .team{border-radius:18px;padding:18px;background:#101b2b;border:2px solid #425a76}
-.team-speed-grid .red-team{border-color:#c43c50;background:#30121e}
-.team-speed-grid .blue-team{border-color:#286fc5;background:#0c2140}
-.team-speed-grid .score{font-size:clamp(70px,9vw,130px);font-weight:1000}
-.power-drawer{margin-top:12px}
-.power-drawer details{color:#d5e6fa;background:#0d1829;border:1px solid #304b6b;border-radius:12px;padding:8px 14px}
-.power-drawer summary{cursor:pointer;font-weight:850}
-.power-drawer .power-controls{grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.power-drawer input{width:100%}
-.power-drawer .team{padding:10px;background:#101b2b;border-radius:10px}
-.power-note{padding:5px 12px;color:#9fb7d5}
-.neon-muted,.rank-note{color:#a9bdd8;font-size:13px}
-.neon-ranking-panel{display:flex;flex-direction:column}
-.ranking-title{margin:-18px -18px 14px;padding:18px 14px;text-align:center;background:linear-gradient(100deg,#09264a,#0757b8,#09264a);border-bottom:2px solid #168bff;font-size:clamp(22px,2.3vw,34px);font-weight:1000;display:flex;align-items:center;justify-content:center;gap:14px}
-.ranking-title span:last-child{font-size:12px;background:#18395f;border-radius:20px;padding:6px 10px}
-.ranking-table-head{display:grid;grid-template-columns:.65fr 1.2fr .9fr;background:#101c2d;border-radius:12px;padding:10px;text-align:center;color:#d9eaff}
-.neon-rank-list{display:flex;flex-direction:column;gap:8px;list-style:none;padding:0;margin:10px 0;flex:1;min-height:0}
-.neon-rank-list li{display:grid;grid-template-columns:.65fr 1.2fr .9fr;align-items:center;text-align:center;padding:12px 10px;border-radius:12px;background:linear-gradient(90deg,#111f32,#17263b);border:1px solid #293e59;color:#fff;font-size:clamp(15px,1.3vw,21px);font-weight:850;min-height:48px}
-.neon-rank-list li.latest-record{border:2px solid #f7c928;background:linear-gradient(90deg,#483600,#18263b);box-shadow:0 0 13px #f7c92877}
-.neon-rank-list .rank-person{display:contents}
-.neon-rank-list .rank-name-edit{grid-column:2;grid-row:1;text-align:center;font-size:inherit;color:#fff}
-.neon-rank-list .rank-detail{display:none}
-.neon-rank-list .rank-time{grid-column:3;grid-row:1;text-align:center;font-size:inherit;color:#fff}
-.neon-rank-list li:before{content:counter(list-item) "위";grid-column:1}
-.rank-actions{margin-top:auto;display:flex;justify-content:flex-end}
-.rank-note{margin-top:8px}
-.neon-start-bar{height:112px;min-height:90px;border:2px solid #178cff;border-radius:20px;background:#050d1b;box-shadow:0 0 14px #087dff77;display:flex;align-items:center;justify-content:center;gap:24px;padding:10px}
-.start-caption{font-size:clamp(22px,2.2vw,34px);font-weight:950;color:#e7f2ff}
-.neon-start-button{min-width:300px;height:80px;border:2px solid #1e9bff;border-radius:15px;background:linear-gradient(120deg,#05275a,#087dff);color:#fff;font-size:clamp(36px,4vw,58px);font-weight:1000;box-shadow:0 0 15px #168bff;cursor:pointer}
-.neon-start-button.count{background:linear-gradient(120deg,#694500,#d69b00);border-color:#ffe26b}
-.neon-start-button.go{background:linear-gradient(120deg,#00602a,#00bd57);border-color:#4bff9a}
-.neon-start-button.stop{background:linear-gradient(120deg,#7c101b,#e11d32);border-color:#ff6472}
-.neon-reaction-bar{height:32vh;min-height:190px;max-height:280px;border:2px solid #54789e;border-radius:24px;padding:10px;background:#050d1b;box-shadow:0 0 14px #087dff44}
-.reaction-trigger{width:100%;height:100%;border:3px solid #168bff;border-radius:20px;background:linear-gradient(140deg,#071c42,#083b82);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 18px #168bff,inset 0 0 30px #168bff44}
-.reaction-trigger #reactionCueLabel{font-size:clamp(65px,8vw,125px);font-weight:1000;line-height:1}
-.reaction-trigger .live-reaction-time{font-size:clamp(50px,6vw,90px);font-weight:1000;color:#d9edff;line-height:1.05;margin:5px 0 0}
-.reaction-trigger.go{background:linear-gradient(140deg,#005322,#00a94a);border-color:#00ff75;box-shadow:0 0 22px #00ff75,inset 0 0 35px #00ff7544}
-.reaction-trigger.go #reactionCueLabel,.reaction-trigger.go .live-reaction-time{color:#fff;text-shadow:0 0 20px #00ff75}
-.reaction-help{color:#9db5d4;text-align:center;margin-top:14px;font-size:15px}
-.reaction-team-results{margin-top:20px}
-.neon-reaction-result{height:50%;min-height:220px;border:3px solid #168bff;border-radius:22px;background:linear-gradient(140deg,#071c42,#083b82);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 18px #168bff55}
-.neon-reaction-result .score{font-size:clamp(70px,10vw,140px);font-weight:1000}
-.team-name-fields{display:flex;gap:12px}
-.team-name-fields>div{display:flex;flex-direction:column;gap:5px}
-.team-name-fields input{max-width:150px}
-.neon-home{height:100%;display:flex;flex-direction:column;gap:14px;overflow:auto}
-.neon-connect-card{border:2px solid #54789e;border-radius:20px;background:#0a1424;padding:18px;box-shadow:0 0 14px #087dff33}
-.section-title{font-size:24px;font-weight:950}
-.neon-qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.neon-qr-card{border:2px solid #3e638a;border-radius:16px;padding:14px;text-align:center;background:#101d30}
-.neon-qr-card.red-qr{border-color:#bd354b}.neon-qr-card.blue-qr{border-color:#2679d2}
-.neon-qr-card .qr{background:#fff;padding:12px;width:max-content;margin:10px auto;border-radius:8px}
-.solo-qr{width:min(100%,400px);margin:12px auto}
-.neon-utility-row{display:flex;justify-content:center;gap:12px;margin-top:12px}
-.mode-pick-card .neon-mode-card{min-height:130px}
-.mode-pick-card .mode-emoji{font-size:30px}
-.mode-pick-card .neon-mode-card strong{font-size:24px}
-#modeSelectScreen~*{}
-@media(max-width:1050px){
- body{overflow:auto}.wrap{height:auto!important;min-height:100vh;overflow:visible}
- .neon-header{flex-wrap:wrap}.neon-arena{height:auto}.neon-arena-grid{grid-template-columns:1fr}
- .neon-main-panel{min-height:480px}.neon-ranking-panel{min-height:420px}
- .neon-start-bar{margin-bottom:10px}.neon-tabs{order:3;width:100%;justify-content:center}
-}
-@media(max-height:760px) and (min-width:1051px){
- .wrap{padding:8px 14px!important;gap:6px}.neon-header{min-height:70px}.neon-brand.compact .brand-title{font-size:28px}
- .neon-main-panel,.neon-ranking-panel{padding:12px}.ranking-title{margin:-12px -12px 10px;padding:12px}
- .neon-score-panel{min-height:190px}.neon-start-bar{height:84px;min-height:80px}
+.wrap{width:min(100%,1920px);max-width:none!important;height:100dvh;min-height:0;margin:0 auto;padding:10px 20px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.app-header{height:76px;min-height:76px;display:grid;grid-template-columns:minmax(250px,1fr) auto minmax(150px,1fr);align-items:center;gap:18px;margin:0!important;padding:0 4px 10px;border-bottom:1px solid #18345c}
+.brand-lockup{display:flex;align-items:center;min-width:0}.brand-logo{display:block;width:min(330px,24vw);max-height:66px;object-fit:contain;object-position:left center}
+#topStatus{justify-self:end;background:#1c2d47;color:#dbeafe;border:1px solid #3b5b83;padding:7px 13px;border-radius:30px;font-size:12px}
+.dashboard-nav{display:none;align-items:center;gap:8px}.dashboard-active .dashboard-nav{display:flex}.dashboard-nav button{min-height:46px;border:1px solid #37577e;border-radius:14px;background:linear-gradient(180deg,#121f35,#091323);color:#eaf3ff;padding:8px 13px;font-size:14px;font-weight:850;box-shadow:inset 0 0 12px #1a5eb533}.dashboard-nav .nav-pill.active{border-color:#21a1ff;box-shadow:0 0 12px #168bff88,inset 0 0 14px #168bff44;color:#fff}.dashboard-nav button span{margin-left:5px}.dashboard-nav .nav-icon{font-size:18px}
+#setup,#guide{background:#101a2b!important;border:1px solid #2c4567!important;color:#f7f9ff!important;overflow:auto}
+#pc{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#modeSelectScreen{flex:1;min-height:0;margin:0!important;padding:clamp(22px,5vh,62px) 24px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 42%,#0b1d3a 0,#061020 48%,#030711 78%)!important;border:1px solid #1c3557!important;border-radius:24px;box-shadow:inset 0 0 60px #071b3b66}
+#modeSelectScreen h2{font-size:clamp(26px,3vw,42px);font-weight:950;color:#fff;text-shadow:0 0 18px #238cff88;margin:12px 0 8px}#modeSelectScreen>.sub{font-size:15px;color:#9db3d2}
+.mode-hero-brand{margin-bottom:18px}.mode-hero-brand img{display:block;width:min(440px,48vw);height:auto;filter:drop-shadow(0 0 16px #168bff55)}
+.mode-select-grid{width:min(100%,1040px);gap:22px;margin-top:26px}.mode-select-card{min-height:190px;border:2px solid #218fff!important;border-radius:24px!important;background:linear-gradient(145deg,#0b2449,#101b2d 70%)!important;box-shadow:0 0 18px #168bff55,inset 0 0 30px #1265c833!important;color:#fff!important;transition:transform .15s,box-shadow .15s}.mode-select-card:nth-child(2){border-color:#8d4866!important;background:linear-gradient(145deg,#1c1a2c,#151b2b 70%)!important;box-shadow:0 0 16px #d44e7655,inset 0 0 25px #9c315533!important}.mode-select-card:hover{transform:translateY(-3px);box-shadow:0 0 26px #168bff99!important}.mode-select-card strong{font-size:clamp(28px,3vw,42px)}.mode-select-card span{color:#b7c9e3!important;font-size:15px}
+#homeScreen{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);grid-template-rows:minmax(0,1fr);gap:14px;overflow:hidden}
+#homeScreen>.card{margin:0!important;min-height:0;padding:18px!important;background:linear-gradient(145deg,#08182d,#0b1423)!important;border:1px solid #31557d!important;border-radius:20px;box-shadow:inset 0 0 30px #0b3e7b22,0 0 14px #0d5ca833}
+#connectionPanel{display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}#connectionPanel>.row:first-child{flex:0 0 auto;align-items:center}#connectionTitle{font-size:clamp(20px,2vw,29px);font-weight:950}#connectionHelp{font-size:13px;color:#9fb4d0;margin:4px 0}
+#teamQrGrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:12px;margin:8px 0}#teamQrGrid .team,#personalQrPanel{background:linear-gradient(145deg,#101e33,#091321)!important;border:2px solid #3c5f87!important;border-radius:18px;padding:12px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}#teamQrGrid .team:first-child{border-color:#d44966!important}#teamQrGrid .team:last-child{border-color:#278fff!important}#teamQrGrid .team h2,#personalQrPanel h2{font-size:19px;letter-spacing:.08em;margin:0;color:#f8fbff}#teamQrGrid .qr,#personalQr{width:clamp(120px,20vh,210px);height:clamp(120px,20vh,210px);min-height:0;margin:4px auto;padding:8px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center}#teamQrGrid .qr canvas,#teamQrGrid .qr img,#personalQr canvas,#personalQr img{width:100%!important;height:100%!important;max-width:100%;object-fit:contain}#personalQrPanel{flex:1;align-self:center;width:min(72%,380px);max-width:380px;margin:auto}#personalQrPanel.hidden{display:none!important}
+#connectionPanel>.row:last-child{flex:0 0 auto;justify-content:center;margin:4px 0 0!important}#connectionPanel .secondary,#homeScreen .secondary{background:#14243a!important;border:1px solid #56749a!important;color:#e8f2ff!important}
+#homeScreen>.card:nth-child(2){display:flex;flex-direction:column;justify-content:center;gap:12px}#homeScreen>.card:nth-child(2)>h2{font-size:clamp(22px,2.1vw,30px);font-weight:950;margin:0 0 8px}#homeScreen .mode-pick{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));flex:1;min-height:0;gap:14px;margin:0}#homeScreen .mode-choice{min-height:0;border:2px solid #238fff!important;border-radius:20px!important;background:linear-gradient(145deg,#0a2b57,#111b2b)!important;color:#fff!important;box-shadow:0 0 18px #168bff55,inset 0 0 20px #168bff22;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}#homeScreen .mode-choice:nth-child(2){border-color:#9b5471!important;background:linear-gradient(145deg,#211b2c,#151c2a)!important;box-shadow:0 0 18px #d44e7655}#homeScreen .mode-choice strong{font-size:clamp(22px,2.2vw,32px)}#homeScreen .mode-choice span{color:#b5c7df!important;font-size:13px}#homeScreen>.card:nth-child(3){display:none!important}
+.arena-screen{flex:1;min-height:0;height:100%;display:flex;flex-direction:column;gap:10px;overflow:hidden}.screen-titlebar{flex:0 0 62px;display:flex;align-items:center;justify-content:center;position:relative;gap:14px}.screen-mode-chip,.screen-current{height:48px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 24px;border:2px solid #248fff;border-radius:18px;background:linear-gradient(120deg,#0c2850,#0b1628);box-shadow:0 0 15px #168bff66,inset 0 0 16px #168bff22}.screen-mode-chip{min-width:210px}.screen-current{min-width:340px}.screen-mode-chip strong,.screen-current strong{font-size:clamp(18px,2vw,28px);font-weight:950}.chip-icon,.screen-current span{font-size:25px}.screen-titlebar .backHome{position:absolute;right:0;background:#14243a!important;border:1px solid #4b6b92!important;color:#fff!important}
+.speed-dashboard{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,.95fr);gap:14px;overflow:hidden}.speed-main-card,.speed-ranking-panel,.reaction-main-card,.reaction-ranking-panel{min-width:0;min-height:0;border:2px solid #5d82aa!important;border-radius:24px!important;background:linear-gradient(145deg,#101a2b,#050c18)!important;box-shadow:0 0 14px #168bff22,inset 0 0 26px #0b3b7022;color:#fff}
+.speed-main-card{padding:18px;display:flex;flex-direction:column;gap:14px;overflow:hidden}.speed-participant-bar{flex:0 0 auto;min-height:82px;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #435d7e;border-radius:18px;background:#0d1727}.participant-block{min-width:0;display:flex;align-items:center;gap:10px}.personal-participant{flex:1}.personal-participant .participant-tag{padding:9px 16px;background:#263852;border-radius:30px;color:#e8f2ff;font-weight:900;white-space:nowrap}.personal-participant input{font-size:clamp(22px,2.3vw,34px);font-weight:950;letter-spacing:-.03em;border:0!important;background:transparent!important;margin:0!important;padding:4px 8px!important;min-width:80px}.duration-block{display:flex;align-items:center;gap:12px;border-left:1px solid #66809f;padding-left:14px;white-space:nowrap}.duration-block>span{font-weight:850;color:#d7e6fb}.duration-picks{margin:0!important;gap:8px}.duration-picks button{min-width:76px;border:1px solid #7189a8!important;background:#0a1422!important;border-radius:12px!important;padding:12px 15px!important;font-size:19px}.duration-picks button.selected{background:linear-gradient(135deg,#0869ed,#168fff)!important;border-color:#42b5ff!important;box-shadow:0 0 15px #168bff!important;color:#fff}
+.team-participant{flex:1;display:flex;flex-direction:column;gap:2px;padding:2px 8px}.team-participant label{color:#f4f7ff;font-size:12px}.team-participant label strong{color:#7fc1ff}.team-participant input[type=range]{margin:3px 0!important;padding:0!important;height:12px}.team-participant small{color:#aabbd3;font-size:10px}.team-participant small b{color:#fff}.team-mode .personal-participant{display:none}.personal-mode .team-participant{display:none}
+.kick-count-panel{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;overflow:hidden}.solo-speed-display{width:100%;min-height:0;border:3px solid #08aaff;border-radius:28px;background:linear-gradient(145deg,#063d8e,#061a3e 58%,#03122d);box-shadow:0 0 18px #00aaff99,inset 0 0 45px #0678ff77;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}.solo-speed-display:before{content:"🥋";position:absolute;left:5%;top:26%;font-size:clamp(55px,7vw,100px);opacity:.23;transform:rotate(-18deg)}.solo-count-label{font-size:clamp(22px,2.5vw,38px);font-weight:950;font-style:italic;margin-bottom:2px;text-shadow:0 0 14px #6abaff}.solo-kick-count{display:flex;align-items:baseline;justify-content:center;gap:18px;line-height:.9}.solo-kick-count .score{font-size:clamp(130px,20vw,300px);font-weight:1000;line-height:.88;color:#fff;letter-spacing:-.08em;text-shadow:0 0 20px #c7e8ff66}.count-unit{font-size:clamp(38px,5vw,76px);font-weight:950;color:#fff}
+.team-speed-scores{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.team-speed-scores .arena-team{border-radius:22px!important;min-height:0;padding:16px!important;background:linear-gradient(145deg,#251523,#0b101c)!important;border:2px solid #bd3c59!important}.team-speed-scores .arena-team.blue-team{background:linear-gradient(145deg,#102747,#0b101c)!important;border-color:#2c85e9!important}.team-speed-scores .score{font-size:clamp(90px,12vw,180px)!important;color:#fff!important}.team-name-button{background:transparent!important;font-size:clamp(20px,2vw,30px)!important;border:0!important;padding:5px!important;color:#fff!important}.speed-footer-note{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:24px;color:#a9bdd8;font-size:12px}.power-note{color:#9eb5d3;font-size:11px;background:transparent!important;margin:0!important;padding:0!important}
+.speed-ranking-panel{margin:0!important;padding:0!important;display:flex;flex-direction:column;overflow:hidden}.speed-ranking-panel.hidden{display:none!important}.ranking-banner{height:76px;min-height:76px;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 16px;background:linear-gradient(100deg,#03142e,#064caa,#087bdf);border-bottom:2px solid #178fff;box-shadow:inset 0 -10px 20px #168bff33}.ranking-banner>span{font-size:34px}.ranking-banner strong{font-size:clamp(22px,2.1vw,34px);font-weight:1000;color:#fff}.ranking-table-head{height:52px;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;text-align:center;margin:10px 14px 0;border-radius:12px;background:#0b1422;color:#e7f1ff;font-size:18px;font-weight:900}.speed-ranking-panel .ranking-section{margin:8px 14px!important;padding:0!important;border:0!important;background:transparent!important;overflow:hidden}.speed-ranking-panel .ranking-section h3{display:none}.rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.rank-list li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:58px;padding:9px 13px!important;border:1px solid #354b69!important;border-radius:14px!important;background:linear-gradient(100deg,#121f32,#0a1423)!important;color:#fff!important;font-size:clamp(15px,1.4vw,22px)!important}.rank-list li.latest-record{border:2px solid #ffd43b!important;background:linear-gradient(100deg,#4b3b08,#171b21)!important;box-shadow:0 0 15px #ffcf3377}.rank-list .rank-no{font-weight:950;color:#dbeafe;text-align:center}.rank-list li.latest-record .rank-no,.rank-list li.latest-record .rank-time{color:#ffdf4d!important}.rank-person{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.rank-name-edit{font-size:inherit!important;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rank-time{font-size:inherit!important;font-weight:950;white-space:nowrap}.speed-ranking-panel .rank-note{margin:auto 16px 14px!important;color:#91a9c7!important;font-size:11px}
+.arena-bottom{flex:0 0 112px!important;min-height:112px!important;max-height:112px!important;padding:8px!important;border:2px solid #42688f!important;border-radius:20px!important;background:#050b16!important;box-shadow:0 0 16px #168bff55!important;display:flex;flex-direction:row!important;align-items:center!important;gap:12px}.arena-bottom .arena-state{height:100%!important;min-height:0!important;flex:1!important;border:2px solid #1b9cff!important;border-radius:15px!important;background:linear-gradient(90deg,#0b1b35,#08152a)!important;color:#eaf5ff!important;font-size:clamp(30px,4vw,54px)!important;box-shadow:0 0 14px #168bff66,inset 0 0 20px #168bff22!important}.arena-bottom .arena-state.count{background:linear-gradient(90deg,#422b05,#17182a)!important;border-color:#ffd43b!important;color:#ffe17a!important}.arena-bottom .arena-state.go{background:linear-gradient(90deg,#004a2a,#062b24)!important;border-color:#00f58b!important;color:#fff!important;box-shadow:0 0 18px #00e77b!important}.arena-bottom .arena-state.stop{background:linear-gradient(90deg,#3b1019,#1b1018)!important;border-color:#ff405f!important;color:#fff!important}.arena-actions{margin:0!important;flex:0 0 auto}.arena-actions button{font-size:13px!important;padding:12px 15px!important;background:#15243a!important;border:1px solid #526f92!important;color:#fff!important}
+.reaction-dashboard{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.9fr);gap:14px;overflow:hidden}.reaction-main-card{padding:18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}.reaction-instruction{margin:0;color:#9fb4d0;text-align:center;font-size:14px}.reaction-name-fields{margin:0!important;gap:12px}.reaction-name-fields label{display:block;margin:0 0 4px;color:#b7cbe5}.reaction-name-fields input,.personal-name-wrap input{background:#0a1422!important;border:1px solid #536d8f!important;color:#fff!important;padding:12px!important;font-size:18px!important}.personal-name-wrap{width:min(100%,520px);margin:0 auto}.reaction-result-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.reaction-result-grid .arena-team{min-height:0!important;padding:14px!important;border-radius:20px!important;background:#241722!important;border:2px solid #b63d5b!important}.reaction-result-grid .arena-team.blue-team{background:#102440!important;border-color:#287fe0!important}.reaction-result-grid .score{font-size:clamp(70px,8vw,130px)!important;color:#fff!important}.solo-reaction-score{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #159cff;border-radius:22px;background:linear-gradient(145deg,#092d60,#08162b);box-shadow:0 0 16px #168bff55}.solo-reaction-score strong{font-size:clamp(90px,13vw,180px);line-height:1;font-weight:1000;color:#fff}.solo-reaction-score span,.solo-reaction-score small{color:#b7d8ff;font-weight:850}.clear-reaction{align-self:center;background:#15243a!important;border:1px solid #526f92!important;color:#fff!important}
+.reaction-ranking-panel{margin:0!important;padding:0!important;display:flex;flex-direction:column;overflow:hidden}.reaction-ranking-panel .ranking-banner{justify-content:flex-start}.rank-sort{margin-left:auto;font-size:12px;color:#d7e8ff}.reaction-ranking-panel .ranking-columns{flex:1;min-height:0;display:grid;grid-template-columns:1fr;gap:5px;padding:8px 12px;overflow:auto}.reaction-ranking-panel .ranking-section{margin:0!important;padding:8px!important;background:#0b1422!important;border:1px solid #2e4664!important}.reaction-ranking-panel .ranking-section h3{margin:0 0 6px!important;color:#d7eaff!important;font-size:13px!important}.reaction-ranking-panel .rank-list{gap:4px}.reaction-ranking-panel .rank-list li{min-height:36px;padding:5px 8px!important;font-size:12px!important;grid-template-columns:28px minmax(0,1fr) auto}.reaction-ranking-panel .rank-actions{margin:4px 12px}.reaction-ranking-panel .rank-actions button{background:#15243a!important;border:1px solid #526f92!important;color:#fff!important}.reaction-ranking-panel .rank-note{font-size:10px;margin:0 12px 10px;color:#91a9c7}
+.reaction-bottom .reaction-trigger{flex-direction:row!important;gap:28px!important}.reaction-bottom .reaction-trigger #reactionCueLabel{font-size:clamp(44px,6vw,76px)!important}.reaction-bottom .reaction-trigger .live-reaction-time{font-size:clamp(44px,6vw,76px)!important;margin:0!important}
+.winner-overlay{background:radial-gradient(ellipse at center,#0b2142,#030711 75%)!important}.winner-panel{border:3px solid #168bff;box-shadow:0 0 35px #168bff77,inset 0 0 30px #168bff33!important;background:linear-gradient(145deg,#0a2b58,#071326)!important}.winner-overlay.red-winner .winner-panel{border-color:#ff536d!important;background:linear-gradient(145deg,#52172b,#170c18)!important}.winner-overlay.blue-winner .winner-panel{border-color:#168bff!important}.winner-overlay.draw-winner .winner-panel{background:linear-gradient(145deg,#29364a,#101827)!important}
+/* phone UI remains separate from the PC dashboard */
+body:has(#phone:not(.hidden)){background:#030711!important}.mobile{max-width:560px;margin:4vh auto;padding:0 12px}.mobile .card{background:#111c2d!important;border:1px solid #31557d!important;color:#fff!important}.mobile .bigbtn{background:linear-gradient(90deg,#075acb,#138dff)!important;color:#fff!important}.mobile .warn{background:#2c1e1b!important;color:#ffd7b5!important}
+@media(max-width:1100px){.wrap{padding:8px}.app-header{grid-template-columns:1fr auto}.dashboard-nav{grid-column:1/-1;grid-row:2;justify-content:center}.dashboard-active .app-header{height:auto;min-height:100px}.speed-dashboard,.reaction-dashboard{grid-template-columns:1fr}.speed-ranking-panel,.reaction-ranking-panel{max-height:35vh}.arena-screen{overflow:auto}.speed-main-card{min-height:420px}.arena-bottom{flex:0 0 100px!important;min-height:100px!important}.wrap{overflow:auto}.#pc{overflow:visible}}
+@media(max-width:700px){body{overflow:auto}.wrap{height:auto;min-height:100dvh;overflow:visible}.app-header{display:flex;flex-wrap:wrap;height:auto;min-height:0}.dashboard-nav{width:100%;flex-wrap:wrap}.dashboard-nav button{flex:1}.mode-select-grid{grid-template-columns:1fr}.#homeScreen{grid-template-columns:1fr;grid-template-rows:auto auto}.#teamQrGrid{grid-template-columns:1fr}.speed-participant-bar{flex-wrap:wrap}.duration-block{border-left:0;padding-left:0}.team-speed-scores{grid-template-columns:1fr}.solo-kick-count .score{font-size:clamp(100px,32vw,180px)}.reaction-result-grid{grid-template-columns:1fr}.arena-bottom{flex-direction:column!important;height:auto!important;max-height:none!important}.arena-bottom .arena-state{min-height:120px!important;width:100%}.reaction-bottom .reaction-trigger{flex-direction:column!important;gap:0!important}}
+
+
+@media(min-width:1101px){
+ .speed-arena.team-mode .speed-dashboard{grid-template-columns:minmax(0,1fr)!important}
+ .speed-arena.team-mode .speed-main-card{width:100%}
+ .speed-arena.team-mode .kick-count-panel{min-height:0}
+ .speed-arena.team-mode .speed-participant-bar{justify-content:space-between}
 }
 
+.home-utilities{justify-content:center;gap:8px;margin-top:4px!important}.home-utilities button{font-size:12px;padding:9px 12px!important}
 
-/* v6.0.1: QR connection screen visual alignment + missing connection title target */
-.neon-home{background:radial-gradient(ellipse at 50% 0%,#0b1c39 0,#030711 72%);padding:4px 2px 12px;box-sizing:border-box}
-.neon-home .neon-header{min-height:92px}
-.neon-home .neon-connect-card{background:linear-gradient(145deg,#09172a,#050d1b);border:1px solid #31557b;box-shadow:0 0 18px #087dff22,inset 0 0 24px #087dff0d;padding:20px 24px}
-.neon-home .section-title{font-size:clamp(23px,2vw,30px);color:#f4f8ff;text-shadow:0 0 10px #168bff55}
-.neon-home .neon-muted{font-size:14px;color:#a9bdd8}
-.neon-home .neon-qr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
-.neon-home .neon-qr-card{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;background:linear-gradient(145deg,#111d30,#07111f);padding:16px;box-shadow:inset 0 0 22px #168bff12}
-.neon-home .neon-qr-card.red-qr{border:2px solid #c43b50;box-shadow:0 0 12px #e11d3244,inset 0 0 22px #e11d3212}
-.neon-home .neon-qr-card.blue-qr{border:2px solid #2679d2;box-shadow:0 0 12px #168bff44,inset 0 0 22px #168bff12}
-.neon-home .neon-qr-card h2{font-size:22px;letter-spacing:.08em;margin:4px 0 12px}
-.neon-home .neon-qr-card .qr{min-height:150px;min-width:150px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:12px;box-shadow:0 0 18px #fff4}
-.neon-home .neon-qr-card .qr canvas,.neon-home .neon-qr-card .qr img{display:block!important;width:150px!important;height:150px!important}
-.neon-home .neon-utility-row{margin-top:16px}
-.neon-home .mode-pick-card{padding:18px 22px}
-.neon-home .mode-pick-card .neon-mode-grid{grid-template-columns:repeat(2,minmax(0,440px));justify-content:start}
-.neon-home .mode-pick-card .neon-mode-card{min-height:145px}
-.neon-home .mode-pick-card .neon-mode-card.selected{border-color:#1c9cff;box-shadow:0 0 18px #168bff77}
-.neon-home .solo-qr{margin:14px auto;min-height:260px}
-@media(max-width:850px){.neon-home .neon-qr-grid{grid-template-columns:1fr}.neon-home .mode-pick-card .neon-mode-grid{grid-template-columns:1fr}}
+/* final sizing refinements for the main kick-count display */
+.speed-arena.personal-mode #soloSpeedPanel{display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;align-self:stretch!important;flex:1 1 100%!important;flex-basis:100%!important;margin:0!important}
+.speed-arena.personal-mode #soloSpeedPanel .solo-kick-count{width:100%;justify-content:center}
+.speed-arena.personal-mode #soloSpeedPanel .score{font-size:clamp(145px,19vw,285px)!important;line-height:.86!important}
+.speed-arena.team-mode .speed-dashboard{grid-template-columns:minmax(0,1fr)!important}
+.speed-arena.team-mode .speed-main-card{grid-column:1/-1}
 
-
-/* v6.0.2: phone route visibility + single QR renderer */
-body.phone-mode{min-height:100vh;height:auto;overflow:auto!important;background:#030711!important;padding:18px!important;color:#f8fbff!important}
-body.phone-mode .wrap{display:block!important;width:100%!important;max-width:560px!important;height:auto!important;min-height:100vh!important;max-height:none!important;margin:0 auto!important;padding:0 12px 24px!important;overflow:visible!important;}
-body.phone-mode #phone{display:block!important;max-width:560px;margin:18px auto!important;padding:0 14px}
-body.phone-mode #phone .card{background:linear-gradient(145deg,#0d1a2d,#07101e)!important;border:1px solid #31557b!important;border-radius:20px!important;color:#f8fbff!important;box-shadow:0 0 20px #087dff33!important}
-body.phone-mode #phone .sub{color:#b7cbe4!important}
-body.phone-mode #phone .warn{background:#261b0d!important;color:#ffd99a!important;border:1px solid #9a641e}
-body.phone-mode #phone .score{color:#fff!important;text-shadow:0 0 18px #168bff}
-body.phone-mode #phone .bigbtn{background:linear-gradient(120deg,#0758bd,#087dff)!important;border:1px solid #56b5ff;box-shadow:0 0 14px #168bff66}
-body.phone-mode #phone .meter{background:#1b2a40!important;border-radius:20px;overflow:hidden}
-body.phone-mode #phone .meter i{background:#1e9bff!important}
-.neon-qr-card .qr{width:244px;min-width:244px;min-height:244px;height:244px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.neon-qr-card .qr canvas{display:block!important;width:220px!important;height:220px!important;max-width:none!important}
-.neon-qr-card .qr img{display:none!important}
-.neon-qr-card .qr canvas+img{display:none!important}
-.neon-home .neon-qr-grid{gap:28px!important}
-.neon-home .neon-qr-card{padding:20px!important}
-
-
-/* v6.0.3: restore PC/phone visibility and show only one QR image */
-body.phone-mode .wrap{display:block!important;width:100%!important;max-width:560px!important;height:auto!important;min-height:100vh!important;max-height:none!important;margin:0 auto!important;padding:0 12px 24px!important;overflow:visible!important;}
-body.phone-mode #phone{display:block!important;visibility:visible!important;min-height:60vh}
-body:not(.phone-mode) #phone{display:none!important}
-.neon-qr-card .qr{display:flex;align-items:center;justify-content:center;gap:0!important}
-.neon-qr-card .qr canvas,.neon-qr-card .qr img{flex:0 0 auto;margin:0!important}
-
-
-/* v6.0.4: phone page is inside .wrap; hide only desktop sections, never the wrapper */
-body.phone-mode #setup,
-body.phone-mode #guide,
-body.phone-mode #pc{display:none!important}
-body.phone-mode #phone{display:block!important;visibility:visible!important;opacity:1!important}
-body.phone-mode #phone .card{display:block!important;visibility:visible!important;opacity:1!important}
-body.phone-mode{display:block!important;min-height:100vh!important;height:auto!important;overflow-y:auto!important;background:#030711!important;color:#f8fbff!important}
-body.phone-mode .wrap{display:block!important}
-#personalQr.qr{width:244px;min-width:244px;min-height:244px;height:244px;margin:12px auto;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:12px}
-#personalQr.qr canvas{display:block!important;width:220px!important;height:220px!important}
-#personalQr.qr img{display:none!important}
-
-
-/* v6.0.5: explicitly restore desktop app visibility */
-@media (min-width: 851px){
- body:not(.phone-mode) #pc:not(.hidden){
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  min-height:calc(100vh - 100px)!important;
- }
- body:not(.phone-mode) #pc:not(.hidden) #modeSelectScreen:not(.hidden){
-  display:flex!important;
-  visibility:visible!important;
-  opacity:1!important;
- }
- body:not(.phone-mode) #pc:not(.hidden) #homeScreen:not(.hidden){
-  display:flex!important;
-  visibility:visible!important;
-  opacity:1!important;
- }
- body:not(.phone-mode) #pc:not(.hidden) #speedScreen:not(.hidden),
- body:not(.phone-mode) #pc:not(.hidden) #reactionScreen:not(.hidden){
-  display:flex!important;
-  visibility:visible!important;
-  opacity:1!important;
- }
-}
-
-
-/* v6.0.6: one-screen connection page layout (desktop) */
-@media (min-width:1000px) and (min-height:650px){
- body:not(.phone-mode){overflow:hidden!important}
- body:not(.phone-mode) .wrap{height:100vh!important;max-height:100vh!important;overflow:hidden!important}
- body:not(.phone-mode) #pc{height:calc(100vh - 112px)!important;min-height:0!important;overflow:hidden!important}
- body:not(.phone-mode) #homeScreen.neon-home{
-  height:100%!important;min-height:0!important;overflow:hidden!important;
-  display:flex!important;flex-direction:column!important;gap:8px!important;padding:2px 2px 6px!important;
- }
- body:not(.phone-mode) #homeScreen>.neon-header{flex:0 0 70px!important;min-height:70px!important;padding:2px 4px 8px!important}
- body:not(.phone-mode) #homeScreen>.neon-connect-card:not(.mode-pick-card){
-  flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;
-  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
-  padding:12px 18px!important;margin:0!important;gap:6px!important;
- }
- body:not(.phone-mode) #homeScreen .section-title{font-size:clamp(19px,1.7vw,25px)!important;line-height:1.15!important}
- body:not(.phone-mode) #homeScreen #connectionHelp{margin:2px 0!important;font-size:12px!important}
- body:not(.phone-mode) #homeScreen .neon-qr-grid{
-  flex:1 1 auto!important;min-height:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:14px!important;margin:4px 0!important;align-items:stretch!important;
- }
- body:not(.phone-mode) #homeScreen .neon-qr-card{
-  min-height:0!important;padding:8px 12px!important;gap:4px!important;
- }
- body:not(.phone-mode) #homeScreen .neon-qr-card h2{font-size:17px!important;margin:2px 0 4px!important}
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr{
-  width:clamp(118px,16vh,164px)!important;height:clamp(118px,16vh,164px)!important;
-  min-width:0!important;min-height:0!important;padding:7px!important;margin:3px auto!important;
- }
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr canvas,
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr img{
-  width:clamp(104px,14vh,148px)!important;height:clamp(104px,14vh,148px)!important;
- }
- body:not(.phone-mode) #homeScreen .solo-qr{
-  width:min(100%,250px)!important;min-height:0!important;height:auto!important;
-  margin:4px auto!important;padding:8px!important;
- }
- body:not(.phone-mode) #homeScreen .neon-utility-row{flex:0 0 auto!important;margin:4px 0 0!important}
- body:not(.phone-mode) #homeScreen .neon-utility{padding:9px 15px!important;font-size:13px!important}
- body:not(.phone-mode) #homeScreen>.mode-pick-card{
-  flex:0 0 154px!important;min-height:154px!important;overflow:hidden!important;
-  padding:10px 16px!important;margin:0!important;gap:6px!important;
- }
- body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-grid{
-  flex:1 1 auto!important;min-height:0!important;grid-template-columns:repeat(2,minmax(0,440px))!important;
-  gap:12px!important;margin:4px 0 0!important;
- }
- body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card{
-  min-height:0!important;height:100%!important;padding:8px 12px!important;gap:5px!important;
- }
- body:not(.phone-mode) #homeScreen .mode-pick-card .mode-emoji{font-size:22px!important}
- body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card strong{font-size:20px!important}
- body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card span:last-child{font-size:12px!important}
-}
-@media (min-width:1000px) and (max-height:760px){
- body:not(.phone-mode) #homeScreen>.neon-header{flex-basis:58px!important;min-height:58px!important}
- body:not(.phone-mode) #homeScreen>.mode-pick-card{flex-basis:128px!important;min-height:128px!important}
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr{width:clamp(100px,14vh,130px)!important;height:clamp(100px,14vh,130px)!important}
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr canvas,
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr img{width:clamp(88px,12vh,116px)!important;height:clamp(88px,12vh,116px)!important}
-}
-
-
-/* v6.0.7: one-screen split connection dashboard */
-@media (min-width:1000px) and (min-height:650px){
- body:not(.phone-mode) #homeScreen.neon-home{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  grid-template-rows:auto minmax(0,1fr)!important;
-  gap:12px!important;
-  height:100%!important;min-height:0!important;overflow:hidden!important;
-  padding:0 2px 4px!important;
- }
- body:not(.phone-mode) #homeScreen>.neon-header{
-  grid-column:1/-1!important;grid-row:1!important;
-  min-height:62px!important;max-height:70px!important;margin:0!important;
- }
- body:not(.phone-mode) #homeScreen>.neon-connect-card:not(.mode-pick-card){
-  grid-column:1!important;grid-row:2!important;
-  min-width:0!important;min-height:0!important;height:100%!important;
-  margin:0!important;padding:14px!important;overflow:hidden!important;
-  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
- }
- body:not(.phone-mode) #homeScreen>.mode-pick-card{
-  grid-column:2!important;grid-row:2!important;
-  min-width:0!important;min-height:0!important;height:100%!important;
-  margin:0!important;padding:16px!important;overflow:hidden!important;
-  display:flex!important;flex-direction:column!important;justify-content:center!important;gap:12px!important;
- }
- body:not(.phone-mode) #homeScreen .neon-connect-card .section-title{font-size:clamp(19px,1.6vw,25px)!important}
- body:not(.phone-mode) #homeScreen #connectionHelp{font-size:12px!important;margin:4px 0!important}
- body:not(.phone-mode) #homeScreen .neon-qr-grid{
-  flex:1 1 auto!important;min-height:0!important;
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  align-items:center!important;gap:10px!important;margin:8px 0!important;
- }
- body:not(.phone-mode) #homeScreen .neon-qr-card{
-  min-width:0!important;min-height:0!important;padding:10px!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
- }
- body:not(.phone-mode) #homeScreen .neon-qr-card h2{font-size:clamp(13px,1.2vw,18px)!important;margin:0 0 4px!important}
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr{
-  width:clamp(108px,18vh,190px)!important;height:clamp(108px,18vh,190px)!important;
-  min-width:0!important;min-height:0!important;margin:4px auto!important;padding:7px!important;
- }
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr canvas,
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr img{
-  width:clamp(94px,16vh,174px)!important;height:clamp(94px,16vh,174px)!important;
- }
- body:not(.phone-mode) #homeScreen #personalQrPanel{
-  flex:1 1 auto!important;align-self:center!important;justify-self:center!important;
-  width:min(76%,360px)!important;max-width:360px!important;
-  min-height:0!important;margin:8px auto!important;padding:12px!important;
- }
- body:not(.phone-mode) #homeScreen .neon-utility-row{flex:0 0 auto!important;margin:4px 0 0!important}
- body:not(.phone-mode) #homeScreen .neon-utility{padding:9px 13px!important;font-size:13px!important}
- body:not(.phone-mode) #homeScreen .mode-pick-card>.section-title{font-size:clamp(20px,1.8vw,27px)!important}
- body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-grid.two{
-  flex:1 1 auto!important;min-height:0!important;
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:repeat(2,minmax(0,1fr))!important;
-  gap:14px!important;margin:0!important;
- }
- body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card{
-  min-height:0!important;height:100%!important;padding:12px!important;
-  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:8px!important;
- }
- body:not(.phone-mode) #homeScreen .mode-pick-card .mode-emoji{font-size:clamp(24px,3vh,38px)!important}
- body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card strong{font-size:clamp(20px,2vw,30px)!important}
- body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card span:last-child{font-size:clamp(11px,1vw,14px)!important}
-}
-@media (min-width:1000px) and (max-height:760px){
- body:not(.phone-mode) #homeScreen>.neon-header{min-height:52px!important;max-height:58px!important}
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr{width:clamp(96px,15vh,132px)!important;height:clamp(96px,15vh,132px)!important}
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr canvas,
- body:not(.phone-mode) #homeScreen .neon-qr-card .qr img{width:clamp(84px,13vh,116px)!important;height:clamp(84px,13vh,116px)!important}
-}
-
+.speed-arena.personal-mode .team-speed-scores{display:none!important}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -712,7 +414,17 @@ body.phone-mode .wrap{display:block!important}
 <audio id="stopSound" src="stop.mp3" preload="auto"></audio>
 
 <div class="wrap">
-<header><div><h1>🥋 슈퍼키즈 킥 챌린지</h1><div class="sub">RED · BLUE 발차기 측정 시스템</div></div><span id="topStatus" class="status">설정 필요</span></header>
+<header id="appHeader" class="app-header">
+ <div class="brand-lockup"><img class="brand-logo" src="kick-challenge-logo.webp" alt="태아일체 슈퍼키즈 킥 챌린지"></div>
+ <nav id="dashboardNav" class="dashboard-nav" aria-label="측정 화면 이동">
+  <button id="navHome" class="nav-pill" type="button">⌂ <span>처음으로</span></button>
+  <button id="navSpeed" class="nav-pill active" type="button">🥋 <span>스피드 발차기</span></button>
+  <button id="navReaction" class="nav-pill" type="button">⚡ <span>반응속도</span></button>
+  <button id="navSettings" class="nav-icon" type="button">⚙ <span>설정</span></button>
+  <button id="navReset" class="nav-icon" type="button">⟲ <span>기록 초기화</span></button>
+ </nav>
+ <span id="topStatus" class="status">설정 필요</span>
+</header>
 
 <section id="setup" class="card">
 <h2>처음 한 번만 설정해 주세요</h2>
@@ -726,132 +438,109 @@ body.phone-mode .wrap{display:block!important}
 </section>
 
 <section id="pc" class="hidden">
-
-<div id="modeSelectScreen" class="neon-mode-screen">
- <div class="neon-brand"><div class="brand-mark">🥋</div><div><div class="brand-small">태아일체 슈퍼키즈 태권도장</div><div class="brand-title">킥 챌린지</div><div class="brand-en">KICK CHALLENGE</div></div></div>
- <div class="mode-select-heading">측정 방식을 선택하세요</div>
- <p class="neon-subtitle">QR코드를 만들기 전에 경기 방식을 선택합니다.</p>
- <div class="neon-mode-grid">
-  <button id="selectPersonalMode" class="neon-mode-card personal"><span class="mode-emoji">👤</span><strong>개인전</strong><span>핸드폰 1대 · 참가자별 기록 경쟁</span></button>
-  <button id="selectTeamMode" class="neon-mode-card team"><span class="mode-emoji">🏆</span><strong>팀 대결</strong><span>핸드폰 2대 · RED / BLUE 대결</span></button>
+<div id="modeSelectScreen" class="card">
+ <div class="mode-hero-brand"><img src="kick-challenge-logo.webp" alt="태아일체 슈퍼키즈 킥 챌린지"></div>
+ <h2 style="text-align:center">측정 방식을 선택하세요</h2>
+ <p class="sub" style="text-align:center">QR코드를 만들기 전에 경기 방식을 선택합니다.</p>
+ <div class="mode-select-grid">
+  <button id="selectPersonalMode" class="mode-choice mode-select-card"><strong>👤 개인전</strong><span>핸드폰 1대 · 참가자별 기록 경쟁</span></button>
+  <button id="selectTeamMode" class="mode-choice mode-select-card"><strong>🏆 팀 대결</strong><span>핸드폰 2대 · RED / BLUE 대결</span></button>
  </div>
- <div class="mode-setup-row"><button id="modeShowSetup" class="neon-utility">⚙ 연결 설정 변경</button></div>
+ <div class="row" style="justify-content:center;margin-top:18px"><button id="modeShowSetup" class="secondary">연결 설정 변경</button></div>
 </div>
-
-<div id="homeScreen" class="hidden neon-home">
- <div class="neon-header">
-  <div class="neon-brand compact"><div class="brand-mark">🥋</div><div><div class="brand-small">태아일체 슈퍼키즈 태권도장</div><div class="brand-title">킥 챌린지</div><div class="brand-en">KICK CHALLENGE</div></div></div>
-  <div class="header-tools"><button id="showSetup" class="neon-utility">⚙ 설정</button></div>
- </div>
- <div class="neon-connect-card">
-  <div class="section-title"><span id="connectionTitle">스마트폰 연결</span> <span id="roomBadge" class="status"></span></div>
-  <p id="connectionHelp" class="neon-muted">스마트폰으로 QR코드를 촬영하세요.</p>
-  <div id="teamQrGrid" class="neon-qr-grid">
-   <div class="neon-qr-card red-qr"><h2>RED SENSOR</h2><div id="qrRed" class="qr"></div><div id="redState" class="neon-muted">연결 대기</div></div>
-   <div class="neon-qr-card blue-qr"><h2>BLUE SENSOR</h2><div id="qrBlue" class="qr"></div><div id="blueState" class="neon-muted">연결 대기</div></div>
+<div id="homeScreen" class="hidden">
+ <div class="card" id="connectionPanel">
+  <div class="row" style="justify-content:space-between"><div><h2 id="connectionTitle">스마트폰 연결</h2><p id="connectionHelp" class="sub">스마트폰으로 QR코드를 촬영하세요.</p></div><span id="roomBadge" class="status"></span></div>
+  <div id="teamQrGrid" class="grid">
+   <div class="team"><h2 class="red">RED</h2><div id="qrRed" class="qr"></div><div id="redState" class="sub">연결 대기</div></div>
+   <div class="team"><h2 class="blue">BLUE</h2><div id="qrBlue" class="qr"></div><div id="blueState" class="sub">연결 대기</div></div>
   </div>
-  <div id="personalQrPanel" class="neon-qr-card solo-qr hidden"><h2>PERSONAL SENSOR</h2><div id="personalQr" class="qr"></div><div id="soloState" class="neon-muted">연결 대기</div></div>
-  <div class="neon-utility-row"><button id="changeMode" class="neon-utility">측정 방식 변경</button><button id="newRoom" class="neon-utility">새 경기방 만들기</button></div>
+  <div id="personalQrPanel" class="hidden team"><h2>개인전 센서</h2><div id="personalQr"></div><div id="soloState" class="sub">연결 대기</div></div>
+  <div class="row home-utilities"><button id="changeMode" class="secondary">측정 방식 변경</button><button id="newRoom" class="secondary">새 경기방 만들기</button><button id="showSetup" class="secondary">설정 변경</button></div>
  </div>
- <div class="neon-connect-card mode-pick-card">
-  <div class="section-title">측정 종목 선택</div>
-  <div class="neon-mode-grid two">
-   <button id="chooseSpeed" class="neon-mode-card selected"><span class="mode-emoji">🥋</span><strong>스피드 발차기</strong><span>정해진 시간 동안 발차기 횟수 측정</span></button>
-   <button id="chooseReaction" class="neon-mode-card"><span class="mode-emoji">⚡</span><strong>반응속도 측정</strong><span>랜덤 신호에 반응하는 속도 측정</span></button>
+ <div class="card">
+  <h2>측정 모드를 선택하세요</h2>
+  <div class="mode-pick">
+   <button id="chooseSpeed" class="mode-choice"><strong>🥋 스피드 발차기</strong><span>정해진 시간 동안 발차기 횟수 측정</span></button>
+   <button id="chooseReaction" class="mode-choice"><strong>⚡ 반응속도 측정</strong><span>시작 신호에 반응하는 속도 측정</span></button>
   </div>
  </div>
 </div>
 
-<div id="speedScreen" class="hidden arena-screen speed-arena neon-arena">
- <header class="neon-header">
-  <div class="neon-brand compact"><div class="brand-mark">🥋</div><div><div class="brand-small">태아일체 슈퍼키즈 태권도장</div><div class="brand-title">킥 챌린지</div><div class="brand-en">KICK CHALLENGE</div></div></div>
-  <nav class="neon-tabs">
-   <span class="mode-indicator" id="speedModeLabel">👤 개인전</span>
-   <button class="neon-tab active nav-speed">🥋 스피드 발차기</button>
-   <button class="neon-tab nav-reaction">◉ 반응속도 측정</button>
-  </nav>
-  <div class="header-tools"><button class="backHome neon-icon-btn">⌂<small>처음으로</small></button><button class="neon-icon-btn nav-settings">⚙<small>설정</small></button><button id="resetScores" class="neon-icon-btn">⟳<small>점수 초기화</small></button></div>
- </header>
- <div class="neon-arena-grid">
-  <main class="neon-main-panel">
-   <div class="neon-player-bar">
-    <div class="player-name-box"><span>참가자</span><div id="soloSpeedName" class="player-name-display">개인전</div><label class="name-edit-label" for="soloSpeedPlayerName">✎</label><input id="soloSpeedPlayerName" type="text" maxlength="16" placeholder="참가자 이름" autocomplete="off"></div>
-    <div class="duration-box"><span>측정 시간</span><div class="duration-picks"><button class="duration-btn selected" data-seconds="10">10초</button><button class="duration-btn" data-seconds="20">20초</button><button class="duration-btn" data-seconds="30">30초</button></div></div>
+<div id="speedScreen" class="hidden arena-screen speed-arena">
+ <div class="screen-titlebar">
+  <div class="screen-mode-chip"><span class="chip-icon">👤</span><strong id="speedModeLabel">개인전</strong></div>
+  <div class="screen-current"><span>🥋</span><strong>스피드 발차기</strong></div>
+  <button class="secondary backHome" type="button">처음 화면</button>
+ </div>
+ <div class="speed-dashboard">
+  <section class="speed-main-card">
+   <div class="speed-participant-bar">
+    <div class="participant-block personal-participant"><span class="participant-tag">참가자</span><input id="soloSpeedPlayerName" type="text" maxlength="16" placeholder="이름을 입력하세요" autocomplete="off"></div>
+    <div class="participant-block team-participant red-power"><label for="redPower">RED POWER <strong id="redPowerValue">7.0kg</strong></label><input id="redPower" type="range" min="3.0" max="10.0" step="0.1" value="7.0"><small>감지 기준 <b id="redPowerThreshold">9.0 m/s²</b></small></div>
+    <div class="participant-block team-participant blue-power"><label for="bluePower">BLUE POWER <strong id="bluePowerValue">7.0kg</strong></label><input id="bluePower" type="range" min="3.0" max="10.0" step="0.1" value="7.0"><small>감지 기준 <b id="bluePowerThreshold">9.0 m/s²</b></small></div>
+    <div class="duration-block"><span>측정 시간</span><div class="duration-picks"><button class="duration-btn selected" data-seconds="10" type="button">10초</button><button class="duration-btn" data-seconds="20" type="button">20초</button><button class="duration-btn" data-seconds="30" type="button">30초</button></div></div>
    </div>
-   <div class="team-speed-grid">
-    <div class="team arena-team red-team"><button type="button" id="redSpeedTeamName" class="team-name-button red">RED TEAM</button><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
-    <div class="team arena-team blue-team"><button type="button" id="blueSpeedTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
+   <div class="kick-count-panel">
+    <div class="team-speed-scores">
+     <div class="team arena-team red-team"><button type="button" id="redSpeedTeamName" class="team-name-button red">RED TEAM</button><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
+     <div class="team arena-team blue-team"><button type="button" id="blueSpeedTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
+    </div>
+    <div id="soloSpeedPanel" class="solo-speed-display hidden">
+     <div class="solo-count-label">발차기 횟수</div>
+     <div class="solo-kick-count"><span id="soloScore" class="score">0</span><span class="count-unit">회</span></div>
+    </div>
    </div>
-   <div id="soloSpeedPanel" class="neon-score-panel">
-    <div class="kick-silhouette">🥋</div><div class="score-caption">발차기 횟수</div><div id="soloScore" class="score neon-big-score">0</div><div class="score-unit">회</div>
-   </div>
-   <div class="power-drawer">
-    <details><summary>⚙ POWER 감도 설정</summary>
-     <div class="grid power-controls">
-      <div class="team power-control red-power"><label for="redPower">RED POWER <strong id="redPowerValue">7.0kg</strong></label><input id="redPower" type="range" min="3.0" max="10.0" step="0.1" value="7.0"><p class="sub">감지 기준 <strong id="redPowerThreshold">9.0 m/s²</strong></p></div>
-      <div class="team power-control blue-power"><label for="bluePower">BLUE POWER <strong id="bluePowerValue">7.0kg</strong></label><input id="bluePower" type="range" min="3.0" max="10.0" step="0.1" value="7.0"><p class="sub">감지 기준 <strong id="bluePowerThreshold">9.0 m/s²</strong></p></div>
-     </div>
-     <div class="power-note"><p class="sub">3.0kg = 약한 발차기도 감지 · 10.0kg = 강한 발차기만 감지</p></div>
-    </details>
-   </div>
-   <p id="roundResult" class="neon-muted">측정 시간을 선택하고 시작하세요.</p>
-  </main>
-  <aside id="speedRankingPanel" class="neon-ranking-panel">
-   <div class="ranking-title">🏆 개인전 기록 TOP 5 <span>많은 순</span></div>
-   <div class="ranking-table-head"><b>순위</b><b>이름</b><b>기록(10초)</b></div>
-   <ol id="soloSpeedRankList" class="rank-list neon-rank-list"></ol>
-   <div class="rank-actions"><button id="resetSpeedRankings" class="neon-utility">순위표 초기화</button></div>
+   <div class="speed-footer-note"><span id="roundResult">측정 시간을 선택하고 시작하세요.</span><span class="power-note">3.0kg = 약한 발차기 감지 · 10.0kg = 강한 발차기만 감지</span></div>
+  </section>
+  <aside id="speedRankingPanel" class="ranking-panel speed-ranking-panel hidden">
+   <div class="ranking-banner"><span>🏆</span><strong>개인전 기록 TOP 5</strong></div>
+   <div class="ranking-table-head"><span>순위</span><span>이름</span><span>기록</span></div>
+   <div class="ranking-section all-rank"><ol id="soloSpeedRankList" class="rank-list"></ol></div>
    <p class="rank-note">발차기 횟수가 많은 순서로 표시됩니다.</p>
   </aside>
  </div>
- <div class="neon-start-bar">
-  <div class="start-caption">측정 준비 중</div><button id="start10" class="neon-start-button"><span id="timer">시작!</span></button>
+ <div class="arena-bottom speed-bottom">
+  <button id="start10" type="button" class="arena-state waiting"><span id="timer">측정 준비 중</span></button>
+  <div class="arena-actions"><button id="resetScores" class="secondary" type="button">점수 초기화</button></div>
  </div>
 </div>
 
-<div id="reactionScreen" class="hidden arena-screen reaction-arena neon-arena">
- <header class="neon-header">
-  <div class="neon-brand compact"><div class="brand-mark">🥋</div><div><div class="brand-small">태아일체 슈퍼키즈 태권도장</div><div class="brand-title">킥 챌린지</div><div class="brand-en">KICK CHALLENGE</div></div></div>
-  <nav class="neon-tabs">
-   <span class="mode-indicator" id="reactionModeLabel">👤 개인전</span>
-   <button class="neon-tab nav-speed">🥋 스피드 발차기</button>
-   <button class="neon-tab active nav-reaction">◉ 반응속도 측정</button>
-  </nav>
-  <div class="header-tools"><button class="backHome neon-icon-btn">⌂<small>처음으로</small></button><button class="neon-icon-btn nav-settings" class="neon-icon-btn">⚙<small>설정</small></button><button id="clearReaction" class="neon-icon-btn">⟳<small>이번 기록 초기화</small></button></div>
- </header>
- <div class="neon-arena-grid">
-  <main class="neon-main-panel reaction-main-panel">
-   <div class="neon-player-bar">
-    <div class="player-name-box"><span>참가자</span><div id="reactionSoloNameDisplay" class="player-name-display">참가자 이름</div><label class="name-edit-label" for="reactionSoloName">✎</label><input id="reactionSoloName" type="text" maxlength="16" placeholder="참가자 이름" autocomplete="off"></div>
-    <div id="teamReactionNames" class="team-name-fields">
-     <div><label for="reactionRedName">RED 선수</label><input id="reactionRedName" type="text" maxlength="16" placeholder="RED 선수 이름" autocomplete="off"></div>
-     <div><label for="reactionBlueName">BLUE 선수</label><input id="reactionBlueName" type="text" maxlength="16" placeholder="BLUE 선수 이름" autocomplete="off"></div>
-    </div>
+<div id="reactionScreen" class="hidden arena-screen reaction-arena">
+ <div class="screen-titlebar">
+  <div class="screen-mode-chip"><span class="chip-icon">👤</span><strong id="reactionModeLabel">개인전</strong></div>
+  <div class="screen-current"><span>⚡</span><strong>반응속도 측정</strong></div>
+  <button class="secondary backHome" type="button">처음 화면</button>
+ </div>
+ <div class="reaction-dashboard">
+  <section class="reaction-main-card">
+   <p class="reaction-instruction">선수 이름을 입력한 뒤 시작 버튼을 누르세요. 신호가 초록색으로 바뀌면 패들을 움직이세요.</p>
+   <div class="grid reaction-name-fields" id="teamReactionNames">
+    <div><label for="reactionRedName" class="red">RED 선수 이름</label><input id="reactionRedName" type="text" maxlength="16" placeholder="RED 선수 이름" autocomplete="off"></div>
+    <div><label for="reactionBlueName" class="blue">BLUE 선수 이름</label><input id="reactionBlueName" type="text" maxlength="16" placeholder="BLUE 선수 이름" autocomplete="off"></div>
    </div>
-   <div id="soloReactionScore" class="neon-reaction-result"><div class="score-caption">개인 기록</div><div id="soloReaction" class="score">--</div><span>초</span></div>
-   <div id="teamReactionScores" class="team-speed-grid reaction-team-results">
+   <div id="soloReactionName" class="personal-name-wrap hidden"><label for="reactionSoloName">참가자 이름</label><input id="reactionSoloName" type="text" maxlength="16" placeholder="참가자 이름" autocomplete="off"></div>
+   <div class="reaction-result-grid" id="teamReactionScores">
     <div class="team arena-team red-team"><button type="button" id="redTeamName" class="team-name-button red">RED TEAM</button><div id="redReaction" class="score red">--</div><span class="sub">초</span></div>
     <div class="team arena-team blue-team"><button type="button" id="blueTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueReaction" class="score blue">--</div><span class="sub">초</span></div>
    </div>
-   <div class="reaction-help">랜덤 대기 후 초록색 GO 신호가 켜지면 패들을 움직이세요.</div>
-  </main>
-  <aside class="neon-ranking-panel">
-   <div class="ranking-title"><span id="rankingTitle">🏆 개인전 반응속도 TOP 5</span><span>빠른 순</span></div>
-   <div id="teamRankingColumns" class="ranking-columns team-ranks">
-    <div class="ranking-section red-rank"><h3>RED TOP 5</h3><ol id="redRankList" class="rank-list neon-rank-list"></ol></div>
-    <div class="ranking-section blue-rank"><h3>BLUE TOP 5</h3><ol id="blueRankList" class="rank-list neon-rank-list"></ol></div>
-    <div class="ranking-section all-rank"><h3>전체 TOP 5</h3><ol id="allRankList" class="rank-list neon-rank-list"></ol></div>
+   <div id="soloReactionScore" class="solo-reaction-score hidden"><span>개인 기록</span><strong id="soloReaction">--</strong><small>초</small></div>
+   <button id="clearReaction" class="secondary clear-reaction" type="button">이번 기록 초기화</button>
+  </section>
+  <aside class="card ranking-panel reaction-ranking-panel">
+   <div class="ranking-banner"><span>🏆</span><strong id="rankingTitle">반응속도 TOP 5</strong><span class="rank-sort">빠른 순</span></div>
+   <div class="ranking-columns" id="teamRankingColumns">
+    <div class="ranking-section red-rank"><h3>RED TOP 5</h3><ol id="redRankList" class="rank-list"></ol></div>
+    <div class="ranking-section blue-rank"><h3>BLUE TOP 5</h3><ol id="blueRankList" class="rank-list"></ol></div>
+    <div class="ranking-section all-rank"><h3>전체 TOP 5</h3><ol id="allRankList" class="rank-list"></ol></div>
    </div>
-   <div id="soloRankingColumns" class="ranking-columns hidden"><div class="ranking-section all-rank"><h3>개인 TOP 5</h3><ol id="soloRankList" class="rank-list neon-rank-list"></ol></div></div>
-   <div class="rank-actions"><button id="resetRankings" class="neon-utility">순위표 초기화</button></div>
-   <p class="rank-note">기록은 이 PC 브라우저에 저장됩니다.</p>
+   <div id="soloRankingColumns" class="ranking-columns hidden"><div class="ranking-section all-rank"><h3>개인 TOP 5</h3><ol id="soloRankList" class="rank-list"></ol></div></div>
+   <div class="rank-actions"><button id="resetRankings" class="secondary" type="button">순위표 초기화</button></div>
+   <p class="rank-note">순위 기록은 이 PC 브라우저에 저장됩니다.</p>
   </aside>
  </div>
- <div class="neon-reaction-bar">
-  <button id="reactionCue" type="button" class="reaction-trigger waiting"><span id="reactionCueLabel">시작</span><span id="liveReactionTime" class="live-reaction-time">0.000초</span></button>
- </div>
- <div class="hidden">
-  <button id="clearReactionHidden">이번 기록 초기화</button>
+ <div class="arena-bottom reaction-bottom">
+  <button id="reactionCue" type="button" class="arena-state waiting reaction-trigger"><span id="reactionCueLabel">시작</span><span id="liveReactionTime" class="live-reaction-time">0.000초</span></button>
  </div>
 </div>
 </section>
@@ -949,23 +638,13 @@ function configFromUrl(){
 }
 function makeQr(el,url){
  if(!window.QRCode)throw new Error('QR 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
- const target=$(el);
- if(!target)throw new Error('QR 표시 영역을 찾을 수 없습니다: '+el);
+ const target=$(el);if(!target)throw new Error('QR 표시 영역을 찾을 수 없습니다: '+el);
  target.innerHTML='';
- new QRCode(target,{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
- // qrcodejs may append a canvas and an image fallback. Keep only one renderer.
- const canvas=target.querySelector('canvas');
- const img=target.querySelector('img');
- if(canvas){
-  canvas.style.display='block';
-  canvas.style.width='220px';canvas.style.height='220px';
-  if(img)img.remove();
- }else if(img){
-  img.style.display='block';
-  img.style.width='220px';img.style.height='220px';
- }
+ new QRCode(target,{text:url,width:190,height:190,correctLevel:QRCode.CorrectLevel.M});
+ const canvas=target.querySelector('canvas');const img=target.querySelector('img');
+ if(canvas){canvas.style.display='block';if(img)img.remove();}
+ else if(img){img.style.display='block';}
 }
-
 function setPhoneStatus(s){$('phoneConnection').textContent=s}
 
 
@@ -1346,9 +1025,6 @@ function startPC(c,mode='team'){
   status('클라우드 연결됨');
   $('start10').onclick=startTenSeconds;
   $('reactionCue').onclick=startReaction;
-  $('soloSpeedPlayerName').addEventListener('input',()=>{$('soloSpeedName').textContent=$('soloSpeedPlayerName').value.trim()||'개인전'});
-  $('reactionSoloName').addEventListener('input',()=>{$('reactionSoloNameDisplay').textContent=$('reactionSoloName').value.trim()||'참가자 이름'});
-  const speedReset=$('resetSpeedRankings'); if(speedReset) speedReset.onclick=()=>$('resetRankings').click();
   document.querySelectorAll('.duration-btn').forEach(btn=>btn.onclick=()=>{
    if(roundActive)return;
    selectedDuration=Number(btn.dataset.seconds)||10;
@@ -1404,11 +1080,6 @@ function startPC(c,mode='team'){
    $('reactionCueLabel').textContent='시작';$('liveReactionTime').textContent='0.000초';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;
    $('reactionCue').disabled=false;$('clearReaction').disabled=false;
   };
-  document.querySelectorAll('.nav-speed').forEach(b=>b.onclick=()=>showMode('speed'));
-  document.querySelectorAll('.nav-reaction').forEach(b=>b.onclick=()=>showMode('reaction'));
-  document.querySelectorAll('.nav-settings').forEach(b=>b.onclick=()=>{$('setup').classList.remove('hidden');$('guide').classList.remove('hidden');$('pc').classList.add('hidden')});
-  document.querySelectorAll('.nav-clear-reaction').forEach(b=>b.onclick=()=>$('clearReaction').click());
-  document.querySelectorAll('.backHome').forEach(btn=>btn.onclick=showHome);
   $('newRoom').onclick=()=>{if(roundActive){alert('측정이 끝난 뒤 새 경기방을 만들어 주세요.');return}if(confirm('새 경기방을 만들까요? 기존 QR은 더 이상 사용하지 마세요.'))startPC(c,selectedMode)};
   $('changeMode').onclick=()=>{hide('homeScreen');show('modeSelectScreen');};
   $('showSetup').onclick=()=>{show('setup');$('setup').scrollIntoView({behavior:'smooth'})};
@@ -1579,37 +1250,37 @@ function startReaction(){
  });
 }
 function showHome(){
+ document.body.classList.remove('dashboard-active');
  show('homeScreen');hide('speedScreen');hide('reactionScreen');
 }
 function showMode(mode){
+ hide('homeScreen');document.body.classList.add('dashboard-active');
  const personal=selectedMode==='personal';
- hide('homeScreen');
- const setHidden=(id,hidden)=>{const el=$(id);if(el)el.classList.toggle('hidden',hidden)};
- setHidden('soloSpeedPanel',!personal);
- setHidden('speedRankingPanel',!personal);
- document.querySelectorAll('.red-power,.blue-power,.arena-team.red-team,.arena-team.blue-team').forEach(el=>el.classList.toggle('hidden',personal));
- setHidden('teamReactionNames',personal);
- setHidden('soloReactionName',!personal);
- setHidden('teamReactionScores',personal);
- setHidden('soloReactionScore',!personal);
- setHidden('teamRankingColumns',personal);
- setHidden('soloRankingColumns',!personal);
- const title=$('rankingTitle');if(title)title.textContent=personal?'개인전 반응속도 TOP 5':'반응속도 TOP 5';
- const soloName=$('soloSpeedName');if(soloName)soloName.textContent='개인전';
+ $('speedScreen').classList.toggle('personal-mode',personal);
+ $('speedScreen').classList.toggle('team-mode',!personal);
+ $('reactionScreen').classList.toggle('personal-mode',personal);
+ $('reactionScreen').classList.toggle('team-mode',!personal);
+ $('speedModeLabel').textContent=personal?'개인전':'팀 대결';
+ $('reactionModeLabel').textContent=personal?'개인전':'팀 대결';
+ $('soloSpeedPanel').classList.toggle('hidden',!personal);
+ $('speedRankingPanel').classList.toggle('hidden',!personal);
+ document.querySelectorAll('.red-power,.blue-power').forEach(el=>el.classList.toggle('hidden',personal));
+ document.querySelectorAll('.team-speed-scores .arena-team,.reaction-result-grid .arena-team').forEach(el=>el.classList.toggle('hidden',personal));
+ $('teamReactionNames').classList.toggle('hidden',personal);$('soloReactionName').classList.toggle('hidden',!personal);
+ $('teamReactionScores').classList.toggle('hidden',personal);$('soloReactionScore').classList.toggle('hidden',!personal);
+ $('teamRankingColumns').classList.toggle('hidden',personal);$('soloRankingColumns').classList.toggle('hidden',!personal);
+ $('rankingTitle').textContent=personal?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5';
+ document.querySelectorAll('.dashboard-nav .nav-pill').forEach(b=>b.classList.remove('active'));
+ const activeNav=$(mode==='speed'?'navSpeed':'navReaction');if(activeNav)activeNav.classList.add('active');
  if(mode==='speed'){show('speedScreen');hide('reactionScreen')}
  else{hide('speedScreen');show('reactionScreen')}
 }
-
-// v6.0.7: mode buttons must work independently of room/Firebase event setup.
-$('chooseSpeed').addEventListener('click',()=>showMode('speed'));
-$('chooseReaction').addEventListener('click',()=>showMode('reaction'));
-document.querySelectorAll('.nav-speed').forEach(b=>b.addEventListener('click',()=>showMode('speed')));
-document.querySelectorAll('.nav-reaction').forEach(b=>b.addEventListener('click',()=>showMode('reaction')));
-
 function showSetup(){
+ document.body.classList.remove('dashboard-active');
  show('setup');show('guide');hide('pc');hide('phone');
 }
 function showPC(){
+ document.body.classList.remove('dashboard-active');
  hide('setup');hide('guide');hide('phone');show('pc');hide('homeScreen');show('modeSelectScreen');
 }
 function saveSetup(){
@@ -1642,20 +1313,25 @@ async function beginSelectedMode(mode){
   alert('경기방 생성 실패: '+(err&&err.message?err.message:String(err)));
  }
 }
+// Bind navigation once at startup; screen buttons do not depend on room creation finishing.
+$('chooseSpeed').addEventListener('click',()=>showMode('speed'));
+$('chooseReaction').addEventListener('click',()=>showMode('reaction'));
+document.querySelectorAll('.backHome').forEach(btn=>btn.addEventListener('click',showHome));
+$('changeMode').addEventListener('click',()=>{document.body.classList.remove('dashboard-active');hide('homeScreen');show('modeSelectScreen');});
+$('navHome').addEventListener('click',showHome);
+$('navSpeed').addEventListener('click',()=>showMode('speed'));
+$('navReaction').addEventListener('click',()=>showMode('reaction'));
+$('navSettings').addEventListener('click',showSetup);
+$('navReset').addEventListener('click',()=>{const b=$('resetRankings');if(b)b.click();});
+$('showSetup').addEventListener('click',showSetup);
 $('selectPersonalMode').addEventListener('click',()=>beginSelectedMode('personal'));
 $('selectTeamMode').addEventListener('click',()=>beginSelectedMode('team'));
 $('modeShowSetup').addEventListener('click',showSetup);
 
 if(role&&roomId){
  cfg=configFromUrl();
- document.body.classList.add('phone-mode');
- hide('setup');hide('guide');hide('pc');
- if(!cfg.apiKey||!cfg.databaseURL||!cfg.projectId){
-  show('phone');setPhoneStatus('QR 주소에 Firebase 설정이 없습니다. PC에서 새 QR을 만들어 주세요.');
- }else{
-  show('phone');
-  startPhone(cfg);
- }
+ if(!cfg.apiKey||!cfg.databaseURL||!cfg.projectId){show('phone');setPhoneStatus('QR 주소에 Firebase 설정이 없습니다. PC에서 새 QR을 만들어 주세요.')}
+ else{hide('setup');hide('guide');hide('pc');show('phone');startPhone(cfg)}
 }else{
  showSetup();cfg=readConfig();
  if(cfg){$('apiKey').value=cfg.apiKey||'';$('databaseURL').value=cfg.databaseURL||'';$('projectId').value=cfg.projectId||'';$('publicURL').value=cfg.publicURL||''}
