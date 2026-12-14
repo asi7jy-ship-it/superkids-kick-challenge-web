@@ -822,7 +822,7 @@ function startPC(c,mode='team'){
  selectedMode=mode;
  const id=randomRoomId();roomRef=db.ref('rooms/'+id);
  $('roomBadge').textContent='경기방 생성 중';
- roomRef.set({createdAt:firebase.database.ServerValue.TIMESTAMP,mode:mode,round:{active:false},players:mode==='personal'?{solo:{connected:false,count:0}}:{red:{connected:false,count:0},blue:{connected:false,count:0}}}).then(()=>{
+ return roomRef.set({createdAt:firebase.database.ServerValue.TIMESTAMP,mode:mode,round:{active:false},players:mode==='personal'?{solo:{connected:false,count:0}}:{red:{connected:false,count:0},blue:{connected:false,count:0}}}).then(()=>{
   $('roomBadge').textContent='ROOM 준비 완료';
   const base=c.publicURL.replace(/\/+$/,'')+'/';
   const common='?room='+encodeURIComponent(id)+'&apiKey='+encodeURIComponent(c.apiKey)+'&databaseURL='+encodeURIComponent(c.databaseURL)+'&projectId='+encodeURIComponent(c.projectId);
@@ -1110,6 +1110,32 @@ function saveSetup(){
  localStorage.setItem(CFGKEY,JSON.stringify(c));cfg=c;
  firebaseInit(c).then(database=>{db=database;showPC();status('모드 선택 대기')}).catch(err=>{alert('Firebase 연결 실패: '+err.message);status('연결 실패')});
 }
+
+
+// v5.1.1: Bind mode-selection controls before startPC is called.
+// Previously these handlers were assigned only inside startPC(), creating a
+// circular dependency: the user had to start a room before being able to click a mode.
+async function beginSelectedMode(mode){
+ try{
+  if(!cfg)cfg=readConfig();
+  if(!cfg || !cfg.apiKey || !cfg.databaseURL || !cfg.projectId || !cfg.publicURL){
+   alert('먼저 연결 설정을 완료해 주세요.');
+   showSetup();
+   return;
+  }
+  if(!db)db=await firebaseInit(cfg);
+  showPC();
+  hide('modeSelectScreen');
+  show('homeScreen');
+  await startPC(cfg,mode);
+ }catch(err){
+  status('연결 오류');
+  alert('경기방 생성 실패: '+(err&&err.message?err.message:String(err)));
+ }
+}
+$('selectPersonalMode').addEventListener('click',()=>beginSelectedMode('personal'));
+$('selectTeamMode').addEventListener('click',()=>beginSelectedMode('team'));
+$('modeShowSetup').addEventListener('click',showSetup);
 
 if(role&&roomId){
  cfg=configFromUrl();
