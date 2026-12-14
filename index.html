@@ -490,6 +490,25 @@ body{padding:0!important;overflow:hidden}
 .neon-home .solo-qr{margin:14px auto;min-height:260px}
 @media(max-width:850px){.neon-home .neon-qr-grid{grid-template-columns:1fr}.neon-home .mode-pick-card .neon-mode-grid{grid-template-columns:1fr}}
 
+
+/* v6.0.2: phone route visibility + single QR renderer */
+body.phone-mode{min-height:100vh;height:auto;overflow:auto!important;background:#030711!important;padding:18px!important;color:#f8fbff!important}
+body.phone-mode .wrap{display:none!important}
+body.phone-mode #phone{display:block!important;max-width:560px;margin:18px auto!important;padding:0 14px}
+body.phone-mode #phone .card{background:linear-gradient(145deg,#0d1a2d,#07101e)!important;border:1px solid #31557b!important;border-radius:20px!important;color:#f8fbff!important;box-shadow:0 0 20px #087dff33!important}
+body.phone-mode #phone .sub{color:#b7cbe4!important}
+body.phone-mode #phone .warn{background:#261b0d!important;color:#ffd99a!important;border:1px solid #9a641e}
+body.phone-mode #phone .score{color:#fff!important;text-shadow:0 0 18px #168bff}
+body.phone-mode #phone .bigbtn{background:linear-gradient(120deg,#0758bd,#087dff)!important;border:1px solid #56b5ff;box-shadow:0 0 14px #168bff66}
+body.phone-mode #phone .meter{background:#1b2a40!important;border-radius:20px;overflow:hidden}
+body.phone-mode #phone .meter i{background:#1e9bff!important}
+.neon-qr-card .qr{width:244px;min-width:244px;min-height:244px;height:244px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.neon-qr-card .qr canvas{display:block!important;width:220px!important;height:220px!important;max-width:none!important}
+.neon-qr-card .qr img{display:none!important}
+.neon-qr-card .qr canvas+img{display:none!important}
+.neon-home .neon-qr-grid{gap:28px!important}
+.neon-home .neon-qr-card{padding:20px!important}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -743,8 +762,19 @@ function configFromUrl(){
 }
 function makeQr(el,url){
  if(!window.QRCode)throw new Error('QR 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
- $(el).innerHTML='';
- new QRCode($(el),{text:url,width:190,height:190,correctLevel:QRCode.CorrectLevel.M});
+ const target=$(el);
+ if(!target)throw new Error('QR 표시 영역을 찾을 수 없습니다: '+el);
+ target.innerHTML='';
+ new QRCode(target,{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
+ // qrcodejs can append both a canvas and an img fallback. Show only one renderer.
+ const canvas=target.querySelector('canvas');
+ const img=target.querySelector('img');
+ if(canvas){
+  canvas.style.display='block';canvas.style.width='220px';canvas.style.height='220px';
+  if(img)img.style.display='none';
+ }else if(img){
+  img.style.display='block';img.style.width='220px';img.style.height='220px';
+ }
 }
 function setPhoneStatus(s){$('phoneConnection').textContent=s}
 
@@ -1192,10 +1222,7 @@ function startPC(c,mode='team'){
   document.querySelectorAll('.nav-clear-reaction').forEach(b=>b.onclick=()=>$('clearReaction').click());
   document.querySelectorAll('.backHome').forEach(btn=>btn.onclick=showHome);
   $('newRoom').onclick=()=>{if(roundActive){alert('측정이 끝난 뒤 새 경기방을 만들어 주세요.');return}if(confirm('새 경기방을 만들까요? 기존 QR은 더 이상 사용하지 마세요.'))startPC(c,selectedMode)};
-  $('selectPersonalMode').onclick=()=>{showPC();show('homeScreen');hide('modeSelectScreen');startPC(c,'personal');};
-  $('selectTeamMode').onclick=()=>{showPC();show('homeScreen');hide('modeSelectScreen');startPC(c,'team');};
   $('changeMode').onclick=()=>{hide('homeScreen');show('modeSelectScreen');};
-  $('modeShowSetup').onclick=showSetup;
   $('showSetup').onclick=()=>{show('setup');$('setup').scrollIntoView({behavior:'smooth'})};
  }).catch(err=>{status('연결 오류');alert('경기방 생성 실패: '+err.message)});
 }
@@ -1422,8 +1449,14 @@ $('modeShowSetup').addEventListener('click',showSetup);
 
 if(role&&roomId){
  cfg=configFromUrl();
- if(!cfg.apiKey||!cfg.databaseURL||!cfg.projectId){show('phone');setPhoneStatus('QR 주소에 Firebase 설정이 없습니다. PC에서 새 QR을 만들어 주세요.')}
- else{hide('setup');hide('guide');hide('pc');show('phone');startPhone(cfg)}
+ document.body.classList.add('phone-mode');
+ hide('setup');hide('guide');hide('pc');
+ if(!cfg.apiKey||!cfg.databaseURL||!cfg.projectId){
+  show('phone');setPhoneStatus('QR 주소에 Firebase 설정이 없습니다. PC에서 새 QR을 만들어 주세요.');
+ }else{
+  show('phone');
+  startPhone(cfg);
+ }
 }else{
  showSetup();cfg=readConfig();
  if(cfg){$('apiKey').value=cfg.apiKey||'';$('databaseURL').value=cfg.databaseURL||'';$('projectId').value=cfg.projectId||'';$('publicURL').value=cfg.publicURL||''}
