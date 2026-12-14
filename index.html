@@ -1238,6 +1238,38 @@ html,body{background:#020711!important}
 .reaction-arena.personal-mode #clearReaction{align-self:center;flex:0 0 auto}
 @media(max-width:1100px){.reaction-arena.personal-mode .reaction-main-card{min-height:440px!important}.reaction-arena.personal-mode #reactionCuePersonal{min-height:240px}}
 
+
+/* v5.16: move reaction screen title and back button into the top app header */
+.app-header{grid-template-columns:minmax(250px,1fr) minmax(420px,1.35fr) auto minmax(150px,auto)!important}
+.header-screen-title{display:none;align-items:center;justify-content:center;gap:14px;min-width:0}
+.dashboard-active #headerScreenTitle{display:flex}
+.header-screen-title .screen-mode-chip,.header-screen-title .screen-current{
+ height:68px;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;
+ padding:0 20px;border:3px solid #168fff;border-radius:22px;
+ background:linear-gradient(110deg,#061d42,#07172b);
+ box-shadow:0 0 18px #168bffbb,inset 0 0 22px #168bff44;white-space:nowrap;
+}
+.header-screen-title .screen-mode-chip{flex:0 1 220px}
+.header-screen-title .screen-current{flex:1 1 340px}
+.header-screen-title .screen-mode-chip strong,.header-screen-title .screen-current strong{font-size:clamp(20px,2.2vw,34px);font-weight:1000}
+.header-screen-title .chip-icon,.header-screen-title .screen-current span{font-size:26px}
+.header-back-home{display:none;align-items:center;justify-content:center}
+.dashboard-active #headerBackHome{display:flex}
+.header-back-home .backHome{
+ position:static!important;right:auto!important;min-width:82px;height:68px;
+ display:flex;align-items:center;justify-content:center;
+ padding:8px 13px!important;border:2px solid #7189a8!important;border-radius:16px!important;
+ background:linear-gradient(180deg,#17263d,#091323)!important;color:#fff!important;
+ font-size:15px!important;font-weight:900!important;box-shadow:inset 0 0 12px #1a5eb533;
+}
+.reaction-arena .screen-titlebar,.speed-arena .screen-titlebar{display:none!important}
+@media(max-width:1100px){
+ .app-header{grid-template-columns:1fr!important;height:auto!important;min-height:76px!important}
+ .header-screen-title{grid-row:2;grid-column:1;flex-wrap:wrap}
+ .header-back-home{grid-row:1;grid-column:1;justify-self:end}
+ .header-screen-title .screen-mode-chip,.header-screen-title .screen-current{height:54px}
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2521,6 +2553,8 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
 <div class="wrap">
 <header id="appHeader" class="app-header">
  <div class="brand-lockup"><img class="brand-logo" src="kick-challenge-logo.webp" alt="태아일체 슈퍼키즈 킥 챌린지"></div>
+ <div id="headerScreenTitle" class="header-screen-title"></div>
+ <div id="headerBackHome" class="header-back-home"></div>
  <nav id="dashboardNav" class="dashboard-nav" aria-label="측정 화면 이동">
   <button id="navHome" class="nav-pill" type="button">⌂ <span>처음으로</span></button>
   <button id="navSpeed" class="nav-pill active" type="button">🥋 <span>스피드 발차기</span></button>
@@ -3443,6 +3477,17 @@ function showHome(){
 }
 function showMode(mode){
  hide('homeScreen');document.body.classList.add('dashboard-active');
+ const activeScreen=mode==='speed'?'speedScreen':'reactionScreen';
+ const titlebar=$(activeScreen).querySelector('.screen-titlebar');
+ if(titlebar){
+  const titleSlot=$('headerScreenTitle'),backSlot=$('headerBackHome');
+  const modeChip=titlebar.querySelector('.screen-mode-chip');
+  const current=titlebar.querySelector('.screen-current');
+  const back=titlebar.querySelector('.backHome');
+  if(modeChip)titleSlot.appendChild(modeChip);
+  if(current)titleSlot.appendChild(current);
+  if(back)backSlot.appendChild(back);
+ }
  const personal=selectedMode==='personal';
  $('speedScreen').classList.toggle('personal-mode',personal);
  $('speedScreen').classList.toggle('team-mode',!personal);
