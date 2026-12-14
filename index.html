@@ -1104,6 +1104,45 @@ html,body{background:#020711!important}
  .speed-ranking-panel .rank-note { flex:0 0 auto !important; margin:0 16px 12px !important; }
 }
 
+
+/* ===== v5.9 footer alignment and proportional sizing ===== */
+@media (min-width: 1101px) {
+  .arena-bottom {
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .arena-bottom .arena-state {
+    align-items: center !important;
+    align-content: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .arena-bottom .remaining-clock {
+    align-self: center !important;
+    justify-self: center !important;
+    height: 100% !important;
+    line-height: 1 !important;
+    font-size: clamp(52px, 6vw, 91px) !important;
+    transform: translateY(0) !important;
+  }
+  .arena-bottom .countdown-boxes {
+    align-self: center !important;
+    justify-self: stretch !important;
+    height: 80% !important;
+    min-height: 0 !important;
+    margin: auto 0 !important;
+  }
+  .arena-bottom .countdown-step {
+    min-height: 0 !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
