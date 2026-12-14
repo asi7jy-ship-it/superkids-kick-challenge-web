@@ -301,6 +301,46 @@ input::placeholder{color:#8995a8}
  .reaction-arena .reaction-layout{grid-template-columns:1fr}
 }
 
+
+/* v5.3 reaction signal and timer share one large interactive panel */
+.reaction-arena .arena-bottom{
+ flex:0 0 34vh;min-height:220px;max-height:40vh;
+ padding:16px;background:#080d18!important;border:1px solid #263b5d;
+}
+.reaction-arena .arena-bottom .reaction-trigger{
+ width:100%;height:100%;min-height:0;max-height:none;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:0;border:3px solid #168bff;border-radius:24px;
+ background:linear-gradient(145deg,#061a3d,#092c68 58%,#04152f);
+ color:#fff;box-shadow:0 0 12px #168bff, inset 0 0 28px #0875ff55;
+ cursor:pointer;padding:10px;
+}
+.reaction-arena .arena-bottom .reaction-trigger #reactionCueLabel{
+ display:block;font-size:clamp(64px,9vw,132px);font-weight:1000;
+ line-height:1.02;letter-spacing:.02em;text-shadow:0 0 18px #5aa8ff;
+}
+.reaction-arena .arena-bottom .reaction-trigger .live-reaction-time{
+ display:block;margin:4px 0 0;font-size:clamp(52px,7vw,104px);
+ line-height:1.02;font-weight:1000;color:#dcecff;
+ font-variant-numeric:tabular-nums;text-shadow:0 0 16px #4c9dff;
+}
+.reaction-arena .arena-bottom .reaction-trigger.go{
+ border-color:#00ff75;background:linear-gradient(145deg,#00421e,#00883b 58%,#003719);
+ box-shadow:0 0 18px #00ff75, inset 0 0 32px #00ff7655;
+}
+.reaction-arena .arena-bottom .reaction-trigger.go #reactionCueLabel,
+.reaction-arena .arena-bottom .reaction-trigger.go .live-reaction-time{
+ color:#fff;text-shadow:0 0 20px #00ff75;
+}
+.reaction-arena .arena-bottom .reaction-trigger.waiting{
+ border-color:#168bff;background:linear-gradient(145deg,#061a3d,#092c68 58%,#04152f);
+}
+.reaction-arena .arena-bottom .reaction-trigger:disabled{opacity:1;cursor:default}
+@media(max-width:999px){
+ .reaction-arena .arena-bottom{min-height:200px;max-height:none;flex-basis:auto}
+ .reaction-arena .arena-bottom .reaction-trigger{min-height:200px}
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -443,9 +483,10 @@ input::placeholder{color:#8995a8}
  </div>
  </div>
  <div class="arena-bottom">
-  <button id="reactionCue" type="button" class="arena-state waiting">READY!</button>
-  <div id="liveReactionTime" class="live-reaction-time">0.000초</div>
-  <p class="sub" style="color:#e2e8f0;text-align:center;margin:8px 0 0">GO! 신호가 나타나면 패들을 움직이세요!</p>
+  <button id="reactionCue" type="button" class="arena-state waiting reaction-trigger">
+   <span id="reactionCueLabel">시작</span>
+   <span id="liveReactionTime" class="live-reaction-time">0.000초</span>
+  </button>
  </div>
 </div>
 </section>
@@ -978,7 +1019,7 @@ function startPC(c,mode='team'){
    reactionPlayerNames={red:'',blue:''};activeReactionNames={red:'',blue:''};activeReactionRoundId=null;
    localStorage.setItem(REACTION_NAMES_KEY,JSON.stringify(reactionPlayerNames));
    $('redReaction').textContent='--';$('blueReaction').textContent='--';$('soloReaction').textContent='--';$('liveReactionTime').textContent='0.000초';stopLiveReactionClock();
-   $('reactionCue').textContent='READY!';$('reactionCue').className='arena-state waiting';$('reactionCue').disabled=false;
+   $('reactionCueLabel').textContent='시작';$('liveReactionTime').textContent='0.000초';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;
    $('reactionCue').disabled=false;$('clearReaction').disabled=false;
   };
   $('chooseSpeed').onclick=()=>showMode('speed');
@@ -1125,8 +1166,9 @@ function startReaction(){
  reactionAttemptNo++;
  localStorage.setItem('superkidsReactionAttemptNoV1',String(reactionAttemptNo));
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
- $('reactionCue').textContent='READY!';
- $('reactionCue').className='arena-state waiting';
+ $('reactionCueLabel').textContent='준비';
+ $('liveReactionTime').textContent='0.000초';
+ $('reactionCue').className='arena-state waiting reaction-trigger';
  $('reactionCue').disabled=true;
  $('clearReaction').disabled=true;
  pcReactionPerfFireAt=performance.now()+(fireAt-(Date.now()+serverTimeOffset));
@@ -1137,8 +1179,8 @@ function startReaction(){
   const showGoAtDeadline=()=>{
    const remaining=pcReactionPerfFireAt-performance.now();
    if(remaining>0){reactionTimeout=requestAnimationFrame(showGoAtDeadline);return;}
-   $('reactionCue').textContent='GO!';
-   $('reactionCue').className='arena-state go';
+   $('reactionCueLabel').textContent='GO!';
+   $('reactionCue').className='arena-state go reaction-trigger';
    playReactionGoSound();
    startLiveReactionClock();
    $('reactionCue').disabled=false;
@@ -1149,7 +1191,9 @@ function startReaction(){
  }).catch(err=>{
   $('reactionCue').disabled=false;
   $('clearReaction').disabled=false;
-  $('reactionCue').textContent='READY!';
+  $('reactionCueLabel').textContent='시작';
+  $('liveReactionTime').textContent='0.000초';
+  $('reactionCue').className='arena-state waiting reaction-trigger';
   alert('반응속도 신호 전송 실패: '+err.message);
  });
 }
