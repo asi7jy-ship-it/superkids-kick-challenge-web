@@ -620,6 +620,82 @@ body.phone-mode .wrap{display:block!important}
  body:not(.phone-mode) #homeScreen .neon-qr-card .qr img{width:clamp(88px,12vh,116px)!important;height:clamp(88px,12vh,116px)!important}
 }
 
+
+/* v6.0.7: one-screen split connection dashboard */
+@media (min-width:1000px) and (min-height:650px){
+ body:not(.phone-mode) #homeScreen.neon-home{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  gap:12px!important;
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+  padding:0 2px 4px!important;
+ }
+ body:not(.phone-mode) #homeScreen>.neon-header{
+  grid-column:1/-1!important;grid-row:1!important;
+  min-height:62px!important;max-height:70px!important;margin:0!important;
+ }
+ body:not(.phone-mode) #homeScreen>.neon-connect-card:not(.mode-pick-card){
+  grid-column:1!important;grid-row:2!important;
+  min-width:0!important;min-height:0!important;height:100%!important;
+  margin:0!important;padding:14px!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+ }
+ body:not(.phone-mode) #homeScreen>.mode-pick-card{
+  grid-column:2!important;grid-row:2!important;
+  min-width:0!important;min-height:0!important;height:100%!important;
+  margin:0!important;padding:16px!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;gap:12px!important;
+ }
+ body:not(.phone-mode) #homeScreen .neon-connect-card .section-title{font-size:clamp(19px,1.6vw,25px)!important}
+ body:not(.phone-mode) #homeScreen #connectionHelp{font-size:12px!important;margin:4px 0!important}
+ body:not(.phone-mode) #homeScreen .neon-qr-grid{
+  flex:1 1 auto!important;min-height:0!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:center!important;gap:10px!important;margin:8px 0!important;
+ }
+ body:not(.phone-mode) #homeScreen .neon-qr-card{
+  min-width:0!important;min-height:0!important;padding:10px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+ }
+ body:not(.phone-mode) #homeScreen .neon-qr-card h2{font-size:clamp(13px,1.2vw,18px)!important;margin:0 0 4px!important}
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr{
+  width:clamp(108px,18vh,190px)!important;height:clamp(108px,18vh,190px)!important;
+  min-width:0!important;min-height:0!important;margin:4px auto!important;padding:7px!important;
+ }
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr canvas,
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr img{
+  width:clamp(94px,16vh,174px)!important;height:clamp(94px,16vh,174px)!important;
+ }
+ body:not(.phone-mode) #homeScreen #personalQrPanel{
+  flex:1 1 auto!important;align-self:center!important;justify-self:center!important;
+  width:min(76%,360px)!important;max-width:360px!important;
+  min-height:0!important;margin:8px auto!important;padding:12px!important;
+ }
+ body:not(.phone-mode) #homeScreen .neon-utility-row{flex:0 0 auto!important;margin:4px 0 0!important}
+ body:not(.phone-mode) #homeScreen .neon-utility{padding:9px 13px!important;font-size:13px!important}
+ body:not(.phone-mode) #homeScreen .mode-pick-card>.section-title{font-size:clamp(20px,1.8vw,27px)!important}
+ body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-grid.two{
+  flex:1 1 auto!important;min-height:0!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;margin:0!important;
+ }
+ body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card{
+  min-height:0!important;height:100%!important;padding:12px!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:8px!important;
+ }
+ body:not(.phone-mode) #homeScreen .mode-pick-card .mode-emoji{font-size:clamp(24px,3vh,38px)!important}
+ body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card strong{font-size:clamp(20px,2vw,30px)!important}
+ body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card span:last-child{font-size:clamp(11px,1vw,14px)!important}
+}
+@media (min-width:1000px) and (max-height:760px){
+ body:not(.phone-mode) #homeScreen>.neon-header{min-height:52px!important;max-height:58px!important}
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr{width:clamp(96px,15vh,132px)!important;height:clamp(96px,15vh,132px)!important}
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr canvas,
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr img{width:clamp(84px,13vh,116px)!important;height:clamp(84px,13vh,116px)!important}
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1328,8 +1404,6 @@ function startPC(c,mode='team'){
    $('reactionCueLabel').textContent='시작';$('liveReactionTime').textContent='0.000초';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;
    $('reactionCue').disabled=false;$('clearReaction').disabled=false;
   };
-  $('chooseSpeed').onclick=()=>showMode('speed');
-  $('chooseReaction').onclick=()=>showMode('reaction');
   document.querySelectorAll('.nav-speed').forEach(b=>b.onclick=()=>showMode('speed'));
   document.querySelectorAll('.nav-reaction').forEach(b=>b.onclick=()=>showMode('reaction'));
   document.querySelectorAll('.nav-settings').forEach(b=>b.onclick=()=>{$('setup').classList.remove('hidden');$('guide').classList.remove('hidden');$('pc').classList.add('hidden')});
@@ -1508,19 +1582,30 @@ function showHome(){
  show('homeScreen');hide('speedScreen');hide('reactionScreen');
 }
 function showMode(mode){
- hide('homeScreen');
  const personal=selectedMode==='personal';
- $('soloSpeedPanel').classList.toggle('hidden',!personal);
- $('speedRankingPanel').classList.toggle('hidden',!personal);
- document.querySelectorAll('.red-power,.blue-power').forEach(el=>el.classList.toggle('hidden',personal));
- document.querySelectorAll('.arena-team.red-team,.arena-team.blue-team').forEach(el=>el.classList.toggle('hidden',personal));
- $('teamReactionNames').classList.toggle('hidden',personal);if($('soloReactionName'))$('soloReactionName').classList.toggle('hidden',!personal);
- $('teamReactionScores').classList.toggle('hidden',personal);$('soloReactionScore').classList.toggle('hidden',!personal);
- $('teamRankingColumns').classList.toggle('hidden',personal);$('soloRankingColumns').classList.toggle('hidden',!personal);$('rankingTitle').textContent=personal?'개인전 반응속도 TOP 5':'반응속도 TOP 5';
- $('soloSpeedName').textContent='개인전';
+ hide('homeScreen');
+ const setHidden=(id,hidden)=>{const el=$(id);if(el)el.classList.toggle('hidden',hidden)};
+ setHidden('soloSpeedPanel',!personal);
+ setHidden('speedRankingPanel',!personal);
+ document.querySelectorAll('.red-power,.blue-power,.arena-team.red-team,.arena-team.blue-team').forEach(el=>el.classList.toggle('hidden',personal));
+ setHidden('teamReactionNames',personal);
+ setHidden('soloReactionName',!personal);
+ setHidden('teamReactionScores',personal);
+ setHidden('soloReactionScore',!personal);
+ setHidden('teamRankingColumns',personal);
+ setHidden('soloRankingColumns',!personal);
+ const title=$('rankingTitle');if(title)title.textContent=personal?'개인전 반응속도 TOP 5':'반응속도 TOP 5';
+ const soloName=$('soloSpeedName');if(soloName)soloName.textContent='개인전';
  if(mode==='speed'){show('speedScreen');hide('reactionScreen')}
  else{hide('speedScreen');show('reactionScreen')}
 }
+
+// v6.0.7: mode buttons must work independently of room/Firebase event setup.
+$('chooseSpeed').addEventListener('click',()=>showMode('speed'));
+$('chooseReaction').addEventListener('click',()=>showMode('reaction'));
+document.querySelectorAll('.nav-speed').forEach(b=>b.addEventListener('click',()=>showMode('speed')));
+document.querySelectorAll('.nav-reaction').forEach(b=>b.addEventListener('click',()=>showMode('reaction')));
+
 function showSetup(){
  show('setup');show('guide');hide('pc');hide('phone');
 }
