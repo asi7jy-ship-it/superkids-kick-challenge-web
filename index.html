@@ -1185,6 +1185,17 @@ html,body{background:#020711!important}
     background:linear-gradient(145deg,#00a85d,#075a3b) !important;
     box-shadow:0 0 18px #00ef8cbb,inset 0 0 15px #a0ffd177 !important;
   }
+  .speed-arena .arena-bottom.speed-bottom #start10,
+  .speed-arena .arena-bottom.speed-bottom #start10:disabled {
+    opacity:1 !important;
+    filter:none !important;
+    appearance:none !important;
+    -webkit-appearance:none !important;
+    background:transparent !important;
+    color:inherit !important;
+    box-shadow:none !important;
+    transform:none !important;
+  }
   .speed-arena .arena-bottom.speed-bottom #start10:focus,
   .speed-arena .arena-bottom.speed-bottom #start10:focus-visible {
     outline:none !important;
@@ -3190,7 +3201,7 @@ function startTenSeconds(){
  if(speedNeedsReadyReset){
   speedNeedsReadyReset=false;
   $('timer').textContent='READY';
-  $('timer').className='arena-state waiting';
+  $('timer').className='countdown-status';
   $('start10').className='arena-state waiting';
   $('start10').disabled=false;
   return;
@@ -3206,8 +3217,8 @@ function startTenSeconds(){
  startButton.disabled=true;
  $('roundResult').textContent='곧 측정이 시작됩니다.';
  $('timer').textContent='3';
- $('timer').className='arena-state count';
- $('start10').className='arena-state count';
+ $('timer').className='countdown-status';
+ $('start10').className='arena-state waiting';
  playCountdownSound(3);
  let countdown=3;
  if(timerHandle){cancelAnimationFrame(timerHandle);clearTimeout(timerHandle);}
@@ -3217,8 +3228,8 @@ function startTenSeconds(){
   countdown--;
   if(countdown>0){
    $('timer').textContent=String(countdown);
-   $('timer').className='arena-state count';
-   $('start10').className='arena-state count';
+   $('timer').className='countdown-status';
+   $('start10').className='arena-state waiting';
    playCountdownSound(countdown);
    return;
   }
@@ -3230,8 +3241,8 @@ function startTenSeconds(){
   const perfStart=performance.now()+(startAt-(Date.now()+serverTimeOffset));
   const perfEnd=perfStart+duration;
   $('timer').textContent='GO!';
-  $('timer').className='arena-state go';
-  $('start10').className='arena-state go';
+  $('timer').className='countdown-status';
+  $('start10').className='arena-state waiting';
   playGoSound();
   $('roundResult').textContent=selectedDuration+'초 측정 중입니다!';
 
@@ -3248,8 +3259,8 @@ function startTenSeconds(){
    if(remaining<=0){
     if(window.setRemainingClock)window.setRemainingClock(0);
     $('timer').textContent='STOP!';
-    $('timer').className='arena-state stop';
-    $('start10').className='arena-state stop';
+    $('timer').className='countdown-status';
+    $('start10').className='arena-state waiting';
     playStopSound();
     speedNeedsReadyReset=true;
     timerHandle=null;
