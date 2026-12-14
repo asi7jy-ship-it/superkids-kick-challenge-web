@@ -864,6 +864,171 @@ html,body{background:#020711!important}
   }
 }
 
+
+/* ===== v5.7 requested personal speed dashboard refinements ===== */
+@media (min-width: 1101px) {
+  .wrap { padding-top: 8px !important; }
+  .app-header {
+    position: relative !important;
+    grid-template-columns: minmax(260px,1fr) auto minmax(260px,1fr) !important;
+    min-height: 112px !important;
+    height: 112px !important;
+    padding: 0 4px 8px !important;
+  }
+  .brand-lockup { justify-self: start !important; }
+  .brand-logo {
+    width: min(430px,27vw) !important;
+    max-height: 94px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+  }
+  #topStatus { display:none !important; }
+  .dashboard-nav {
+    position:absolute !important;
+    right: 4px !important;
+    top: 8px !important;
+    display:flex !important;
+    justify-self:auto !important;
+    gap:12px !important;
+  }
+  .dashboard-nav button {
+    min-width:92px !important; min-height:82px !important;
+    border:2px solid #8199b8 !important; border-radius:18px !important;
+    display:flex !important; flex-direction:column !important;
+    align-items:center !important; justify-content:center !important;
+    gap:3px !important; font-size:25px !important;
+    background:linear-gradient(145deg,#17263b,#07111f) !important;
+  }
+  .dashboard-nav button span { display:block !important; margin:0 !important; font-size:15px !important; }
+  .dashboard-nav #navSpeed, .dashboard-nav #navReaction { display:none !important; }
+
+  /* Mode + activity labels sit in the center of the top bar. */
+  .speed-arena > .screen-titlebar {
+    position:fixed !important;
+    z-index:20 !important;
+    top:18px !important;
+    left:50% !important;
+    transform:translateX(-50%) !important;
+    width:min(44vw,720px) !important;
+    height:88px !important;
+    display:flex !important;
+    gap:18px !important;
+    pointer-events:none !important;
+  }
+  .speed-arena > .screen-titlebar .screen-mode-chip,
+  .speed-arena > .screen-titlebar .screen-current {
+    pointer-events:auto !important;
+    flex:1 1 0 !important; min-width:0 !important;
+    height:80px !important;
+    border:3px solid #168fff !important;
+    border-radius:25px !important;
+    background:linear-gradient(110deg,#061d42,#07172b) !important;
+    box-shadow:0 0 18px #168bffbb,inset 0 0 22px #168bff44 !important;
+  }
+  .speed-arena > .screen-titlebar .screen-mode-chip strong,
+  .speed-arena > .screen-titlebar .screen-current strong {
+    font-size:clamp(26px,2.3vw,42px) !important;
+    white-space:nowrap !important;
+  }
+  .speed-arena > .screen-titlebar .chip-icon,
+  .speed-arena > .screen-titlebar .screen-current span { font-size:34px !important; }
+  .speed-arena > .screen-titlebar .backHome { display:none !important; }
+
+  /* Medal icons and explicit left-to-right columns. */
+  .speed-ranking-panel .ranking-table-head {
+    grid-template-columns: .9fr 1.45fr .9fr !important;
+  }
+  .speed-ranking-panel .rank-list li {
+    grid-template-columns: .9fr 1.45fr .9fr !important;
+    text-align:center !important;
+    align-items:center !important;
+  }
+  .speed-ranking-panel .rank-list .rank-no {
+    font-size:0 !important;
+    position:relative !important;
+    min-height:58px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  .speed-ranking-panel .rank-list .rank-no::before {
+    content:attr(data-medal) !important;
+    font-size:31px !important;
+    line-height:1 !important;
+    filter:drop-shadow(0 0 5px currentColor) !important;
+  }
+  .speed-ranking-panel .rank-list li:nth-child(1) .rank-no { color:#ffd83d !important; }
+  .speed-ranking-panel .rank-list li:nth-child(2) .rank-no { color:#dce7f4 !important; }
+  .speed-ranking-panel .rank-list li:nth-child(3) .rank-no { color:#e69a58 !important; }
+  .speed-ranking-panel .rank-list li:nth-child(n+4) .rank-no {
+    font-size:clamp(22px,2vw,32px) !important;
+  }
+  .speed-ranking-panel .rank-list li:nth-child(n+4) .rank-no::before { content:none !important; }
+  .speed-ranking-panel .rank-list .rank-name-edit {
+    text-align:center !important;
+    font-size:clamp(20px,1.8vw,29px) !important;
+  }
+  .speed-ranking-panel .rank-list .rank-time {
+    text-align:center !important;
+    font-size:clamp(22px,2vw,32px) !important;
+  }
+
+  /* Four separate race-light boxes; timer remains the clickable start surface. */
+  .arena-bottom {
+    flex:0 0 112px !important; min-height:112px !important; max-height:112px !important;
+    display:flex !important; flex-direction:row !important; align-items:center !important;
+    gap:12px !important;
+  }
+  .arena-bottom .arena-state {
+    display:flex !important; flex-direction:row !important;
+    align-items:center !important; justify-content:center !important;
+    gap:clamp(8px,1vw,18px) !important;
+    padding:8px 14px !important;
+    font-size:0 !important;
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+  .countdown-boxes {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:clamp(8px,1vw,18px) !important;
+    width:100% !important; height:100% !important;
+  }
+  .countdown-step {
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    border:2px solid #526d8e !important; border-radius:14px !important;
+    background:linear-gradient(145deg,#111d30,#070e1b) !important;
+    color:#64748b !important;
+    font-size:clamp(30px,3.2vw,52px) !important;
+    font-weight:1000 !important;
+    text-shadow:none !important;
+    transition:background .18s, color .18s, box-shadow .18s, border-color .18s, transform .18s !important;
+  }
+  .countdown-step.active {
+    color:#fff !important;
+    border-color:#16a4ff !important;
+    background:linear-gradient(145deg,#075dc7,#06306d) !important;
+    box-shadow:0 0 18px #168bffdd,inset 0 0 15px #6dc5ff77 !important;
+    transform:translateY(-2px) !important;
+  }
+  .countdown-step.go-step.active {
+    border-color:#00f58b !important;
+    background:linear-gradient(145deg,#00894e,#03482e) !important;
+    box-shadow:0 0 18px #00ef8cbb,inset 0 0 15px #a0ffd177 !important;
+  }
+  .countdown-status {
+    position:absolute !important;
+    width:1px !important; height:1px !important; overflow:hidden !important;
+    clip:rect(0,0,0,0) !important; white-space:nowrap !important;
+  }
+  .arena-bottom .arena-actions { flex:0 0 auto !important; margin:0 !important; }
+}
+@media (max-width:1100px) {
+  .brand-logo { max-width:48vw; }
+  .countdown-boxes { display:none; }
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2232,7 +2397,15 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
   </aside>
  </div>
  <div class="arena-bottom speed-bottom">
-  <button id="start10" type="button" class="arena-state waiting"><span id="timer">측정 준비 중</span></button>
+  <button id="start10" type="button" class="arena-state waiting">
+   <span class="countdown-boxes" aria-hidden="true">
+    <span class="countdown-step" data-step="3">3</span>
+    <span class="countdown-step" data-step="2">2</span>
+    <span class="countdown-step" data-step="1">1</span>
+    <span class="countdown-step go-step" data-step="GO!">GO!</span>
+   </span>
+   <span id="timer" class="countdown-status">측정 준비 중</span>
+  </button>
   <div class="arena-actions"><button id="resetScores" class="secondary" type="button">점수 초기화</button></div>
  </div>
 </div>
@@ -2594,7 +2767,7 @@ function renderPersonalRanking(){
 }
 
 function loadPersonalSpeedRanking(){try{const v=JSON.parse(localStorage.getItem(PERSONAL_SPEED_RANK_KEY)||'[]');personalSpeedRanking=Array.isArray(v)?v:[]}catch(e){personalSpeedRanking=[];}renderPersonalSpeedRanking();}
-function renderPersonalSpeedRanking(){const list=$('soloSpeedRankList');if(!list)return;list.innerHTML='';personalSpeedRanking.slice(0,5).forEach((item,i)=>{const li=document.createElement('li');if(i===0)li.classList.add('latest-record');const no=document.createElement('span');no.className='rank-no';no.textContent=String(i+1).padStart(2,'0');const person=document.createElement('span');person.className='rank-person';const name=document.createElement('span');name.className='rank-name-edit';name.textContent=item.name||('측정 '+item.attemptNo+'번');const time=document.createElement('strong');time.className='rank-time';time.textContent=item.count+'회';person.append(name,time);li.append(no,person);list.append(li);});if(!personalSpeedRanking.length){const li=document.createElement('li');li.className='empty';li.textContent='아직 기록이 없습니다.';list.append(li);}}
+function renderPersonalSpeedRanking(){const list=$('soloSpeedRankList');if(!list)return;list.innerHTML='';personalSpeedRanking.slice(0,5).forEach((item,i)=>{const li=document.createElement('li');if(i===0)li.classList.add('latest-record');const no=document.createElement('span');no.className='rank-no';no.textContent=String(i+1).padStart(2,'0');no.dataset.medal=['🥇','🥈','🥉'][i]||'';const name=document.createElement('span');name.className='rank-name-edit';name.textContent=item.name||('측정 '+item.attemptNo+'번');const time=document.createElement('strong');time.className='rank-time';time.textContent=item.count+'회';li.append(no,name,time);list.append(li);});if(!personalSpeedRanking.length){const li=document.createElement('li');li.className='empty';li.textContent='아직 기록이 없습니다.';list.append(li);}}
 function showSoloSpeedWinner(item,isFirst){const overlay=$('winnerOverlay');overlay.className='winner-overlay red-winner'+(isFirst?' rank-one-mode':'');$('winnerTeam').textContent='개인전';$('winnerPlayer').textContent=item.name||('측정 '+item.attemptNo+'번');$('winnerPlayer').classList.remove('hidden');$('winnerTime').textContent=String(item.count)+'회';$('winnerRankOne').classList.toggle('hidden',!isFirst);$('winnerConfetti').innerHTML='';if(isFirst){const colors=['#ffd43b','#ffffff','#ff6b6b','#74c0fc','#69db7c','#da77f2'];for(let i=0;i<150;i++){const piece=document.createElement('i');piece.className='confetti-piece';piece.style.left=(Math.random()*100)+'%';piece.style.background=colors[i%colors.length];piece.style.setProperty('--fall',(2.2+Math.random()*2.2)+'s');piece.style.setProperty('--drift',((Math.random()-.5)*240)+'px');piece.style.animationDelay=(Math.random()*.9)+'s';$('winnerConfetti').appendChild(piece);}}overlay.classList.remove('hidden');}
 
 function showSoloWinner(item,isFirst){
@@ -3083,6 +3256,23 @@ if(role&&roomId){
  <div id="winnerRankOne" class="winner-rank-one hidden">1위</div>
  <div class="winner-dismiss">화면을 클릭하면 측정 화면으로 돌아갑니다</div>
 </div>
+
+
+<script>
+(function(){
+ const timerNode=document.getElementById('timer');
+ if(!timerNode)return;
+ const syncRaceLights=()=>{
+  const value=(timerNode.textContent||'').trim().toUpperCase();
+  const normalized=value==='시작!'?'GO!':value;
+  document.querySelectorAll('.countdown-step').forEach(node=>{
+   node.classList.toggle('active',node.dataset.step===normalized);
+  });
+ };
+ new MutationObserver(syncRaceLights).observe(timerNode,{childList:true,characterData:true,subtree:true});
+ syncRaceLights();
+})();
+</script>
 
 </body>
 </html>
