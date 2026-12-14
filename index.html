@@ -1143,6 +1143,69 @@ html,body{background:#020711!important}
   }
 }
 
+
+/* ===== v5.10: align footer content to the reset button's vertical center ===== */
+@media (min-width: 1101px) {
+  .arena-bottom.speed-bottom {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    box-sizing: border-box !important;
+  }
+  .arena-bottom.speed-bottom > #start10.arena-state {
+    align-self: center !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: normal !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+  .arena-bottom.speed-bottom #remainingClock {
+    align-self: center !important;
+    height: auto !important;
+    min-height: 0 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+  .arena-bottom.speed-bottom .countdown-boxes {
+    align-self: center !important;
+    height: 80% !important;
+    min-height: 0 !important;
+    margin-top: auto !important;
+    margin-bottom: auto !important;
+    transform: none !important;
+  }
+  .arena-bottom.speed-bottom .countdown-step {
+    align-self: center !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    transform: none !important;
+  }
+  .arena-bottom.speed-bottom .arena-actions {
+    align-self: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+    margin: 0 !important;
+  }
+  .arena-bottom.speed-bottom .arena-actions button {
+    align-self: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
