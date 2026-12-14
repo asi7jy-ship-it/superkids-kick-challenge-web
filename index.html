@@ -557,6 +557,69 @@ body.phone-mode .wrap{display:block!important}
  }
 }
 
+
+/* v6.0.6: one-screen connection page layout (desktop) */
+@media (min-width:1000px) and (min-height:650px){
+ body:not(.phone-mode){overflow:hidden!important}
+ body:not(.phone-mode) .wrap{height:100vh!important;max-height:100vh!important;overflow:hidden!important}
+ body:not(.phone-mode) #pc{height:calc(100vh - 112px)!important;min-height:0!important;overflow:hidden!important}
+ body:not(.phone-mode) #homeScreen.neon-home{
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;gap:8px!important;padding:2px 2px 6px!important;
+ }
+ body:not(.phone-mode) #homeScreen>.neon-header{flex:0 0 70px!important;min-height:70px!important;padding:2px 4px 8px!important}
+ body:not(.phone-mode) #homeScreen>.neon-connect-card:not(.mode-pick-card){
+  flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+  padding:12px 18px!important;margin:0!important;gap:6px!important;
+ }
+ body:not(.phone-mode) #homeScreen .section-title{font-size:clamp(19px,1.7vw,25px)!important;line-height:1.15!important}
+ body:not(.phone-mode) #homeScreen #connectionHelp{margin:2px 0!important;font-size:12px!important}
+ body:not(.phone-mode) #homeScreen .neon-qr-grid{
+  flex:1 1 auto!important;min-height:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;margin:4px 0!important;align-items:stretch!important;
+ }
+ body:not(.phone-mode) #homeScreen .neon-qr-card{
+  min-height:0!important;padding:8px 12px!important;gap:4px!important;
+ }
+ body:not(.phone-mode) #homeScreen .neon-qr-card h2{font-size:17px!important;margin:2px 0 4px!important}
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr{
+  width:clamp(118px,16vh,164px)!important;height:clamp(118px,16vh,164px)!important;
+  min-width:0!important;min-height:0!important;padding:7px!important;margin:3px auto!important;
+ }
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr canvas,
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr img{
+  width:clamp(104px,14vh,148px)!important;height:clamp(104px,14vh,148px)!important;
+ }
+ body:not(.phone-mode) #homeScreen .solo-qr{
+  width:min(100%,250px)!important;min-height:0!important;height:auto!important;
+  margin:4px auto!important;padding:8px!important;
+ }
+ body:not(.phone-mode) #homeScreen .neon-utility-row{flex:0 0 auto!important;margin:4px 0 0!important}
+ body:not(.phone-mode) #homeScreen .neon-utility{padding:9px 15px!important;font-size:13px!important}
+ body:not(.phone-mode) #homeScreen>.mode-pick-card{
+  flex:0 0 154px!important;min-height:154px!important;overflow:hidden!important;
+  padding:10px 16px!important;margin:0!important;gap:6px!important;
+ }
+ body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-grid{
+  flex:1 1 auto!important;min-height:0!important;grid-template-columns:repeat(2,minmax(0,440px))!important;
+  gap:12px!important;margin:4px 0 0!important;
+ }
+ body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card{
+  min-height:0!important;height:100%!important;padding:8px 12px!important;gap:5px!important;
+ }
+ body:not(.phone-mode) #homeScreen .mode-pick-card .mode-emoji{font-size:22px!important}
+ body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card strong{font-size:20px!important}
+ body:not(.phone-mode) #homeScreen .mode-pick-card .neon-mode-card span:last-child{font-size:12px!important}
+}
+@media (min-width:1000px) and (max-height:760px){
+ body:not(.phone-mode) #homeScreen>.neon-header{flex-basis:58px!important;min-height:58px!important}
+ body:not(.phone-mode) #homeScreen>.mode-pick-card{flex-basis:128px!important;min-height:128px!important}
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr{width:clamp(100px,14vh,130px)!important;height:clamp(100px,14vh,130px)!important}
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr canvas,
+ body:not(.phone-mode) #homeScreen .neon-qr-card .qr img{width:clamp(88px,12vh,116px)!important;height:clamp(88px,12vh,116px)!important}
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1451,7 +1514,7 @@ function showMode(mode){
  $('speedRankingPanel').classList.toggle('hidden',!personal);
  document.querySelectorAll('.red-power,.blue-power').forEach(el=>el.classList.toggle('hidden',personal));
  document.querySelectorAll('.arena-team.red-team,.arena-team.blue-team').forEach(el=>el.classList.toggle('hidden',personal));
- $('teamReactionNames').classList.toggle('hidden',personal);$('soloReactionName').classList.toggle('hidden',!personal);
+ $('teamReactionNames').classList.toggle('hidden',personal);if($('soloReactionName'))$('soloReactionName').classList.toggle('hidden',!personal);
  $('teamReactionScores').classList.toggle('hidden',personal);$('soloReactionScore').classList.toggle('hidden',!personal);
  $('teamRankingColumns').classList.toggle('hidden',personal);$('soloRankingColumns').classList.toggle('hidden',!personal);$('rankingTitle').textContent=personal?'개인전 반응속도 TOP 5':'반응속도 TOP 5';
  $('soloSpeedName').textContent='개인전';
