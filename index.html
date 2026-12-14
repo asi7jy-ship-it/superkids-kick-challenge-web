@@ -2627,7 +2627,10 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
     <div class="ranking-section blue-rank"><h3>BLUE TOP 5</h3><ol id="blueRankList" class="rank-list"></ol></div>
     <div class="ranking-section all-rank"><h3>전체 TOP 5</h3><ol id="allRankList" class="rank-list"></ol></div>
    </div>
-   <div id="soloRankingColumns" class="ranking-columns hidden"><div class="ranking-section all-rank"><h3>개인 TOP 5</h3><ol id="soloRankList" class="rank-list"></ol></div></div>
+   <div id="soloRankingColumns" class="personal-reaction-ranking hidden">
+    <div class="reaction-ranking-table-head"><span>순위</span><span>이름</span><span>기록</span></div>
+    <ol id="soloRankList" class="rank-list"></ol>
+   </div>
    <div class="rank-actions"><button id="resetRankings" class="secondary" type="button">순위표 초기화</button></div>
    <p class="rank-note">순위 기록은 이 PC 브라우저에 저장됩니다.</p>
   </aside>
@@ -2951,8 +2954,25 @@ function loadPersonalRanking(){
 function savePersonalRanking(){personalRanking.sort((a,b)=>a.elapsedMs-b.elapsedMs);personalRanking=personalRanking.slice(0,10);localStorage.setItem(PERSONAL_RANK_KEY,JSON.stringify(personalRanking));renderPersonalRanking();}
 function renderPersonalRanking(){
  const list=$('soloRankList');if(!list)return;list.innerHTML='';
- personalRanking.slice(0,5).forEach((item,i)=>{const li=document.createElement('li');if(i===0)li.classList.add('latest-record');const no=document.createElement('span');no.className='rank-no';no.textContent=String(i+1).padStart(2,'0');const person=document.createElement('span');person.className='rank-person';const name=document.createElement('button');name.type='button';name.className='rank-name-edit';name.textContent=item.name||('측정 '+item.attemptNo+'번');name.onclick=()=>{const v=prompt('참가자 이름을 변경하세요.',item.name||'');if(v!==null){item.name=v.trim();savePersonalRanking();}};const detail=document.createElement('span');detail.className='rank-detail';const time=document.createElement('strong');time.className='rank-time';time.textContent=(Number(item.elapsedMs)/1000).toFixed(3)+'초';detail.append(time);person.append(name,detail);li.append(no,person);list.append(li);});
- if(!personalRanking.length){const li=document.createElement('li');li.className='empty';li.textContent='아직 기록이 없습니다.';list.append(li);}
+ for(let i=0;i<5;i++){
+  const item=personalRanking[i];
+  const li=document.createElement('li');
+  if(item&&i===0)li.classList.add('latest-record');
+  if(!item)li.classList.add('empty-slot');
+  const no=document.createElement('span');no.className='rank-no';
+  no.textContent=String(i+1).padStart(2,'0');
+  no.dataset.medal=['🥇','🥈','🥉'][i]||'';
+  const person=document.createElement('span');person.className='rank-person';
+  const name=document.createElement('button');name.type='button';name.className='rank-name-edit';
+  name.textContent=item?(item.name||('측정 '+item.attemptNo+'번')):'—';
+  if(item){
+   name.title='클릭해서 이름 변경';
+   name.onclick=()=>{const v=prompt('참가자 이름을 변경하세요.',item.name||'');if(v!==null){item.name=v.trim();savePersonalRanking();}};
+  }else{name.disabled=true;}
+  const time=document.createElement('strong');time.className='rank-time';
+  time.textContent=item?(Number(item.elapsedMs)/1000).toFixed(3)+'초':'—';
+  li.append(no,name,time);list.append(li);
+ }
 }
 
 function loadPersonalSpeedRanking(){try{const v=JSON.parse(localStorage.getItem(PERSONAL_SPEED_RANK_KEY)||'[]');personalSpeedRanking=Array.isArray(v)?v:[]}catch(e){personalSpeedRanking=[];}renderPersonalSpeedRanking();}
@@ -3120,6 +3140,7 @@ function startPC(c,mode='team'){
     if(v&&Number.isFinite(Number(v.elapsedMs))){
      if(r==='solo'){
       stopLiveReactionClock();$('soloReaction').textContent=(v.elapsedMs/1000).toFixed(3);$('liveReactionTime').textContent=(v.elapsedMs/1000).toFixed(3)+'초';
+      $('reactionCueLabel').textContent='준비';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;
       const item={name:String(v.playerName||$('reactionSoloName').value||'').trim(),elapsedMs:Number(v.elapsedMs),roundId:v.roundId,attemptNo:Number(v.attemptNo)||0,createdAt:Date.now()};
       const previousBest=personalRanking.length?Math.min(...personalRanking.map(x=>Number(x.elapsedMs))):Infinity;
       personalRanking.push(item);savePersonalRanking();showSoloWinner(item,Number(item.elapsedMs)<previousBest);
@@ -3187,7 +3208,7 @@ function startPC(c,mode='team'){
    reactionPlayerNames={red:'',blue:''};activeReactionNames={red:'',blue:''};activeReactionRoundId=null;
    localStorage.setItem(REACTION_NAMES_KEY,JSON.stringify(reactionPlayerNames));
    $('redReaction').textContent='--';$('blueReaction').textContent='--';$('soloReaction').textContent='--';$('liveReactionTime').textContent='0.000초';stopLiveReactionClock();
-   $('reactionCueLabel').textContent='시작';$('liveReactionTime').textContent='0.000초';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;
+   $('reactionCueLabel').textContent='준비';$('liveReactionTime').textContent='0.000초';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;
    $('reactionCue').disabled=false;$('clearReaction').disabled=false;
   };
   $('newRoom').onclick=()=>{if(roundActive){alert('측정이 끝난 뒤 새 경기방을 만들어 주세요.');return}if(confirm('새 경기방을 만들까요? 기존 QR은 더 이상 사용하지 마세요.'))startPC(c,selectedMode)};
@@ -3354,7 +3375,7 @@ function startReaction(){
  reactionAttemptNo++;
  localStorage.setItem('superkidsReactionAttemptNoV1',String(reactionAttemptNo));
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
- $('reactionCueLabel').textContent='준비';
+ $('reactionCueLabel').textContent='신호 대기';
  $('liveReactionTime').textContent='0.000초';
  $('reactionCue').className='arena-state waiting reaction-trigger';
  $('reactionCue').disabled=true;
@@ -3379,7 +3400,7 @@ function startReaction(){
  }).catch(err=>{
   $('reactionCue').disabled=false;
   $('clearReaction').disabled=false;
-  $('reactionCueLabel').textContent='시작';
+  $('reactionCueLabel').textContent='준비';
   $('liveReactionTime').textContent='0.000초';
   $('reactionCue').className='arena-state waiting reaction-trigger';
   alert('반응속도 신호 전송 실패: '+err.message);
@@ -3406,6 +3427,7 @@ function showMode(mode){
  $('teamReactionScores').classList.toggle('hidden',personal);$('soloReactionScore').classList.toggle('hidden',!personal);
  $('teamRankingColumns').classList.toggle('hidden',personal);$('soloRankingColumns').classList.toggle('hidden',!personal);
  $('rankingTitle').textContent=personal?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5';
+ if(mode==='reaction'&&!roundActive){$('reactionCueLabel').textContent='준비';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;}
  document.querySelectorAll('.dashboard-nav .nav-pill').forEach(b=>b.classList.remove('active'));
  const activeNav=$(mode==='speed'?'navSpeed':'navReaction');if(activeNav)activeNav.classList.add('active');
  if(mode==='speed'){show('speedScreen');hide('reactionScreen')}
@@ -3520,3 +3542,278 @@ if(role&&roomId){
 
 </body>
 </html>
+
+/* ===== v5.14 PERSONAL REACTION UI — aligned with approved personal speed screen ===== */
+@media (min-width: 1101px) {
+  .reaction-arena > .screen-titlebar {
+    position: fixed !important;
+    z-index: 20 !important;
+    top: 18px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: min(44vw,720px) !important;
+    height: 88px !important;
+    display: flex !important;
+    gap: 18px !important;
+    pointer-events: none !important;
+  }
+  .reaction-arena > .screen-titlebar .screen-mode-chip,
+  .reaction-arena > .screen-titlebar .screen-current {
+    pointer-events: auto !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 80px !important;
+    border: 3px solid #168fff !important;
+    border-radius: 25px !important;
+    background: linear-gradient(110deg,#061d42,#07172b) !important;
+    box-shadow: 0 0 18px #168bffbb,inset 0 0 22px #168bff44 !important;
+  }
+  .reaction-arena > .screen-titlebar .screen-mode-chip strong,
+  .reaction-arena > .screen-titlebar .screen-current strong {
+    font-size: clamp(26px,2.3vw,42px) !important;
+    white-space: nowrap !important;
+  }
+  .reaction-arena > .screen-titlebar .chip-icon,
+  .reaction-arena > .screen-titlebar .screen-current span { font-size: 34px !important; }
+  .reaction-arena > .screen-titlebar .backHome { display:none !important; }
+}
+.reaction-arena.personal-mode .reaction-dashboard {
+  grid-template-columns: minmax(0,1.38fr) minmax(360px,.98fr) !important;
+  gap: 18px !important;
+}
+.reaction-arena.personal-mode .reaction-main-card,
+.reaction-arena.personal-mode .reaction-ranking-panel {
+  border: 3px solid #7c9fc5 !important;
+  border-radius: 30px !important;
+  background: linear-gradient(145deg,#071426,#030a16 78%) !important;
+  box-shadow: 0 0 16px #168bff33,inset 0 0 28px #0b3b702e !important;
+}
+.reaction-arena.personal-mode .reaction-main-card {
+  padding: 24px !important;
+  gap: 16px !important;
+}
+.reaction-arena.personal-mode .reaction-instruction { display:none !important; }
+.reaction-arena.personal-mode #soloReactionName {
+  display:flex !important;
+  align-items:center !important;
+  gap:14px !important;
+  width:100% !important;
+  max-width:none !important;
+  min-height:100px !important;
+  margin:0 !important;
+  padding:12px 18px !important;
+  border:2px solid #536f91 !important;
+  border-radius:22px !important;
+  background:linear-gradient(100deg,#101d31,#081323) !important;
+}
+.reaction-arena.personal-mode #soloReactionName label {
+  flex:0 0 auto !important;
+  color:#fff !important;
+  font-size:22px !important;
+  font-weight:950 !important;
+  white-space:nowrap !important;
+}
+.reaction-arena.personal-mode #soloReactionName input {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:8px 10px !important;
+  border:0 !important;
+  background:transparent !important;
+  color:#fff !important;
+  font-size:clamp(30px,3.2vw,52px) !important;
+  font-weight:1000 !important;
+}
+.reaction-arena.personal-mode #soloReactionScore {
+  display:flex !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  width:100% !important;
+  border:4px solid #00caff !important;
+  border-radius:34px !important;
+  background:
+    linear-gradient(135deg,transparent 0 72%,#168bff22 72% 78%,transparent 78%),
+    linear-gradient(145deg,#0758c7 0%,#06317a 45%,#03132f 100%) !important;
+  box-shadow:0 0 22px #00bfffaa,inset 0 0 50px #148aff77 !important;
+  position:relative !important;
+  overflow:hidden !important;
+}
+.reaction-arena.personal-mode #soloReactionScore:before {
+  content:"⚡";
+  position:absolute;
+  left:5%;top:24%;
+  font-size:clamp(82px,8vw,138px);
+  opacity:.22;
+  filter:grayscale(1) brightness(1.8);
+}
+.reaction-arena.personal-mode #soloReactionScore span {
+  position:absolute;
+  top:12%;left:0;right:0;
+  text-align:center;
+  z-index:1;
+  color:#fff !important;
+  font-size:clamp(30px,3vw,48px) !important;
+  font-style:italic;
+  text-shadow:0 0 18px #b7eaff;
+}
+.reaction-arena.personal-mode #soloReactionScore strong {
+  position:relative;z-index:1;
+  color:#fff !important;
+  font-size:clamp(150px,18vw,300px) !important;
+  line-height:.9 !important;
+  letter-spacing:-.06em;
+  text-shadow:0 0 22px #d6f1ff88;
+}
+.reaction-arena.personal-mode #soloReactionScore small {
+  position:relative;z-index:1;
+  color:#fff !important;
+  font-size:clamp(42px,5vw,76px) !important;
+  align-self:center;
+  margin:55px 0 0 12px;
+}
+.reaction-arena.personal-mode #clearReaction { display:none !important; }
+.reaction-arena.personal-mode .reaction-ranking-panel {
+  padding:0 !important;
+}
+.reaction-arena.personal-mode .reaction-ranking-panel .ranking-banner {
+  height:92px !important;min-height:92px !important;
+  justify-content:center !important;
+  background:linear-gradient(100deg,#03132d,#0753b4 55%,#087de5) !important;
+  border-bottom:3px solid #159dff !important;
+  box-shadow:inset 0 -12px 22px #168bff44 !important;
+}
+.reaction-arena.personal-mode .reaction-ranking-panel .ranking-banner>span:first-child { font-size:48px !important; }
+.reaction-arena.personal-mode .reaction-ranking-panel .ranking-banner strong {
+  font-size:clamp(28px,2.4vw,42px) !important;font-weight:1000 !important;
+}
+.reaction-arena.personal-mode .reaction-ranking-panel .rank-sort { display:none !important; }
+.reaction-arena.personal-mode #teamRankingColumns { display:none !important; }
+.reaction-arena.personal-mode #soloRankingColumns {
+  display:flex !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  padding:0 18px !important;
+  overflow:hidden !important;
+}
+.reaction-arena.personal-mode .reaction-ranking-table-head {
+  flex:0 0 58px;
+  display:grid;
+  grid-template-columns:.9fr 1.5fr .9fr;
+  align-items:center;
+  text-align:center;
+  margin:10px 0 2px;
+  border-radius:16px;
+  background:#0b1422;
+  color:#e7f1ff;
+  font-size:22px;
+  font-weight:950;
+}
+.reaction-arena.personal-mode #soloRankList {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  margin:0 !important;
+  padding:0 !important;
+  list-style:none !important;
+}
+.reaction-arena.personal-mode #soloRankList li {
+  display:grid !important;
+  grid-template-columns:92px minmax(0,1fr) 120px !important;
+  align-items:center !important;
+  gap:10px !important;
+  min-height:80px !important;
+  padding:10px 16px !important;
+  border:1px solid #334b69 !important;
+  border-radius:18px !important;
+  background:linear-gradient(100deg,#111e31,#081321) !important;
+  color:#fff !important;
+  font-size:clamp(20px,1.8vw,30px) !important;
+}
+.reaction-arena.personal-mode #soloRankList .rank-no {
+  font-size:0 !important;
+  font-weight:1000 !important;
+  text-align:center !important;
+}
+.reaction-arena.personal-mode #soloRankList li:nth-child(-n+3) .rank-no:before {
+  content:attr(data-medal);
+  font-size:38px;
+}
+.reaction-arena.personal-mode #soloRankList li:nth-child(n+4) .rank-no {
+  font-size:28px !important;
+  color:#dbeafe !important;
+}
+.reaction-arena.personal-mode #soloRankList li:nth-child(n+4) .rank-no:before {
+  content:none;
+}
+.reaction-arena.personal-mode #soloRankList .rank-name-edit {
+  justify-self:center !important;
+  max-width:100% !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  white-space:nowrap !important;
+  background:transparent !important;
+  border:0 !important;
+  color:#fff !important;
+  font-size:clamp(20px,1.8vw,30px) !important;
+  font-weight:1000 !important;
+}
+.reaction-arena.personal-mode #soloRankList .rank-time {
+  justify-self:center !important;
+  font-size:clamp(22px,2vw,32px) !important;
+  font-weight:1000 !important;
+  white-space:nowrap !important;
+}
+.reaction-arena.personal-mode #soloRankList li.latest-record {
+  border:3px solid #ffe02e !important;
+  background:linear-gradient(100deg,#4b3a08,#1b1b16) !important;
+  box-shadow:0 0 18px #ffd52b99 !important;
+}
+.reaction-arena.personal-mode #soloRankList li.latest-record .rank-time { color:#ffdf4d !important; }
+.reaction-arena.personal-mode #soloRankList li.empty-slot { opacity:.48; }
+.reaction-arena.personal-mode .reaction-ranking-panel .rank-actions {
+  margin:0 18px 10px !important;
+  justify-content:flex-end !important;
+}
+.reaction-arena.personal-mode .reaction-ranking-panel .rank-actions button {
+  min-height:58px !important;
+  border:2px solid #7e94b1 !important;
+  border-radius:15px !important;
+  background:#14243a !important;
+  color:#fff !important;
+  font-size:16px !important;
+  font-weight:950 !important;
+}
+.reaction-arena.personal-mode .reaction-ranking-panel .rank-note { display:none !important; }
+.reaction-arena.personal-mode .arena-bottom {
+  flex:0 0 116px !important;min-height:116px !important;max-height:116px !important;
+  padding:8px 14px !important;gap:14px !important;
+  border:3px solid #7697bd !important;border-radius:24px !important;
+  background:linear-gradient(90deg,#030914,#07162a,#030914) !important;
+  box-shadow:0 0 20px #168bff88 !important;
+}
+.reaction-arena.personal-mode .arena-bottom .reaction-trigger {
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  width:100% !important;height:100% !important;min-height:0 !important;
+  border:3px solid #168fff !important;border-radius:20px !important;
+  background:linear-gradient(90deg,#091a32,#07152b,#091a32) !important;
+  box-shadow:0 0 18px #168bffbb,inset 0 0 24px #168bff44 !important;
+  color:#fff !important;font-size:clamp(38px,4.4vw,68px) !important;
+  font-weight:1000 !important;
+}
+.reaction-arena.personal-mode .arena-bottom .reaction-trigger.waiting {
+  background:linear-gradient(90deg,#091a32,#07152b,#091a32) !important;
+  border-color:#168fff !important;
+}
+.reaction-arena.personal-mode .arena-bottom .reaction-trigger.go {
+  background:linear-gradient(90deg,#004d2c,#062e24) !important;
+  border-color:#00f58b !important;
+  box-shadow:0 0 22px #00e77b !important;
+}
+.reaction-arena.personal-mode #liveReactionTime { display:none !important; }
+@media (max-width:1100px) {
+  .reaction-arena.personal-mode .reaction-dashboard { grid-template-columns:1fr !important;overflow:auto !important; }
+  .reaction-arena.personal-mode .reaction-main-card { min-height:520px !important; }
+  .reaction-arena.personal-mode .reaction-ranking-panel { min-height:480px !important; }
+}
