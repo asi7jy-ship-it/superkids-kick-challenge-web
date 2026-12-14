@@ -468,6 +468,28 @@ body{padding:0!important;overflow:hidden}
  .neon-score-panel{min-height:190px}.neon-start-bar{height:84px;min-height:80px}
 }
 
+
+/* v6.0.1: QR connection screen visual alignment + missing connection title target */
+.neon-home{background:radial-gradient(ellipse at 50% 0%,#0b1c39 0,#030711 72%);padding:4px 2px 12px;box-sizing:border-box}
+.neon-home .neon-header{min-height:92px}
+.neon-home .neon-connect-card{background:linear-gradient(145deg,#09172a,#050d1b);border:1px solid #31557b;box-shadow:0 0 18px #087dff22,inset 0 0 24px #087dff0d;padding:20px 24px}
+.neon-home .section-title{font-size:clamp(23px,2vw,30px);color:#f4f8ff;text-shadow:0 0 10px #168bff55}
+.neon-home .neon-muted{font-size:14px;color:#a9bdd8}
+.neon-home .neon-qr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.neon-home .neon-qr-card{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;background:linear-gradient(145deg,#111d30,#07111f);padding:16px;box-shadow:inset 0 0 22px #168bff12}
+.neon-home .neon-qr-card.red-qr{border:2px solid #c43b50;box-shadow:0 0 12px #e11d3244,inset 0 0 22px #e11d3212}
+.neon-home .neon-qr-card.blue-qr{border:2px solid #2679d2;box-shadow:0 0 12px #168bff44,inset 0 0 22px #168bff12}
+.neon-home .neon-qr-card h2{font-size:22px;letter-spacing:.08em;margin:4px 0 12px}
+.neon-home .neon-qr-card .qr{min-height:150px;min-width:150px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:12px;box-shadow:0 0 18px #fff4}
+.neon-home .neon-qr-card .qr canvas,.neon-home .neon-qr-card .qr img{display:block!important;width:150px!important;height:150px!important}
+.neon-home .neon-utility-row{margin-top:16px}
+.neon-home .mode-pick-card{padding:18px 22px}
+.neon-home .mode-pick-card .neon-mode-grid{grid-template-columns:repeat(2,minmax(0,440px));justify-content:start}
+.neon-home .mode-pick-card .neon-mode-card{min-height:145px}
+.neon-home .mode-pick-card .neon-mode-card.selected{border-color:#1c9cff;box-shadow:0 0 18px #168bff77}
+.neon-home .solo-qr{margin:14px auto;min-height:260px}
+@media(max-width:850px){.neon-home .neon-qr-grid{grid-template-columns:1fr}.neon-home .mode-pick-card .neon-mode-grid{grid-template-columns:1fr}}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -516,7 +538,7 @@ body{padding:0!important;overflow:hidden}
   <div class="header-tools"><button id="showSetup" class="neon-utility">⚙ 설정</button></div>
  </div>
  <div class="neon-connect-card">
-  <div class="section-title">스마트폰 연결 <span id="roomBadge" class="status"></span></div>
+  <div class="section-title"><span id="connectionTitle">스마트폰 연결</span> <span id="roomBadge" class="status"></span></div>
   <p id="connectionHelp" class="neon-muted">스마트폰으로 QR코드를 촬영하세요.</p>
   <div id="teamQrGrid" class="neon-qr-grid">
    <div class="neon-qr-card red-qr"><h2>RED SENSOR</h2><div id="qrRed" class="qr"></div><div id="redState" class="neon-muted">연결 대기</div></div>
