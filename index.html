@@ -493,7 +493,7 @@ body{padding:0!important;overflow:hidden}
 
 /* v6.0.2: phone route visibility + single QR renderer */
 body.phone-mode{min-height:100vh;height:auto;overflow:auto!important;background:#030711!important;padding:18px!important;color:#f8fbff!important}
-body.phone-mode .wrap{display:none!important}
+body.phone-mode .wrap{display:block!important;width:100%!important;max-width:560px!important;height:auto!important;min-height:100vh!important;max-height:none!important;margin:0 auto!important;padding:0 12px 24px!important;overflow:visible!important;}
 body.phone-mode #phone{display:block!important;max-width:560px;margin:18px auto!important;padding:0 14px}
 body.phone-mode #phone .card{background:linear-gradient(145deg,#0d1a2d,#07101e)!important;border:1px solid #31557b!important;border-radius:20px!important;color:#f8fbff!important;box-shadow:0 0 20px #087dff33!important}
 body.phone-mode #phone .sub{color:#b7cbe4!important}
@@ -511,11 +511,24 @@ body.phone-mode #phone .meter i{background:#1e9bff!important}
 
 
 /* v6.0.3: restore PC/phone visibility and show only one QR image */
-body.phone-mode .wrap{display:none!important}
+body.phone-mode .wrap{display:block!important;width:100%!important;max-width:560px!important;height:auto!important;min-height:100vh!important;max-height:none!important;margin:0 auto!important;padding:0 12px 24px!important;overflow:visible!important;}
 body.phone-mode #phone{display:block!important;visibility:visible!important;min-height:60vh}
 body:not(.phone-mode) #phone{display:none!important}
 .neon-qr-card .qr{display:flex;align-items:center;justify-content:center;gap:0!important}
 .neon-qr-card .qr canvas,.neon-qr-card .qr img{flex:0 0 auto;margin:0!important}
+
+
+/* v6.0.4: phone page is inside .wrap; hide only desktop sections, never the wrapper */
+body.phone-mode #setup,
+body.phone-mode #guide,
+body.phone-mode #pc{display:none!important}
+body.phone-mode #phone{display:block!important;visibility:visible!important;opacity:1!important}
+body.phone-mode #phone .card{display:block!important;visibility:visible!important;opacity:1!important}
+body.phone-mode{display:block!important;min-height:100vh!important;height:auto!important;overflow-y:auto!important;background:#030711!important;color:#f8fbff!important}
+body.phone-mode .wrap{display:block!important}
+#personalQr.qr{width:244px;min-width:244px;min-height:244px;height:244px;margin:12px auto;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:12px}
+#personalQr.qr canvas{display:block!important;width:220px!important;height:220px!important}
+#personalQr.qr img{display:none!important}
 
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -571,7 +584,7 @@ body:not(.phone-mode) #phone{display:none!important}
    <div class="neon-qr-card red-qr"><h2>RED SENSOR</h2><div id="qrRed" class="qr"></div><div id="redState" class="neon-muted">연결 대기</div></div>
    <div class="neon-qr-card blue-qr"><h2>BLUE SENSOR</h2><div id="qrBlue" class="qr"></div><div id="blueState" class="neon-muted">연결 대기</div></div>
   </div>
-  <div id="personalQrPanel" class="neon-qr-card solo-qr hidden"><h2>PERSONAL SENSOR</h2><div id="personalQr"></div><div id="soloState" class="neon-muted">연결 대기</div></div>
+  <div id="personalQrPanel" class="neon-qr-card solo-qr hidden"><h2>PERSONAL SENSOR</h2><div id="personalQr" class="qr"></div><div id="soloState" class="neon-muted">연결 대기</div></div>
   <div class="neon-utility-row"><button id="changeMode" class="neon-utility">측정 방식 변경</button><button id="newRoom" class="neon-utility">새 경기방 만들기</button></div>
  </div>
  <div class="neon-connect-card mode-pick-card">
