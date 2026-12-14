@@ -509,6 +509,14 @@ body.phone-mode #phone .meter i{background:#1e9bff!important}
 .neon-home .neon-qr-grid{gap:28px!important}
 .neon-home .neon-qr-card{padding:20px!important}
 
+
+/* v6.0.3: restore PC/phone visibility and show only one QR image */
+body.phone-mode .wrap{display:none!important}
+body.phone-mode #phone{display:block!important;visibility:visible!important;min-height:60vh}
+body:not(.phone-mode) #phone{display:none!important}
+.neon-qr-card .qr{display:flex;align-items:center;justify-content:center;gap:0!important}
+.neon-qr-card .qr canvas,.neon-qr-card .qr img{flex:0 0 auto;margin:0!important}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -766,16 +774,19 @@ function makeQr(el,url){
  if(!target)throw new Error('QR 표시 영역을 찾을 수 없습니다: '+el);
  target.innerHTML='';
  new QRCode(target,{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
- // qrcodejs can append both a canvas and an img fallback. Show only one renderer.
+ // qrcodejs may append a canvas and an image fallback. Keep only one renderer.
  const canvas=target.querySelector('canvas');
  const img=target.querySelector('img');
  if(canvas){
-  canvas.style.display='block';canvas.style.width='220px';canvas.style.height='220px';
-  if(img)img.style.display='none';
+  canvas.style.display='block';
+  canvas.style.width='220px';canvas.style.height='220px';
+  if(img)img.remove();
  }else if(img){
-  img.style.display='block';img.style.width='220px';img.style.height='220px';
+  img.style.display='block';
+  img.style.width='220px';img.style.height='220px';
  }
 }
+
 function setPhoneStatus(s){$('phoneConnection').textContent=s}
 
 
