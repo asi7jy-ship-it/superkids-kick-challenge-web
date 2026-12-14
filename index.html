@@ -1029,6 +1029,81 @@ html,body{background:#020711!important}
   .countdown-boxes { display:none; }
 }
 
+
+/* ===== v5.8 countdown layout + fixed five-place ranking ===== */
+@media (min-width: 1101px) {
+ .arena-bottom .arena-state {
+  display:grid !important;
+  grid-template-columns:minmax(180px, .72fr) minmax(0,1.28fr) !important;
+  align-items:center !important;
+  justify-content:stretch !important;
+  gap:clamp(12px,1.4vw,24px) !important;
+  padding:8px 14px !important;
+ }
+ .remaining-clock {
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  min-width:0 !important; height:100% !important;
+  color:#fff !important; font-size:clamp(42px,5vw,76px) !important;
+  font-weight:1000 !important; font-variant-numeric:tabular-nums !important;
+  letter-spacing:-2px !important; text-shadow:0 0 12px #ffffff55 !important;
+  white-space:nowrap !important;
+ }
+ .remaining-clock.urgent {
+  color:#ff4545 !important;
+  text-shadow:0 0 12px #ff2424,0 0 24px #ff242488 !important;
+  animation:remainingBlink .48s steps(2,end) infinite !important;
+ }
+ .remaining-clock.finished { color:#ff4545 !important; animation:none !important; }
+ @keyframes remainingBlink { 50% { opacity:.28; } }
+ .countdown-boxes {
+  width:100% !important; min-width:0 !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:clamp(7px,.8vw,13px) !important;
+ }
+ .countdown-step.active {
+  color:#fff !important;
+  border-color:#ff9c25 !important;
+  background:linear-gradient(145deg,#ff9b21,#a94b05) !important;
+  box-shadow:0 0 18px #ff941dcc,inset 0 0 15px #ffe0a077 !important;
+  transform:none !important;
+ }
+ .countdown-step.go-step.active,
+ .countdown-step.go-step-active {
+  color:#fff !important;
+  border-color:#00f58b !important;
+  background:linear-gradient(145deg,#00a85d,#075a3b) !important;
+  box-shadow:0 0 18px #00ef8cbb,inset 0 0 15px #a0ffd177 !important;
+ }
+ .speed-ranking-panel .ranking-section {
+  flex:1 1 auto !important; min-height:0 !important;
+  margin:8px 14px 10px !important; overflow:hidden !important;
+ }
+ .speed-ranking-panel .rank-list {
+  height:100% !important; min-height:0 !important;
+  display:grid !important; grid-template-rows:repeat(5,minmax(0,1fr)) !important;
+  gap:7px !important;
+ }
+ .speed-ranking-panel .rank-list li {
+  min-height:0 !important; height:100% !important;
+  box-sizing:border-box !important;
+  padding:5px 12px !important;
+  grid-template-columns:.9fr 1.45fr .9fr !important;
+  overflow:hidden !important;
+ }
+ .speed-ranking-panel .rank-list li.empty-slot {
+  background:linear-gradient(100deg,#0d192a,#081321) !important;
+  border:1px solid #263b56 !important;
+  box-shadow:none !important;
+  opacity:.62 !important;
+ }
+ .speed-ranking-panel .rank-list li.empty-slot .rank-no,
+ .speed-ranking-panel .rank-list li.empty-slot .rank-name-edit,
+ .speed-ranking-panel .rank-list li.empty-slot .rank-time {
+  color:#71839a !important;
+ }
+ .speed-ranking-panel .rank-note { flex:0 0 auto !important; margin:0 16px 12px !important; }
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2398,6 +2473,7 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
  </div>
  <div class="arena-bottom speed-bottom">
   <button id="start10" type="button" class="arena-state waiting">
+   <span id="remainingClock" class="remaining-clock">10.0</span>
    <span class="countdown-boxes" aria-hidden="true">
     <span class="countdown-step" data-step="3">3</span>
     <span class="countdown-step" data-step="2">2</span>
@@ -2767,7 +2843,23 @@ function renderPersonalRanking(){
 }
 
 function loadPersonalSpeedRanking(){try{const v=JSON.parse(localStorage.getItem(PERSONAL_SPEED_RANK_KEY)||'[]');personalSpeedRanking=Array.isArray(v)?v:[]}catch(e){personalSpeedRanking=[];}renderPersonalSpeedRanking();}
-function renderPersonalSpeedRanking(){const list=$('soloSpeedRankList');if(!list)return;list.innerHTML='';personalSpeedRanking.slice(0,5).forEach((item,i)=>{const li=document.createElement('li');if(i===0)li.classList.add('latest-record');const no=document.createElement('span');no.className='rank-no';no.textContent=String(i+1).padStart(2,'0');no.dataset.medal=['🥇','🥈','🥉'][i]||'';const name=document.createElement('span');name.className='rank-name-edit';name.textContent=item.name||('측정 '+item.attemptNo+'번');const time=document.createElement('strong');time.className='rank-time';time.textContent=item.count+'회';li.append(no,name,time);list.append(li);});if(!personalSpeedRanking.length){const li=document.createElement('li');li.className='empty';li.textContent='아직 기록이 없습니다.';list.append(li);}}
+function renderPersonalSpeedRanking(){
+ const list=$('soloSpeedRankList');if(!list)return;list.innerHTML='';
+ for(let i=0;i<5;i++){
+  const item=personalSpeedRanking[i];
+  const li=document.createElement('li');
+  if(item && i===0)li.classList.add('latest-record');
+  if(!item)li.classList.add('empty-slot');
+  const no=document.createElement('span');no.className='rank-no';
+  no.textContent=String(i+1).padStart(2,'0');
+  no.dataset.medal=['🥇','🥈','🥉'][i]||'';
+  const name=document.createElement('span');name.className='rank-name-edit';
+  name.textContent=item?(item.name||('측정 '+item.attemptNo+'번')):'—';
+  const time=document.createElement('strong');time.className='rank-time';
+  time.textContent=item?(item.count+'회'):'—';
+  li.append(no,name,time);list.append(li);
+ }
+}
 function showSoloSpeedWinner(item,isFirst){const overlay=$('winnerOverlay');overlay.className='winner-overlay red-winner'+(isFirst?' rank-one-mode':'');$('winnerTeam').textContent='개인전';$('winnerPlayer').textContent=item.name||('측정 '+item.attemptNo+'번');$('winnerPlayer').classList.remove('hidden');$('winnerTime').textContent=String(item.count)+'회';$('winnerRankOne').classList.toggle('hidden',!isFirst);$('winnerConfetti').innerHTML='';if(isFirst){const colors=['#ffd43b','#ffffff','#ff6b6b','#74c0fc','#69db7c','#da77f2'];for(let i=0;i<150;i++){const piece=document.createElement('i');piece.className='confetti-piece';piece.style.left=(Math.random()*100)+'%';piece.style.background=colors[i%colors.length];piece.style.setProperty('--fall',(2.2+Math.random()*2.2)+'s');piece.style.setProperty('--drift',((Math.random()-.5)*240)+'px');piece.style.animationDelay=(Math.random()*.9)+'s';$('winnerConfetti').appendChild(piece);}}overlay.classList.remove('hidden');}
 
 function showSoloWinner(item,isFirst){
@@ -3003,6 +3095,7 @@ function startTenSeconds(){
  }
  roundActive=true;
  const duration=Math.max(10,Math.min(30,selectedDuration))*1000;
+ if(window.setRemainingClock)window.setRemainingClock(duration/1000);
  const startR=Number($('redScore').textContent)||0;
  const startB=Number($('blueScore').textContent)||0;
  const startSolo=Number($('soloScore').textContent)||0;
@@ -3051,6 +3144,7 @@ function startTenSeconds(){
   const updateClock=()=>{
    const remaining=perfEnd-performance.now();
    if(remaining<=0){
+    if(window.setRemainingClock)window.setRemainingClock(0);
     $('timer').textContent='STOP!';
     $('timer').className='arena-state stop';
     $('start10').className='arena-state stop';
@@ -3083,6 +3177,7 @@ function startTenSeconds(){
     }
     return;
    }
+   if(window.setRemainingClock)window.setRemainingClock(remaining/1000);
    $('timer').textContent=(remaining/1000).toFixed(1)+'초';
    timerHandle=requestAnimationFrame(updateClock);
   };
@@ -3261,16 +3356,29 @@ if(role&&roomId){
 <script>
 (function(){
  const timerNode=document.getElementById('timer');
+ const remainingNode=document.getElementById('remainingClock');
  if(!timerNode)return;
  const syncRaceLights=()=>{
   const value=(timerNode.textContent||'').trim().toUpperCase();
-  const normalized=value==='시작!'?'GO!':value;
-  document.querySelectorAll('.countdown-step').forEach(node=>{
-   node.classList.toggle('active',node.dataset.step===normalized);
+  const steps=[...document.querySelectorAll('.countdown-step')];
+  const liveMeasurement=/^\d+(\.\d+)?초$/.test(value);
+  const stage=value==='3'?1:value==='2'?2:value==='1'?3:((value==='GO!'||liveMeasurement)?4:0);
+  steps.forEach((node,index)=>{
+   const lit=stage===4 || (stage>0 && index<stage);
+   node.classList.toggle('active',lit);
+   node.classList.toggle('go-step-active',stage===4);
   });
  };
  new MutationObserver(syncRaceLights).observe(timerNode,{childList:true,characterData:true,subtree:true});
  syncRaceLights();
+ window.setRemainingClock=function(seconds){
+  if(!remainingNode)return;
+  const safe=Math.max(0,seconds);
+  remainingNode.textContent=safe.toFixed(1);
+  remainingNode.classList.toggle('urgent',safe<=3.0 && safe>0);
+  remainingNode.classList.toggle('finished',safe<=0);
+ };
+ window.setRemainingClock(10);
 })();
 </script>
 
