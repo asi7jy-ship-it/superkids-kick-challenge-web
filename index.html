@@ -1301,6 +1301,141 @@ html,body{background:#020711!important}
  .dashboard-active #headerScreenTitle{grid-column:1/-1;grid-row:2;flex-wrap:wrap}
  .header-screen-title .screen-mode-chip,.header-screen-title .screen-current{height:52px}
 }
+
+/* ===== v5.19: reaction screen header only — keep personal speed UI untouched ===== */
+@media (min-width: 1101px) {
+  body.reaction-dashboard-active .app-header {
+    display: grid !important;
+    grid-template-columns: minmax(210px, 250px) minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 12px !important;
+    height: 92px !important;
+    min-height: 92px !important;
+    padding: 0 4px 8px !important;
+    position: relative !important;
+  }
+  body.reaction-dashboard-active .brand-lockup {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    justify-self: start !important;
+  }
+  body.reaction-dashboard-active .brand-logo {
+    width: min(230px, 100%) !important;
+    max-width: 100% !important;
+    max-height: 76px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+  }
+  body.reaction-dashboard-active #headerScreenTitle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+  }
+  body.reaction-dashboard-active #headerScreenTitle .screen-mode-chip,
+  body.reaction-dashboard-active #headerScreenTitle .screen-current {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: 62px !important;
+    padding: 0 10px !important;
+    border-width: 2px !important;
+    border-radius: 18px !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+  }
+  body.reaction-dashboard-active #headerScreenTitle .screen-mode-chip strong,
+  body.reaction-dashboard-active #headerScreenTitle .screen-current strong {
+    font-size: clamp(18px, 1.65vw, 27px) !important;
+    white-space: nowrap !important;
+  }
+  body.reaction-dashboard-active #headerScreenTitle .chip-icon,
+  body.reaction-dashboard-active #headerScreenTitle .screen-current span {
+    font-size: clamp(18px, 1.8vw, 26px) !important;
+  }
+  body.reaction-dashboard-active #headerBackHome {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+  body.reaction-dashboard-active #headerBackHome .backHome,
+  body.reaction-dashboard-active #headerBackHome #navSettings,
+  body.reaction-dashboard-active #headerBackHome #navReset {
+    width: 66px !important;
+    min-width: 66px !important;
+    height: 62px !important;
+    padding: 5px 6px !important;
+    font-size: 12px !important;
+  }
+  body.reaction-dashboard-active #headerBackHome .backHome span,
+  body.reaction-dashboard-active #headerBackHome #navSettings span,
+  body.reaction-dashboard-active #headerBackHome #navReset span {
+    font-size: 11px !important;
+  }
+  body.reaction-dashboard-active #dashboardNav,
+  body.reaction-dashboard-active #navHome,
+  body.reaction-dashboard-active #topStatus {
+    display: none !important;
+  }
+}
+@media (max-width: 1100px) {
+  body.reaction-dashboard-active #dashboardNav,
+  body.reaction-dashboard-active #navHome {
+    display: none !important;
+  }
+  body.reaction-dashboard-active .app-header {
+    display: grid !important;
+    grid-template-columns: minmax(130px, 190px) minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 7px !important;
+    height: auto !important;
+    min-height: 76px !important;
+  }
+  body.reaction-dashboard-active .brand-logo {
+    width: min(180px, 100%) !important;
+    max-height: 60px !important;
+  }
+  body.reaction-dashboard-active #headerScreenTitle {
+    display: flex !important;
+    min-width: 0 !important;
+    gap: 5px !important;
+  }
+  body.reaction-dashboard-active #headerScreenTitle .screen-mode-chip,
+  body.reaction-dashboard-active #headerScreenTitle .screen-current {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 52px !important;
+    padding: 0 6px !important;
+  }
+  body.reaction-dashboard-active #headerScreenTitle .screen-mode-chip strong,
+  body.reaction-dashboard-active #headerScreenTitle .screen-current strong {
+    font-size: clamp(13px, 2vw, 20px) !important;
+  }
+  body.reaction-dashboard-active #headerBackHome {
+    display: flex !important;
+    gap: 4px !important;
+  }
+  body.reaction-dashboard-active #headerBackHome .backHome,
+  body.reaction-dashboard-active #headerBackHome #navSettings,
+  body.reaction-dashboard-active #headerBackHome #navReset {
+    width: 52px !important;
+    min-width: 52px !important;
+    height: 50px !important;
+    font-size: 10px !important;
+  }
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3523,11 +3658,12 @@ function startReaction(){
  });
 }
 function showHome(){
- document.body.classList.remove('dashboard-active');
+ document.body.classList.remove('dashboard-active','reaction-dashboard-active');
  show('homeScreen');hide('speedScreen');hide('reactionScreen');
 }
 function showMode(mode){
  hide('homeScreen');document.body.classList.add('dashboard-active');
+ document.body.classList.toggle('reaction-dashboard-active',mode==='reaction');
  const activeScreen=mode==='speed'?'speedScreen':'reactionScreen';
  const titlebar=$(activeScreen).querySelector('.screen-titlebar');
  if(titlebar){
