@@ -1530,6 +1530,54 @@ html,body{background:#020711!important}
  white-space:nowrap!important;
 }
 
+
+/* ===== v5.24 TEAM REACTION: central score/history and state control ===== */
+.reaction-arena.team-mode .reaction-dashboard{grid-template-columns:minmax(0,1fr)!important}
+.reaction-arena.team-mode .reaction-main-card{width:100%!important;grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(330px,.92fr)!important;grid-template-rows:auto 1fr auto!important;gap:12px!important}
+.reaction-arena.team-mode .reaction-instruction{grid-column:1/-1!important;margin:0!important}
+.reaction-arena.team-mode .reaction-name-fields{grid-column:1/-1!important}
+.reaction-arena.team-mode #teamReactionScores{grid-column:1!important;grid-row:3!important;display:grid!important;grid-template-columns:1fr 1fr!important;min-height:0!important}
+.reaction-arena.team-mode #teamReactionScores .arena-team{min-height:0!important;position:relative!important}
+.reaction-arena.team-mode #teamReactionScores .score{font-size:clamp(76px,8vw,132px)!important}
+.reaction-arena.team-mode #teamReactionCenterPanel{grid-column:2!important;grid-row:3!important;display:flex!important;flex-direction:column!important;gap:10px!important;min-height:0!important}
+.reaction-arena.team-mode .team-reaction-score-card,.reaction-arena.team-mode .team-reaction-history-card{border:2px solid #168bff!important;border-radius:17px!important;background:linear-gradient(145deg,#071c3b,#06101f)!important;box-shadow:0 0 13px #168bff44!important;overflow:hidden!important}
+.reaction-arena.team-mode .team-reaction-panel-heading{padding:10px 13px!important;background:linear-gradient(100deg,#05234b,#0756a7)!important;border-bottom:2px solid #168bff!important;color:#fff!important;font-size:clamp(17px,1.4vw,23px)!important;font-weight:950!important}
+.reaction-arena.team-mode .team-reaction-score-row{display:grid!important;grid-template-columns:1fr 18px 1fr!important;align-items:center!important;gap:7px!important;padding:10px!important}
+.reaction-arena.team-mode .team-reaction-score{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:80px!important;border-radius:14px!important}
+.reaction-arena.team-mode .team-reaction-score span{font-size:clamp(11px,1vw,15px)!important;font-weight:900!important}
+.reaction-arena.team-mode .team-reaction-score strong{font-size:clamp(36px,3.5vw,58px)!important;line-height:1!important;color:#fff!important}
+.reaction-arena.team-mode .team-reaction-score.red-score{background:#531326!important;border:2px solid #ff3b60!important}
+.reaction-arena.team-mode .team-reaction-score.blue-score{background:#0a3470!important;border:2px solid #168fff!important}
+.reaction-arena.team-mode .team-reaction-history-card{flex:1!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+.reaction-arena.team-mode .team-reaction-history{display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;gap:5px!important;padding:8px!important;flex:1!important}
+.reaction-arena.team-mode .team-reaction-history-row{display:grid!important;grid-template-columns:50px minmax(0,1fr) 75px!important;align-items:center!important;gap:5px!important;min-height:48px!important;border-bottom:1px solid #29415f!important;padding:5px!important}
+.reaction-arena.team-mode .team-reaction-history-no{border:1px solid #7894b6!important;border-radius:8px!important;text-align:center!important;padding:6px 2px!important;font-weight:900!important}
+.reaction-arena.team-mode .team-reaction-times{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;font-size:clamp(18px,1.6vw,26px)!important;font-weight:1000!important;white-space:nowrap!important}
+.reaction-arena.team-mode .reaction-red-time{color:#ff657d!important}.reaction-arena.team-mode .reaction-blue-time{color:#38a7ff!important}
+.reaction-arena.team-mode .team-reaction-result{font-size:11px!important;text-align:center!important;font-weight:950!important;padding:7px 3px!important;border-radius:8px!important;white-space:nowrap!important}
+.reaction-arena.team-mode .team-reaction-result.red-win{background:#651629!important;color:#ffb4c1!important;border:1px solid #ff4568!important}
+.reaction-arena.team-mode .team-reaction-result.blue-win{background:#073d85!important;color:#b9dcff!important;border:1px solid #168fff!important}
+.reaction-arena.team-mode .team-reaction-result.draw{background:#34445b!important;color:#e5edf7!important;border:1px solid #8093ad!important}
+.reaction-arena.team-mode .team-reaction-history-row.is-empty{opacity:.6!important}
+.reaction-arena.team-mode .reaction-winner-highlight{box-shadow:0 0 22px #ffe45caa,inset 0 0 22px #ffe45c44!important;border-color:#ffe45c!important}
+.reaction-arena.team-mode .reaction-draw-highlight{box-shadow:0 0 16px #ffe45c66,inset 0 0 14px #ffe45c22!important;border-color:#ffe45c!important}
+.reaction-arena.team-mode .reaction-bottom{min-height:92px!important;max-height:110px!important;flex:0 0 100px!important}
+.reaction-arena.team-mode .reaction-bottom .reaction-trigger{min-height:80px!important;font-size:clamp(38px,5vw,72px)!important;letter-spacing:.06em!important}
+.reaction-arena.team-mode .reaction-bottom .live-reaction-time{display:none!important}
+.reaction-arena.team-mode .reaction-bottom .reaction-trigger.ready-state{background:linear-gradient(145deg,#073c87,#0c68c5)!important;border-color:#43aaff!important;box-shadow:0 0 20px #168bff88!important}
+.reaction-arena.team-mode .reaction-bottom .reaction-trigger.done-state{background:linear-gradient(145deg,#705000,#c28a00)!important;border-color:#ffe45c!important;box-shadow:0 0 20px #ffe45c88!important;color:#fff!important}
+.reaction-arena.team-mode .reaction-ranking-panel{display:none!important}
+.reaction-arena.personal-mode #teamReactionCenterPanel{display:none!important}
+@media(max-width:1100px){
+ .reaction-arena.team-mode .reaction-main-card{grid-template-columns:1fr!important}
+ .reaction-arena.team-mode #teamReactionScores,.reaction-arena.team-mode #teamReactionCenterPanel{grid-column:1!important;grid-row:auto!important}
+ .reaction-arena.team-mode .reaction-bottom{flex-basis:100px!important}
+}
+
+
+.reaction-arena.team-mode #clearReaction{display:none!important}
+.reaction-arena.team-mode .reaction-instruction{display:none!important}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2953,6 +3001,20 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
     <div class="team arena-team blue-team"><button type="button" id="blueTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueReaction" class="score blue">--</div><span class="sub">초</span></div>
    </div>
    <div id="soloReactionScore" class="solo-reaction-score hidden"><span>개인 기록</span><strong id="soloReaction">--</strong><small>초</small></div>
+   <section id="teamReactionCenterPanel" class="team-reaction-center-panel" aria-label="팀 반응속도 스코어와 최근 전적">
+    <div class="team-reaction-score-card">
+     <div class="team-reaction-panel-heading">🏆 스코어 (승리 판수)</div>
+     <div class="team-reaction-score-row">
+      <div class="team-reaction-score red-score"><span>RED TEAM</span><strong id="reactionRedWins">0</strong></div>
+      <b>:</b>
+      <div class="team-reaction-score blue-score"><span>BLUE TEAM</span><strong id="reactionBlueWins">0</strong></div>
+     </div>
+    </div>
+    <div class="team-reaction-history-card">
+     <div class="team-reaction-panel-heading">◷ 최근 전적 (최근 3판)</div>
+     <div id="teamReactionHistory" class="team-reaction-history"></div>
+    </div>
+   </section>
    <button id="reactionCuePersonal" type="button" class="personal-reaction-trigger">
     <span id="reactionCuePersonalLabel">터치하여 시작</span>
     <strong id="liveReactionTimePersonal">--.---</strong>
@@ -2960,7 +3022,7 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
    </button>
    <button id="clearReaction" class="secondary clear-reaction" type="button">이번 기록 초기화</button>
   </section>
-  <aside class="card ranking-panel reaction-ranking-panel">
+  <aside class="card ranking-panel reaction-ranking-panel" id="reactionRankingPanel">
    <div class="ranking-banner"><span>🏆</span><strong id="rankingTitle">반응속도 TOP 5</strong><span class="rank-sort">빠른 순</span></div>
    <div class="ranking-columns" id="teamRankingColumns">
     <div class="ranking-section red-rank"><h3>RED TOP 5</h3><ol id="redRankList" class="rank-list"></ol></div>
@@ -3153,6 +3215,94 @@ function showSpeedWinnerOverlay(team,count,roundId,isDraw=false){
  overlay.classList.remove('hidden');
 }
 
+
+const TEAM_REACTION_STATS_KEY='superkids_team_reaction_stats_v1';
+let teamReactionStats={wins:{red:0,blue:0},history:[]};
+let teamReactionStage='standby';
+let teamReactionResultRoundId=null;
+let teamReactionResultHandled=new Set();
+function loadTeamReactionStats(){
+ try{
+  const v=JSON.parse(localStorage.getItem(TEAM_REACTION_STATS_KEY)||'null');
+  if(v&&v.wins&&Array.isArray(v.history))teamReactionStats={wins:{red:Number(v.wins.red)||0,blue:Number(v.wins.blue)||0},history:v.history.slice(0,3)};
+ }catch(e){teamReactionStats={wins:{red:0,blue:0},history:[]};}
+ renderTeamReactionStats();
+}
+function saveTeamReactionStats(){
+ localStorage.setItem(TEAM_REACTION_STATS_KEY,JSON.stringify(teamReactionStats));
+ renderTeamReactionStats();
+}
+function renderTeamReactionStats(){
+ $('reactionRedWins').textContent=String(teamReactionStats.wins.red);
+ $('reactionBlueWins').textContent=String(teamReactionStats.wins.blue);
+ const list=$('teamReactionHistory');list.innerHTML='';
+ for(let i=0;i<3;i++){
+  const item=teamReactionStats.history[i]||null;
+  const row=document.createElement('div');row.className='team-reaction-history-row'+(item?'':' is-empty');
+  const no=document.createElement('span');no.className='team-reaction-history-no';no.textContent=(3-i)+'판';
+  const times=document.createElement('strong');times.className='team-reaction-times';
+  const red=document.createElement('span');red.className='reaction-red-time';red.textContent=item?(Number(item.redMs)/1000).toFixed(3):'—';
+  const dash=document.createElement('b');dash.textContent='-';
+  const blue=document.createElement('span');blue.className='reaction-blue-time';blue.textContent=item?(Number(item.blueMs)/1000).toFixed(3):'—';
+  times.append(red,dash,blue);
+  const result=document.createElement('span');result.className='team-reaction-result '+(item?(item.winner==='red'?'red-win':item.winner==='blue'?'blue-win':'draw'):'');
+  result.textContent=item?(item.winner==='red'?'RED 승':item.winner==='blue'?'BLUE 승':'무승부'):'—';
+  row.append(no,times,result);list.appendChild(row);
+ }
+}
+function setTeamReactionButton(stage){
+ teamReactionStage=stage;
+ const label=$('reactionCueLabel'),button=$('reactionCue'),time=$('liveReactionTime');
+ button.classList.remove('waiting','go','ready-state','done-state');
+ time.style.display='none';
+ if(stage==='standby'){label.textContent='차렷';button.classList.add('waiting');button.disabled=false;}
+ else if(stage==='ready'){label.textContent='READY';button.classList.add('ready-state');button.disabled=true;}
+ else if(stage==='go'){label.textContent='GO!';button.classList.add('go');button.disabled=true;}
+ else if(stage==='done'){label.textContent='바로';button.classList.add('done-state');button.disabled=false;}
+}
+function resetTeamReactionRoundView(){
+ stopLiveReactionClock();
+ $('redReaction').textContent='--';$('blueReaction').textContent='--';
+ $('reactionRedName').disabled=false;$('reactionBlueName').disabled=false;
+ $('teamReactionScores').querySelectorAll('.arena-team').forEach(el=>el.classList.remove('reaction-winner-highlight','reaction-draw-highlight'));
+}
+function advanceTeamReactionStage(){
+ if(selectedMode!=='team')return;
+ if(teamReactionStage==='standby'){
+  if(!$('reactionRedName').value.trim()||!$('reactionBlueName').value.trim()){
+   alert('RED 선수와 BLUE 선수 이름을 모두 입력해 주세요.');return;
+  }
+  $('reactionRedName').disabled=true;$('reactionBlueName').disabled=true;
+  resetTeamReactionRoundView();
+  setTeamReactionButton('ready');
+  startReaction();
+ }else if(teamReactionStage==='done'){
+  if(reactionTimeout)cancelAnimationFrame(reactionTimeout);
+  roomRef.child('reaction').set(null);roomRef.child('cue').set(null);
+  teamReactionResultRoundId=null;
+  resetTeamReactionRoundView();
+  $('reactionRedName').disabled=false;$('reactionBlueName').disabled=false;
+  setTeamReactionButton('standby');
+ }
+}
+function finishTeamReactionRound(red,blue,roundId){
+ if(teamReactionResultHandled.has(roundId))return;
+ teamReactionResultHandled.add(roundId);
+ const redMs=Number(red.elapsedMs),blueMs=Number(blue.elapsedMs);
+ const winner=redMs<blueMs?'red':blueMs<redMs?'blue':'draw';
+ if(winner==='red'||winner==='blue')teamReactionStats.wins[winner]++;
+ teamReactionStats.history.unshift({redMs,blueMs,winner,roundId,createdAt:Date.now()});
+ teamReactionStats.history=teamReactionStats.history.slice(0,3);
+ saveTeamReactionStats();
+ $('teamReactionScores').querySelectorAll('.arena-team').forEach(el=>el.classList.remove('reaction-winner-highlight','reaction-draw-highlight'));
+ if(winner==='draw')$('teamReactionScores').querySelectorAll('.arena-team').forEach(el=>el.classList.add('reaction-draw-highlight'));
+ else $('teamReactionScores').querySelector('.'+(winner==='red'?'red-team':'blue-team')).classList.add('reaction-winner-highlight');
+ stopLiveReactionClock();
+ $('reactionRedName').disabled=false;$('reactionBlueName').disabled=false;
+ setTeamReactionButton('done');
+ teamReactionResultRoundId=roundId;
+}
+
 function checkAndAnnounceReactionWinner(roundId){
  if(!roundId)return;
  Promise.all([roomRef.child('reaction/red').once('value'),roomRef.child('reaction/blue').once('value')]).then(snaps=>{
@@ -3160,13 +3310,17 @@ function checkAndAnnounceReactionWinner(roundId){
   if(!red||!blue||red.roundId!==roundId||blue.roundId!==roundId)return;
   recordReactionResult('red',red);
   recordReactionResult('blue',blue);
-  const winner=Number(red.elapsedMs)<=Number(blue.elapsedMs)
-   ?{...red,role:'red',name:String(red.playerName||activeReactionNames.red||'').trim()}
-   :{...blue,role:'blue',name:String(blue.playerName||activeReactionNames.blue||'').trim()};
-  const first=rankingData.all[0];
-  const isNewOverallFirst=!!first&&first.roundId===roundId&&first.role===winner.role;
-  showWinnerOverlay(winner,roundId,isNewOverallFirst);
-  clearReactionNamesAfterRoundIfComplete();
+  if(selectedMode==='team'){
+   finishTeamReactionRound(red,blue,roundId);
+  }else{
+   const winner=Number(red.elapsedMs)<=Number(blue.elapsedMs)
+    ?{...red,role:'red',name:String(red.playerName||activeReactionNames.red||'').trim()}
+    :{...blue,role:'blue',name:String(blue.playerName||activeReactionNames.blue||'').trim()};
+   const first=rankingData.all[0];
+   const isNewOverallFirst=!!first&&first.roundId===roundId&&first.role===winner.role;
+   showWinnerOverlay(winner,roundId,isNewOverallFirst);
+   clearReactionNamesAfterRoundIfComplete();
+  }
  }).catch(err=>console.warn('승리 화면 표시 확인 실패',err));
 }
 
@@ -3574,7 +3728,7 @@ function startPC(c,mode='team'){
   roomRef.child('players').onDisconnect().cancel();
   status('클라우드 연결됨');
   $('start10').onclick=startTenSeconds;
-  $('reactionCue').onclick=startReaction;
+  $('reactionCue').onclick=()=>{if(selectedMode==='team')advanceTeamReactionStage();else startReaction();};
   $('reactionCuePersonal').onclick=()=>{if(selectedMode==='personal')startReaction();};
   document.querySelectorAll('.duration-btn').forEach(btn=>btn.onclick=()=>{
    if(roundActive)return;
@@ -3607,6 +3761,7 @@ function startPC(c,mode='team'){
   });
   loadRankings();
   loadTeamSpeedStats();
+  loadTeamReactionStats();
   loadPersonalRanking();
   loadPersonalSpeedRanking();
   loadReactionPlayerNames();
@@ -3815,7 +3970,7 @@ function startReaction(){
  reactionAttemptNo++;
  localStorage.setItem('superkidsReactionAttemptNoV1',String(reactionAttemptNo));
  $('redReaction').textContent='--';$('blueReaction').textContent='--';
- $('reactionCueLabel').textContent='신호 대기';
+ $('reactionCueLabel').textContent=selectedMode==='team'?'READY':'신호 대기';
  $('liveReactionTime').textContent='0.000초';
  $('reactionCue').className='arena-state waiting reaction-trigger';
  if(selectedMode==='personal'){$('reactionCuePersonalLabel').textContent='준비';$('liveReactionTimePersonal').textContent='0.000';$('reactionCuePersonalUnit').textContent='초';$('reactionCuePersonal').className='personal-reaction-trigger preparing';$('reactionCuePersonal').disabled=true;}
@@ -3829,12 +3984,13 @@ function startReaction(){
   const showGoAtDeadline=()=>{
    const remaining=pcReactionPerfFireAt-performance.now();
    if(remaining>0){reactionTimeout=requestAnimationFrame(showGoAtDeadline);return;}
-   $('reactionCueLabel').textContent='GO!';
+   if(selectedMode==='team')setTeamReactionButton('go');
+   else $('reactionCueLabel').textContent='GO!';
    $('reactionCue').className='arena-state go reaction-trigger';
    if(selectedMode==='personal'){$('reactionCuePersonalLabel').textContent='GO!';$('reactionCuePersonal').className='personal-reaction-trigger go';$('reactionCuePersonal').disabled=true;}
    playReactionGoSound();
-   startLiveReactionClock();
-   $('reactionCue').disabled=false;
+   if(selectedMode==='personal')startLiveReactionClock();
+   $('reactionCue').disabled=selectedMode==='team';
    $('clearReaction').disabled=false;
    reactionTimeout=null;
   };
@@ -3904,7 +4060,10 @@ function showMode(mode){
  $('teamReactionScores').classList.toggle('hidden',personal);$('soloReactionScore').classList.toggle('hidden',!personal);
  $('teamRankingColumns').classList.toggle('hidden',personal);$('soloRankingColumns').classList.toggle('hidden',!personal);
  $('rankingTitle').textContent=personal?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5';
- if(mode==='reaction'&&!roundActive){$('reactionCueLabel').textContent='준비';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;if(personal){$('reactionCuePersonalLabel').textContent='터치하여 시작';$('liveReactionTimePersonal').textContent='--.---';$('reactionCuePersonalUnit').textContent='초';$('reactionCuePersonal').className='personal-reaction-trigger';$('reactionCuePersonal').disabled=false;}}
+ if(mode==='reaction'&&!roundActive){
+  if(!personal){setTeamReactionButton('standby');}
+  else{$('reactionCueLabel').textContent='준비';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;}
+  if(personal){$('reactionCuePersonalLabel').textContent='터치하여 시작';$('liveReactionTimePersonal').textContent='--.---';$('reactionCuePersonalUnit').textContent='초';$('reactionCuePersonal').className='personal-reaction-trigger';$('reactionCuePersonal').disabled=false;}}
  document.querySelectorAll('.dashboard-nav .nav-pill').forEach(b=>b.classList.remove('active'));
  const activeNav=$(mode==='speed'?'navSpeed':'navReaction');if(activeNav)activeNav.classList.add('active');
  if(mode==='speed'){show('speedScreen');hide('reactionScreen')}
