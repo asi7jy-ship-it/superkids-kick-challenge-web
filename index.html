@@ -3657,11 +3657,31 @@ function startReaction(){
   alert('반응속도 신호 전송 실패: '+err.message);
  });
 }
+function restoreHeaderElements(){
+ const speedTitle=$('speedScreen').querySelector('.screen-titlebar');
+ const reactionTitle=$('reactionScreen').querySelector('.screen-titlebar');
+ const titleSlot=$('headerScreenTitle');
+ const backSlot=$('headerBackHome');
+ const dashboardNav=$('dashboardNav');
+ // Return the existing DOM nodes to their original screen containers.
+ for(const [owner,target] of [['speed',speedTitle],['reaction',reactionTitle]]){
+  titleSlot.querySelectorAll('[data-header-owner="'+owner+'"]').forEach(node=>target.appendChild(node));
+  backSlot.querySelectorAll('.backHome[data-owner="'+owner+'"]').forEach(node=>target.appendChild(node));
+ }
+ if(dashboardNav){
+  if($('navSettings').parentElement!==dashboardNav)dashboardNav.appendChild($('navSettings'));
+  if($('navReset').parentElement!==dashboardNav)dashboardNav.appendChild($('navReset'));
+ }
+ titleSlot.replaceChildren();
+ backSlot.replaceChildren();
+}
 function showHome(){
+ restoreHeaderElements();
  document.body.classList.remove('dashboard-active','reaction-dashboard-active');
  show('homeScreen');hide('speedScreen');hide('reactionScreen');
 }
 function showMode(mode){
+ restoreHeaderElements();
  hide('homeScreen');document.body.classList.add('dashboard-active');
  document.body.classList.toggle('reaction-dashboard-active',mode==='reaction');
  const activeScreen=mode==='speed'?'speedScreen':'reactionScreen';
@@ -3671,9 +3691,9 @@ function showMode(mode){
   const modeChip=titlebar.querySelector('.screen-mode-chip');
   const current=titlebar.querySelector('.screen-current');
   const back=titlebar.querySelector('.backHome');
-  if(modeChip)titleSlot.appendChild(modeChip);
-  if(current)titleSlot.appendChild(current);
-  if(back)backSlot.appendChild(back);
+  if(modeChip){modeChip.dataset.headerOwner=mode;titleSlot.appendChild(modeChip);}
+  if(current){current.dataset.headerOwner=mode;titleSlot.appendChild(current);}
+  if(back){back.dataset.owner=mode;backSlot.appendChild(back);}
   backSlot.appendChild($('navSettings'));
   backSlot.appendChild($('navReset'));
  }
