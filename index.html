@@ -1578,6 +1578,168 @@ html,body{background:#020711!important}
 .reaction-arena.team-mode #clearReaction{display:none!important}
 .reaction-arena.team-mode .reaction-instruction{display:none!important}
 
+
+/* ===== v5.25 TEAM REACTION FINAL UI: RED | SCORE/HISTORY | BLUE ===== */
+.reaction-arena.team-mode .reaction-main-card{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(300px,.98fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ align-items:stretch!important;
+ gap:14px!important;
+ padding:18px!important;
+}
+.reaction-arena.team-mode .reaction-name-fields,
+.reaction-arena.team-mode .reaction-instruction{
+ display:none!important;
+}
+.reaction-arena.team-mode #teamReactionScores{
+ display:contents!important;
+}
+.reaction-arena.team-mode #teamReactionScores>.red-team{
+ grid-column:1!important;
+ grid-row:1!important;
+ min-height:0!important;
+ height:100%!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:18px!important;
+ border-radius:24px!important;
+ background:linear-gradient(145deg,#32101e,#170b16)!important;
+ border:3px solid #ff315f!important;
+ box-shadow:0 0 18px #ff315f55,inset 0 0 26px #ff315f16!important;
+}
+.reaction-arena.team-mode #teamReactionScores>.blue-team{
+ grid-column:3!important;
+ grid-row:1!important;
+ min-height:0!important;
+ height:100%!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:18px!important;
+ border-radius:24px!important;
+ background:linear-gradient(145deg,#0c2b52,#081a34)!important;
+ border:3px solid #168fff!important;
+ box-shadow:0 0 18px #168fff55,inset 0 0 26px #168fff16!important;
+}
+.reaction-arena.team-mode #teamReactionScores .team-name-button{
+ font-size:clamp(22px,2vw,34px)!important;
+ font-weight:1000!important;
+ margin:0 0 28px!important;
+ padding:0!important;
+ border:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ color:#fff!important;
+}
+.reaction-arena.team-mode #teamReactionScores .score{
+ font-size:clamp(76px,7.8vw,138px)!important;
+ line-height:.98!important;
+ font-weight:1000!important;
+ color:#fff!important;
+ text-shadow:0 0 18px #ffffff22!important;
+}
+.reaction-arena.team-mode #teamReactionScores .sub{
+ margin-top:8px!important;
+ font-size:clamp(14px,1.2vw,19px)!important;
+ color:#d4e4f8!important;
+}
+.reaction-arena.team-mode #teamReactionCenterPanel{
+ grid-column:2!important;
+ grid-row:1!important;
+ min-width:0!important;
+ min-height:0!important;
+ height:100%!important;
+ display:flex!important;
+ flex-direction:column!important;
+ gap:12px!important;
+}
+.reaction-arena.team-mode .team-reaction-score-card{
+ flex:0 0 auto!important;
+}
+.reaction-arena.team-mode .team-reaction-panel-heading{
+ min-height:56px!important;
+ display:flex!important;
+ align-items:center!important;
+ gap:12px!important;
+ padding:10px 16px!important;
+ font-size:clamp(19px,1.65vw,27px)!important;
+}
+.reaction-arena.team-mode .team-reaction-score-row{
+ grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)!important;
+ gap:10px!important;
+ padding:12px!important;
+}
+.reaction-arena.team-mode .team-reaction-score{
+ min-height:112px!important;
+ border-radius:18px!important;
+}
+.reaction-arena.team-mode .team-reaction-score span{
+ font-size:clamp(13px,1.1vw,18px)!important;
+}
+.reaction-arena.team-mode .team-reaction-score strong{
+ font-size:clamp(48px,4.1vw,70px)!important;
+}
+.reaction-arena.team-mode .team-reaction-history-card{
+ flex:1 1 0!important;
+ min-height:0!important;
+}
+.reaction-arena.team-mode .team-reaction-history{
+ justify-content:space-evenly!important;
+ gap:8px!important;
+ padding:10px!important;
+}
+.reaction-arena.team-mode .team-reaction-history-row{
+ grid-template-columns:62px minmax(0,1fr) 92px!important;
+ min-height:58px!important;
+ gap:8px!important;
+ padding:7px!important;
+}
+.reaction-arena.team-mode .team-reaction-history-no{
+ font-size:clamp(15px,1.15vw,19px)!important;
+ padding:8px 4px!important;
+}
+.reaction-arena.team-mode .team-reaction-times{
+ font-size:clamp(21px,1.85vw,31px)!important;
+ gap:9px!important;
+}
+.reaction-arena.team-mode .team-reaction-result{
+ font-size:clamp(13px,1vw,17px)!important;
+ padding:9px 5px!important;
+}
+.reaction-arena.team-mode .team-reaction-result.red-win{
+ background:#8e102d!important;color:#fff!important;border:2px solid #ff315f!important;
+ box-shadow:0 0 12px #ff315f88!important;
+}
+.reaction-arena.team-mode .team-reaction-result.blue-win{
+ background:#0753a8!important;color:#fff!important;border:2px solid #168fff!important;
+ box-shadow:0 0 12px #168fff88!important;
+}
+.reaction-arena.team-mode #teamReactionScores>.red-team.reaction-winner-highlight{
+ border-color:#ff315f!important;
+ box-shadow:0 0 26px #ff315faa,inset 0 0 26px #ff315f33!important;
+}
+.reaction-arena.team-mode #teamReactionScores>.blue-team.reaction-winner-highlight{
+ border-color:#168fff!important;
+ box-shadow:0 0 26px #168fffaa,inset 0 0 26px #168fff33!important;
+}
+.reaction-arena.team-mode #teamReactionScores>.arena-team.reaction-draw-highlight{
+ border-color:#ffe45c!important;
+ box-shadow:0 0 24px #ffe45c99,inset 0 0 24px #ffe45c22!important;
+}
+@media(max-width:1100px){
+ .reaction-arena.team-mode .reaction-main-card{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(220px,1fr) auto minmax(220px,1fr)!important;
+ }
+ .reaction-arena.team-mode #teamReactionScores>.red-team{grid-column:1!important;grid-row:1!important}
+ .reaction-arena.team-mode #teamReactionCenterPanel{grid-column:1!important;grid-row:2!important}
+ .reaction-arena.team-mode #teamReactionScores>.blue-team{grid-column:1!important;grid-row:3!important}
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3269,9 +3431,8 @@ function resetTeamReactionRoundView(){
 function advanceTeamReactionStage(){
  if(selectedMode!=='team')return;
  if(teamReactionStage==='standby'){
-  if(!$('reactionRedName').value.trim()||!$('reactionBlueName').value.trim()){
-   alert('RED 선수와 BLUE 선수 이름을 모두 입력해 주세요.');return;
-  }
+  if(!$('reactionRedName').value.trim())$('reactionRedName').value='RED TEAM';
+  if(!$('reactionBlueName').value.trim())$('reactionBlueName').value='BLUE TEAM';
   $('reactionRedName').disabled=true;$('reactionBlueName').disabled=true;
   resetTeamReactionRoundView();
   setTeamReactionButton('ready');
