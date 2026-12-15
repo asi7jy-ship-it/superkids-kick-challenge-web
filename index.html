@@ -3798,7 +3798,7 @@ function startPC(c,mode='team'){
    localStorage.removeItem('superkidsReactionAttemptNoV1');
    renderRankings();
   };
-  $('reactionCue').onclick=startReaction;
+  // v5.24.2: reactionCue handler is assigned once above; do not overwrite it here.
   $('clearReaction').onclick=()=>{
    if(reactionTimeout)clearTimeout(reactionTimeout);
    roomRef.child('reaction').set(null);roomRef.child('cue').set(null);
