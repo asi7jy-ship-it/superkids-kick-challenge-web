@@ -1514,6 +1514,22 @@ html,body{background:#020711!important}
  color:#91a8c2!important;background:#14243a!important;border:1px solid #344b68!important;
 }
 
+
+/* v5.23: move RED/BLUE team labels into the upper highlighted area.
+   Keep the score and count unit centered and unchanged. */
+.speed-arena.team-mode .team-speed-scores>.arena-team{
+ position:relative!important;
+}
+.speed-arena.team-mode .team-speed-scores>.arena-team .team-name-button{
+ position:absolute!important;
+ top:7%!important;
+ left:50%!important;
+ transform:translateX(-50%)!important;
+ margin:0!important;
+ z-index:2!important;
+ white-space:nowrap!important;
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
