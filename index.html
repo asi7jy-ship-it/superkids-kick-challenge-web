@@ -3728,7 +3728,25 @@ function startPC(c,mode='team'){
   roomRef.child('players').onDisconnect().cancel();
   status('클라우드 연결됨');
   $('start10').onclick=startTenSeconds;
-  $('reactionCue').onclick=()=>{if(selectedMode==='team')advanceTeamReactionStage();else startReaction();};
+  $('reactionCue').onclick=()=>{
+   if(selectedMode!=='team'){startReaction();return;}
+   // Use both the explicit stage and visible label so the post-round
+   // button always returns to the standby state even if another callback
+   // has altered the stage variable.
+   if(teamReactionStage==='done'||$('reactionCueLabel').textContent.trim()==='바로'){
+    if(reactionTimeout)cancelAnimationFrame(reactionTimeout);
+    stopLiveReactionClock();
+    roomRef.child('reaction').set(null);
+    roomRef.child('cue').set(null);
+    teamReactionResultRoundId=null;
+    resetTeamReactionRoundView();
+    $('reactionRedName').disabled=false;
+    $('reactionBlueName').disabled=false;
+    setTeamReactionButton('standby');
+    return;
+   }
+   if(teamReactionStage==='standby')advanceTeamReactionStage();
+  };
   $('reactionCuePersonal').onclick=()=>{if(selectedMode==='personal')startReaction();};
   document.querySelectorAll('.duration-btn').forEach(btn=>btn.onclick=()=>{
    if(roundActive)return;
