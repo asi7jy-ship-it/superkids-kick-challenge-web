@@ -1484,6 +1484,36 @@ html,body{background:#020711!important}
  .speed-arena.team-mode .team-speed-reset-actions{flex-wrap:wrap!important}
 }
 
+
+/* v5.22 team history readability and fixed three-row layout */
+.speed-arena.team-mode .team-center-history-card .team-center-heading{
+ min-height:56px!important;font-size:clamp(18px,1.55vw,25px)!important;padding:9px 14px!important;
+}
+.speed-arena.team-mode .team-recent-history{
+ justify-content:space-evenly!important;gap:5px!important;padding:10px!important;
+}
+.speed-arena.team-mode .team-history-row{
+ grid-template-columns:54px minmax(0,1fr) 82px!important;min-height:56px!important;padding:7px 9px!important;
+}
+.speed-arena.team-mode .team-history-no{
+ font-size:15px!important;padding:7px 3px!important;border-radius:10px!important;
+}
+.speed-arena.team-mode .team-history-score{
+ font-size:clamp(23px,2vw,31px)!important;gap:10px!important;
+}
+.speed-arena.team-mode .team-history-result{
+ font-size:13px!important;padding:8px 4px!important;
+}
+.speed-arena.team-mode .team-history-row.is-empty{
+ opacity:.62!important;
+}
+.speed-arena.team-mode .team-history-row.is-empty .team-history-score{
+ color:#8ea5c0!important;
+}
+.speed-arena.team-mode .team-history-row.is-empty .team-history-result{
+ color:#91a8c2!important;background:#14243a!important;border:1px solid #344b68!important;
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3453,19 +3483,19 @@ function renderTeamSpeedStats(){
  $('teamRedSummaryScore').textContent=String(teamSpeedStats[isWins?'wins':'total'].red);
  $('teamBlueSummaryScore').textContent=String(teamSpeedStats[isWins?'wins':'total'].blue);
  const history=$('teamRecentHistory');history.innerHTML='';
- if(!teamSpeedStats.history.length){const empty=document.createElement('div');empty.className='team-history-empty';empty.textContent='아직 대결 기록이 없습니다.';history.appendChild(empty);return;}
- teamSpeedStats.history.slice(0,3).forEach((item,index)=>{
-  const row=document.createElement('div');row.className='team-history-row';
+ for(let index=0;index<3;index++){
+  const item=teamSpeedStats.history[index]||null;
+  const row=document.createElement('div');row.className='team-history-row'+(item?'':' is-empty');
   const no=document.createElement('span');no.className='team-history-no';no.textContent=(3-index)+'회';
   const score=document.createElement('strong');score.className='team-history-score';
-  const red=document.createElement('span');red.className='history-red';red.textContent=String(item.red||0);
+  const red=document.createElement('span');red.className='history-red';red.textContent=item?String(item.red||0):'—';
   const dash=document.createElement('b');dash.textContent='-';
-  const blue=document.createElement('span');blue.className='history-blue';blue.textContent=String(item.blue||0);
+  const blue=document.createElement('span');blue.className='history-blue';blue.textContent=item?String(item.blue||0):'—';
   score.append(red,dash,blue);
-  const result=document.createElement('span');result.className='team-history-result '+(item.winner==='red'?'red-result':item.winner==='blue'?'blue-result':'draw-result');
-  result.textContent=item.winner==='red'?'RED 승':item.winner==='blue'?'BLUE 승':'무승부';
+  const result=document.createElement('span');result.className='team-history-result '+(item?(item.winner==='red'?'red-result':item.winner==='blue'?'blue-result':'draw-result'):'empty-result');
+  result.textContent=item?(item.winner==='red'?'RED 승':item.winner==='blue'?'BLUE 승':'무승부'):'—';
   row.append(no,score,result);history.appendChild(row);
- });
+ }
 }
 function recordTeamSpeedRound(redCount,blueCount){
  teamSpeedStats.total.red+=Math.max(0,Number(redCount)||0);teamSpeedStats.total.blue+=Math.max(0,Number(blueCount)||0);
@@ -3596,7 +3626,7 @@ function startPC(c,mode='team'){
  }).catch(err=>{status('연결 오류');alert('경기방 생성 실패: '+err.message)});
 }
 
-function startTenSeconds(){
+async function startTenSeconds(){
  if(roundActive)return;
  if(speedNeedsReadyReset){
   speedNeedsReadyReset=false;
@@ -3606,11 +3636,24 @@ function startTenSeconds(){
   $('start10').disabled=false;
   return;
  }
+ // Team mode: clear the visible and room counters at the beginning of every new round.
+ // Personal speed remains untouched.
+ if(selectedMode==='team'){
+  try{
+   await roomRef.child('players').update({red:{connected:true,count:0},blue:{connected:true,count:0}});
+   $('redScore').textContent='0';
+   $('blueScore').textContent='0';
+  }catch(err){
+   alert('새 경기 횟수 초기화에 실패했습니다. 연결을 확인한 뒤 다시 시작해 주세요.');
+   console.error('팀 발차기 횟수 초기화 실패:',err);
+   return;
+  }
+ }
  roundActive=true;
  const duration=Math.max(10,Math.min(30,selectedDuration))*1000;
  if(window.setRemainingClock)window.setRemainingClock(duration/1000);
- const startR=Number($('redScore').textContent)||0;
- const startB=Number($('blueScore').textContent)||0;
+ const startR=selectedMode==='team'?0:(Number($('redScore').textContent)||0);
+ const startB=selectedMode==='team'?0:(Number($('blueScore').textContent)||0);
  const startSolo=Number($('soloScore').textContent)||0;
  const roundId=randomRoomId();
  const startButton=$('start10');
