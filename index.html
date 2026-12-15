@@ -1436,6 +1436,54 @@ html,body{background:#020711!important}
   }
 }
 
+
+/* ===== v5.21 TEAM SPEED: centered score + recent history layout ===== */
+.speed-arena.team-mode .speed-dashboard{grid-template-columns:minmax(0,1fr)!important}
+.speed-arena.team-mode .speed-main-card{width:100%!important;grid-column:1/-1!important}
+.speed-arena.team-mode .speed-ranking-panel{display:none!important}
+.speed-arena.team-mode .speed-main-card .speed-participant-bar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;gap:14px!important}
+.speed-arena.team-mode .team-speed-scores{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(270px,.9fr) minmax(0,1fr)!important;align-items:stretch!important;gap:14px!important;height:100%!important;min-height:0!important}
+.speed-arena.team-mode .team-speed-scores>.arena-team{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:0!important;padding:16px!important;border-radius:22px!important}
+.speed-arena.team-mode .team-speed-scores>.arena-team .score{font-size:clamp(86px,10vw,170px)!important;line-height:.95!important}
+.speed-arena.team-mode .team-speed-center-panel{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important;min-height:0!important}
+.speed-arena.team-mode .team-center-score-card,.speed-arena.team-mode .team-center-history-card{min-width:0!important;border:2px solid #168bff!important;border-radius:18px!important;background:linear-gradient(145deg,#071c3b,#06101f)!important;box-shadow:0 0 14px #168bff44,inset 0 0 20px #168bff18!important;overflow:hidden!important}
+.speed-arena.team-mode .team-center-score-card{flex:0 0 auto}
+.speed-arena.team-mode .team-center-heading{width:100%!important;min-height:48px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;padding:7px 12px!important;border:0!important;border-bottom:2px solid #168bff!important;border-radius:0!important;background:linear-gradient(100deg,#05234b,#0756a7)!important;color:#fff!important;font-size:clamp(15px,1.35vw,23px)!important;font-weight:950!important;text-align:left!important}
+.speed-arena.team-mode .team-center-heading.static-heading{cursor:default!important}
+.speed-arena.team-mode .team-center-icon{font-size:22px!important}
+.speed-arena.team-mode .team-center-switch{margin-left:auto!important;font-size:10px!important;color:#b8d9ff!important;white-space:nowrap!important}
+.speed-arena.team-mode .team-center-score-row{display:grid!important;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)!important;align-items:center!important;gap:5px!important;padding:10px!important}
+.speed-arena.team-mode .team-center-team{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;min-height:76px!important;border-radius:15px!important}
+.speed-arena.team-mode .team-center-team span{font-size:clamp(10px,.85vw,13px)!important;font-weight:900!important;white-space:nowrap!important}
+.speed-arena.team-mode .team-center-team strong{font-size:clamp(34px,3.1vw,54px)!important;line-height:1!important;font-weight:1000!important;color:#fff!important}
+.speed-arena.team-mode .red-center{background:linear-gradient(145deg,#591326,#260b16)!important;border:2px solid #ff3c5f!important;box-shadow:0 0 12px #ff315f77!important}
+.speed-arena.team-mode .red-center span{color:#ff9aab!important}
+.speed-arena.team-mode .blue-center{background:linear-gradient(145deg,#073c86,#061c43)!important;border:2px solid #168fff!important;box-shadow:0 0 12px #168bff77!important}
+.speed-arena.team-mode .blue-center span{color:#9bcaff!important}
+.speed-arena.team-mode .team-center-colon{font-size:26px!important;text-align:center!important;color:#fff!important}
+.speed-arena.team-mode .team-center-history-card{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+.speed-arena.team-mode .team-center-history-card .team-center-heading{flex:0 0 auto!important}
+.speed-arena.team-mode .team-recent-history{display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;gap:4px!important;padding:7px!important;min-height:0!important;flex:1!important}
+.speed-arena.team-mode .team-history-row{display:grid!important;grid-template-columns:44px minmax(0,1fr) 70px!important;align-items:center!important;gap:5px!important;min-height:42px!important;padding:5px 7px!important;border-bottom:1px solid #29415f!important}
+.speed-arena.team-mode .team-history-no{border:1px solid #7294b9!important;border-radius:9px!important;padding:5px 2px!important;text-align:center!important;font-size:12px!important;font-weight:900!important;color:#e7f2ff!important}
+.speed-arena.team-mode .team-history-score{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-size:clamp(19px,1.7vw,27px)!important;font-weight:1000!important}
+.speed-arena.team-mode .history-red{color:#ff657d!important}.speed-arena.team-mode .history-blue{color:#38a7ff!important}
+.speed-arena.team-mode .team-history-result{font-size:11px!important;font-weight:950!important;text-align:center!important;border-radius:9px!important;padding:7px 3px!important;white-space:nowrap!important}
+.speed-arena.team-mode .red-result{background:#651629!important;color:#ffb4c1!important;border:1px solid #ff4568!important}
+.speed-arena.team-mode .blue-result{background:#073d85!important;color:#b9dcff!important;border:1px solid #168fff!important}
+.speed-arena.team-mode .draw-result{background:#34445b!important;color:#e5edf7!important;border:1px solid #8093ad!important}
+.speed-arena.team-mode .team-history-empty{flex:1!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#9fb4d0!important;font-size:12px!important;text-align:center!important}
+.speed-arena.team-mode .team-speed-reset-actions{gap:7px!important}
+.speed-arena.team-mode .team-speed-reset-actions button{font-size:11px!important;padding:9px 11px!important;min-width:0!important}
+.speed-arena.personal-mode .team-speed-reset-actions #resetTeamHistory,.speed-arena.personal-mode .team-speed-reset-actions #resetTeamAll{display:none!important}
+.speed-arena.personal-mode #teamSpeedCenterPanel{display:none!important}
+@media(max-width:1100px){
+ .speed-arena.team-mode .team-speed-scores{grid-template-columns:minmax(0,1fr)!important}
+ .speed-arena.team-mode .team-speed-center-panel{grid-row:auto}
+ .speed-arena.team-mode .team-speed-scores>.arena-team{min-height:220px!important}
+ .speed-arena.team-mode .team-speed-reset-actions{flex-wrap:wrap!important}
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2789,6 +2837,22 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
    <div class="kick-count-panel">
     <div class="team-speed-scores">
      <div class="team arena-team red-team"><button type="button" id="redSpeedTeamName" class="team-name-button red">RED TEAM</button><div id="redScore" class="score red">0</div><span class="sub">회</span></div>
+     <section id="teamSpeedCenterPanel" class="team-speed-center-panel" aria-label="팀 대결 스코어 및 최근 전적">
+      <div class="team-center-score-card">
+       <button type="button" id="teamScoreModeToggle" class="team-center-heading" aria-label="스코어 표시 전환">
+        <span class="team-center-icon">🏆</span><span id="teamScoreModeTitle">스코어 (승리 횟수)</span><span class="team-center-switch">전환 ↻</span>
+       </button>
+       <div class="team-center-score-row">
+        <div class="team-center-team red-center"><span>RED TEAM</span><strong id="teamRedSummaryScore">0</strong></div>
+        <b class="team-center-colon">:</b>
+        <div class="team-center-team blue-center"><span>BLUE TEAM</span><strong id="teamBlueSummaryScore">0</strong></div>
+       </div>
+      </div>
+      <div class="team-center-history-card">
+       <div class="team-center-heading static-heading"><span class="team-center-icon">◷</span><span>최근 전적 (최근 3회)</span></div>
+       <div id="teamRecentHistory" class="team-recent-history"><div class="team-history-empty">아직 대결 기록이 없습니다.</div></div>
+      </div>
+     </section>
      <div class="team arena-team blue-team"><button type="button" id="blueSpeedTeamName" class="team-name-button blue">BLUE TEAM</button><div id="blueScore" class="score blue">0</div><span class="sub">회</span></div>
     </div>
     <div id="soloSpeedPanel" class="solo-speed-display hidden">
@@ -2816,7 +2880,11 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
    </span>
    <span id="timer" class="countdown-status">측정 준비 중</span>
   </button>
-  <div class="arena-actions"><button id="resetScores" class="secondary" type="button">점수 초기화</button></div>
+  <div class="arena-actions team-speed-reset-actions">
+   <button id="resetScores" class="secondary" type="button">점수 초기화</button>
+   <button id="resetTeamHistory" class="secondary" type="button">전적 초기화</button>
+   <button id="resetTeamAll" class="secondary" type="button">전체 초기화</button>
+  </div>
  </div>
 </div>
 
@@ -3364,6 +3432,65 @@ function onMotion(e){
   lastSeen:firebase.database.ServerValue.TIMESTAMP
  });
 }
+
+const TEAM_SPEED_STATS_KEY='superkids_team_speed_stats_v1';
+let teamSpeedStats={wins:{red:0,blue:0},total:{red:0,blue:0},history:[]};
+let teamSpeedScoreMode='wins';
+function loadTeamSpeedStats(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(TEAM_SPEED_STATS_KEY)||'null');
+  if(saved&&saved.wins&&saved.total&&Array.isArray(saved.history)){
+   teamSpeedStats={wins:{red:Math.max(0,Number(saved.wins.red)||0),blue:Math.max(0,Number(saved.wins.blue)||0)},total:{red:Math.max(0,Number(saved.total.red)||0),blue:Math.max(0,Number(saved.total.blue)||0)},history:saved.history.slice(0,3)};
+  }
+ }catch(e){teamSpeedStats={wins:{red:0,blue:0},total:{red:0,blue:0},history:[]};}
+ renderTeamSpeedStats();
+}
+function saveTeamSpeedStats(){localStorage.setItem(TEAM_SPEED_STATS_KEY,JSON.stringify(teamSpeedStats));renderTeamSpeedStats();}
+function renderTeamSpeedStats(){
+ const isWins=teamSpeedScoreMode==='wins';
+ $('teamScoreModeTitle').textContent=isWins?'스코어 (승리 횟수)':'스코어 (발차기 총횟수)';
+ $('teamScoreModeToggle').setAttribute('aria-label',isWins?'발차기 총횟수로 전환':'승리 횟수로 전환');
+ $('teamRedSummaryScore').textContent=String(teamSpeedStats[isWins?'wins':'total'].red);
+ $('teamBlueSummaryScore').textContent=String(teamSpeedStats[isWins?'wins':'total'].blue);
+ const history=$('teamRecentHistory');history.innerHTML='';
+ if(!teamSpeedStats.history.length){const empty=document.createElement('div');empty.className='team-history-empty';empty.textContent='아직 대결 기록이 없습니다.';history.appendChild(empty);return;}
+ teamSpeedStats.history.slice(0,3).forEach((item,index)=>{
+  const row=document.createElement('div');row.className='team-history-row';
+  const no=document.createElement('span');no.className='team-history-no';no.textContent=(3-index)+'회';
+  const score=document.createElement('strong');score.className='team-history-score';
+  const red=document.createElement('span');red.className='history-red';red.textContent=String(item.red||0);
+  const dash=document.createElement('b');dash.textContent='-';
+  const blue=document.createElement('span');blue.className='history-blue';blue.textContent=String(item.blue||0);
+  score.append(red,dash,blue);
+  const result=document.createElement('span');result.className='team-history-result '+(item.winner==='red'?'red-result':item.winner==='blue'?'blue-result':'draw-result');
+  result.textContent=item.winner==='red'?'RED 승':item.winner==='blue'?'BLUE 승':'무승부';
+  row.append(no,score,result);history.appendChild(row);
+ });
+}
+function recordTeamSpeedRound(redCount,blueCount){
+ teamSpeedStats.total.red+=Math.max(0,Number(redCount)||0);teamSpeedStats.total.blue+=Math.max(0,Number(blueCount)||0);
+ const winner=redCount>blueCount?'red':blueCount>redCount?'blue':'draw';
+ if(winner==='red'||winner==='blue')teamSpeedStats.wins[winner]++;
+ teamSpeedStats.history.unshift({red:Math.max(0,Number(redCount)||0),blue:Math.max(0,Number(blueCount)||0),winner,createdAt:Date.now()});
+ teamSpeedStats.history=teamSpeedStats.history.slice(0,3);saveTeamSpeedStats();
+}
+function resetTeamSpeedScores(){
+ if(roundActive){alert('측정이 끝난 뒤 점수를 초기화해 주세요.');return;}
+ if(!confirm('RED·BLUE 승리 횟수와 발차기 총횟수를 초기화할까요? 최근 전적은 유지됩니다.'))return;
+ teamSpeedStats.wins={red:0,blue:0};teamSpeedStats.total={red:0,blue:0};saveTeamSpeedStats();
+}
+function resetTeamSpeedHistory(){
+ if(roundActive){alert('측정이 끝난 뒤 전적을 초기화해 주세요.');return;}
+ if(!teamSpeedStats.history.length){alert('초기화할 최근 전적이 없습니다.');return;}
+ if(!confirm('최근 전적 3회 기록만 초기화할까요? 점수는 유지됩니다.'))return;
+ teamSpeedStats.history=[];saveTeamSpeedStats();
+}
+function resetTeamSpeedAll(){
+ if(roundActive){alert('측정이 끝난 뒤 전체 기록을 초기화해 주세요.');return;}
+ if(!confirm('승리 횟수, 발차기 총횟수, 최근 전적을 모두 초기화할까요? 이 작업은 되돌릴 수 없습니다.'))return;
+ teamSpeedStats={wins:{red:0,blue:0},total:{red:0,blue:0},history:[]};saveTeamSpeedStats();
+}
+
 function startPC(c,mode='team'){
  selectedMode=mode;
  const id=randomRoomId();roomRef=db.ref('rooms/'+id);
@@ -3409,9 +3536,13 @@ function startPC(c,mode='team'){
    document.querySelectorAll('.duration-btn').forEach(b=>b.classList.toggle('selected',b===btn));
   });
   $('resetScores').onclick=()=>{
+   if(selectedMode==='team'){resetTeamSpeedScores();return;}
    if(roundActive){alert('측정이 끝난 뒤 점수를 초기화해 주세요.');return}
-   if(confirm('점수를 초기화할까요?')){if(selectedMode==='personal')roomRef.child('players/solo').update({connected:true,count:0});else roomRef.child('players').update({red:{connected:true,count:0},blue:{connected:true,count:0}});}
+   if(confirm('점수를 초기화할까요?'))roomRef.child('players/solo').update({connected:true,count:0});
   };
+  $('resetTeamHistory').onclick=resetTeamSpeedHistory;
+  $('resetTeamAll').onclick=resetTeamSpeedAll;
+  $('teamScoreModeToggle').onclick=()=>{teamSpeedScoreMode=teamSpeedScoreMode==='wins'?'total':'wins';renderTeamSpeedStats();};
   ['red','blue'].forEach(team=>{
    const slider=$(team+'Power');
    roomRef.child('powerSettings/'+team).once('value').then(snap=>{
@@ -3429,6 +3560,7 @@ function startPC(c,mode='team'){
    });
   });
   loadRankings();
+  loadTeamSpeedStats();
   loadPersonalRanking();
   loadPersonalSpeedRanking();
   loadReactionPlayerNames();
@@ -3567,6 +3699,7 @@ function startTenSeconds(){
       const redCount=Math.max(0,finalCounts.red-startR);
       const blueCount=Math.max(0,finalCounts.blue-startB);
       $('roundResult').textContent='측정 종료 · '+(reactionTeamNames.red||'RED TEAM')+' '+redCount+'회 / '+(reactionTeamNames.blue||'BLUE TEAM')+' '+blueCount+'회';
+      recordTeamSpeedRound(redCount,blueCount);
       const speedRoundOverlayId='speed-'+roundId;
       if(redCount===blueCount){
        showSpeedWinnerOverlay(null,redCount,speedRoundOverlayId,true);
