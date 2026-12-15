@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>슈퍼키즈 킥 챌린지 v3.0</title>
+<title>슈퍼키즈 킥 챌린지 v5.17</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#172033;background:#f3f5f9}
 *{box-sizing:border-box}body{margin:0;padding:16px}.wrap{max-width:1440px;margin:auto}
@@ -1239,37 +1239,63 @@ html,body{background:#020711!important}
 @media(max-width:1100px){.reaction-arena.personal-mode .reaction-main-card{min-height:440px!important}.reaction-arena.personal-mode #reactionCuePersonal{min-height:240px}}
 
 
-/* v5.16: move reaction screen title and back button into the top app header */
-.app-header{grid-template-columns:minmax(250px,1fr) minmax(420px,1.35fr) auto minmax(150px,auto)!important}
-.header-screen-title{display:none;align-items:center;justify-content:center;gap:14px;min-width:0}
-.dashboard-active #headerScreenTitle{display:flex}
+/* v5.17: fixed header zones - brand | centered mode title | right controls */
+.app-header{
+ display:grid!important;
+ grid-template-columns:minmax(250px,330px) minmax(0,1fr) auto!important;
+ align-items:center!important;
+ gap:18px!important;
+}
+.dashboard-active .app-header{height:88px!important;min-height:88px!important}
+.dashboard-active #dashboardNav{display:none!important}
+.dashboard-active #headerScreenTitle{display:flex!important}
+.dashboard-active #headerBackHome{display:flex!important}
+.header-screen-title{
+ display:none;align-items:center;justify-content:center;gap:14px;
+ min-width:0;width:100%;overflow:hidden;
+}
 .header-screen-title .screen-mode-chip,.header-screen-title .screen-current{
  height:68px;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;
- padding:0 20px;border:3px solid #168fff;border-radius:22px;
+ padding:0 clamp(10px,1.2vw,20px);border:3px solid #168fff;border-radius:22px;
  background:linear-gradient(110deg,#061d42,#07172b);
  box-shadow:0 0 18px #168bffbb,inset 0 0 22px #168bff44;white-space:nowrap;
 }
 .header-screen-title .screen-mode-chip{flex:0 1 220px}
-.header-screen-title .screen-current{flex:1 1 340px}
-.header-screen-title .screen-mode-chip strong,.header-screen-title .screen-current strong{font-size:clamp(20px,2.2vw,34px);font-weight:1000}
-.header-screen-title .chip-icon,.header-screen-title .screen-current span{font-size:26px}
-.header-back-home{display:none;align-items:center;justify-content:center}
-.dashboard-active #headerBackHome{display:flex}
-.header-back-home .backHome{
- position:static!important;right:auto!important;min-width:82px;height:68px;
- display:flex;align-items:center;justify-content:center;
- padding:8px 13px!important;border:2px solid #7189a8!important;border-radius:16px!important;
+.header-screen-title .screen-current{flex:0 1 340px}
+.header-screen-title .screen-mode-chip strong,.header-screen-title .screen-current strong{
+ font-size:clamp(19px,2vw,32px);font-weight:1000;white-space:nowrap
+}
+.header-screen-title .chip-icon,.header-screen-title .screen-current span{font-size:25px}
+.header-back-home{
+ display:none;align-items:center;justify-content:flex-end;gap:9px;
+ min-width:max-content;white-space:nowrap;
+}
+.header-back-home .backHome,.header-back-home #navSettings,.header-back-home #navReset{
+ position:static!important;right:auto!important;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:2px;
+ width:80px;min-width:80px;height:68px;padding:7px 8px!important;
+ border:2px solid #7189a8!important;border-radius:16px!important;
  background:linear-gradient(180deg,#17263d,#091323)!important;color:#fff!important;
- font-size:15px!important;font-weight:900!important;box-shadow:inset 0 0 12px #1a5eb533;
+ font-size:14px!important;font-weight:900!important;
+ box-shadow:inset 0 0 12px #1a5eb533;
 }
+.header-back-home .backHome{font-size:14px!important}
 .reaction-arena .screen-titlebar,.speed-arena .screen-titlebar{display:none!important}
-@media(max-width:1100px){
- .app-header{grid-template-columns:1fr!important;height:auto!important;min-height:76px!important}
- .header-screen-title{grid-row:2;grid-column:1;flex-wrap:wrap}
- .header-back-home{grid-row:1;grid-column:1;justify-self:end}
- .header-screen-title .screen-mode-chip,.header-screen-title .screen-current{height:54px}
+@media(max-width:1050px){
+ .app-header{grid-template-columns:minmax(160px,230px) minmax(0,1fr) auto!important;gap:8px!important}
+ .brand-logo{width:min(230px,20vw)!important}
+ .header-screen-title{gap:7px}
+ .header-screen-title .screen-mode-chip,.header-screen-title .screen-current{height:58px;padding:0 8px}
+ .header-back-home{gap:5px}
+ .header-back-home .backHome,.header-back-home #navSettings,.header-back-home #navReset{width:62px;min-width:62px;height:58px;font-size:12px!important}
 }
-
+@media(max-width:760px){
+ .dashboard-active .app-header{height:auto!important;min-height:0!important;grid-template-columns:1fr auto!important;padding-bottom:8px}
+ .dashboard-active .brand-lockup{grid-column:1;grid-row:1}
+ .dashboard-active #headerBackHome{grid-column:2;grid-row:1;flex-wrap:wrap}
+ .dashboard-active #headerScreenTitle{grid-column:1/-1;grid-row:2;flex-wrap:wrap}
+ .header-screen-title .screen-mode-chip,.header-screen-title .screen-current{height:52px}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3061,9 +3087,28 @@ function showSoloWinner(item,isFirst){
  if(isFirst){const colors=['#ffd43b','#ffffff','#ff6b6b','#74c0fc','#69db7c','#da77f2'];for(let i=0;i<150;i++){const piece=document.createElement('i');piece.className='confetti-piece';piece.style.left=(Math.random()*100)+'%';piece.style.background=colors[i%colors.length];piece.style.setProperty('--fall',(2.2+Math.random()*2.2)+'s');piece.style.setProperty('--drift',((Math.random()-.5)*240)+'px');piece.style.animationDelay=(Math.random()*.9)+'s';$('winnerConfetti').appendChild(piece);}}
  overlay.classList.remove('hidden');
 }
+function getServerNow(){
+ const timeOrigin=Number.isFinite(performance.timeOrigin)?performance.timeOrigin:(Date.now()-performance.now());
+ return timeOrigin+performance.now()+serverTimeOffset;
+}
+function getMotionEventServerTime(event){
+ const stamp=Number(event&&event.timeStamp);
+ if(Number.isFinite(stamp)&&stamp>0){
+  // Some browsers expose epoch milliseconds; modern browsers expose a performance-relative timestamp.
+  const epochStamp=stamp>1e12?stamp:(Number.isFinite(performance.timeOrigin)?performance.timeOrigin+stamp:(Date.now()-performance.now()+stamp));
+  return epochStamp+serverTimeOffset;
+ }
+ return getServerNow();
+}
 function startLiveReactionClock(){
  if(liveClockHandle)cancelAnimationFrame(liveClockHandle);
- const tick=()=>{const elapsed=Math.max(0,performance.now()-pcReactionPerfFireAt);const shown=(elapsed/1000).toFixed(3);$('liveReactionTime').textContent=shown+'초';if($('liveReactionTimePersonal'))$('liveReactionTimePersonal').textContent=shown;liveClockHandle=requestAnimationFrame(tick);};
+ const tick=()=>{
+  const elapsed=Math.max(0,getServerNow()-reactionSignalAt);
+  const shown=(elapsed/1000).toFixed(3);
+  $('liveReactionTime').textContent=shown+'초';
+  if($('liveReactionTimePersonal'))$('liveReactionTimePersonal').textContent=shown;
+  liveClockHandle=requestAnimationFrame(tick);
+ };
  liveClockHandle=requestAnimationFrame(tick);
 }
 function stopLiveReactionClock(){if(liveClockHandle)cancelAnimationFrame(liveClockHandle);liveClockHandle=null;}
@@ -3152,17 +3197,17 @@ function onMotion(e){
  const hit=magnitude>=threshold && now-lastHitAt>=200;
 
  // PC POWER settings control speed-kick counting; reaction mode keeps its previous threshold.
- if(magnitude>=reactionThreshold && reactionArmed && !reactionSubmitted && reactionPerfFireAt>0){
-  // Prefer the motion event's own high-resolution timestamp over JS callback time.
-  const eventPerfTime=Number.isFinite(e.timeStamp)&&e.timeStamp>0?e.timeStamp:performance.now();
-  if(eventPerfTime>=reactionPerfFireAt){
+ if(magnitude>=reactionThreshold && reactionArmed && !reactionSubmitted && reactionSignalAt>0){
+  // The PC display and phone hit both use the same Firebase server-time origin.
+  const eventServerTime=getMotionEventServerTime(e);
+  if(eventServerTime>=reactionSignalAt){
    reactionSubmitted=true;
    reactionArmed=false;
    lastHitAt=now;
-   const elapsed=Math.max(0,eventPerfTime-reactionPerfFireAt);
+   const elapsed=Math.max(0,eventServerTime-reactionSignalAt);
    roomRef.child('reaction/'+role).set({
-    roundId:reactionRoundId,attemptNo:phoneCueAttemptNo,playerName:phoneCuePlayerName,elapsedMs:elapsed,eventTimeStamp:eventPerfTime,
-    callbackTimeStamp:performance.now(),threshold:reactionThreshold,sensitivity
+    roundId:reactionRoundId,attemptNo:phoneCueAttemptNo,playerName:phoneCuePlayerName,elapsedMs:elapsed,
+    eventServerTime,reactionSignalAt,callbackServerTime:getServerNow(),threshold:reactionThreshold,sensitivity
    });
    return;
   }
@@ -3428,7 +3473,8 @@ function playReactionGoSound(){playCueSound('reactionGoSound',1);}
 function playStopSound(){playCueSound('stopSound',1);}
 function startReaction(){
  if(reactionTimeout)cancelAnimationFrame(reactionTimeout);
- const wait=3000+Math.floor(Math.random()*2001),fireAt=Date.now()+serverTimeOffset+wait;
+ const wait=3000+Math.floor(Math.random()*2001),fireAt=getServerNow()+wait;
+ reactionSignalAt=fireAt;
  const id=randomRoomId();
  saveReactionPlayerNames();
  const roundNames=selectedMode==='personal'?{solo:$('reactionSoloName').value.trim()}:{red:reactionPlayerNames.red,blue:reactionPlayerNames.blue};
@@ -3487,6 +3533,8 @@ function showMode(mode){
   if(modeChip)titleSlot.appendChild(modeChip);
   if(current)titleSlot.appendChild(current);
   if(back)backSlot.appendChild(back);
+  backSlot.appendChild($('navSettings'));
+  backSlot.appendChild($('navReset'));
  }
  const personal=selectedMode==='personal';
  $('speedScreen').classList.toggle('personal-mode',personal);
