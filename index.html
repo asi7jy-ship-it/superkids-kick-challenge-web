@@ -1242,10 +1242,15 @@ html,body{background:#020711!important}
 /* v5.17: fixed header zones - brand | centered mode title | right controls */
 .app-header{
  display:grid!important;
- grid-template-columns:minmax(250px,330px) minmax(0,1fr) auto!important;
+ grid-template-columns:300px minmax(0,1fr) auto!important;
  align-items:center!important;
- gap:18px!important;
+ gap:14px!important;
 }
+/* v5.18: prevent the brand logo from overlapping the centered screen title */
+.dashboard-active .brand-lockup{width:100%;min-width:0;overflow:hidden}
+.dashboard-active .brand-logo{width:min(280px,100%)!important;max-width:100%!important;max-height:70px!important;object-fit:contain;object-position:left center}
+.dashboard-active .header-screen-title{min-width:0;width:100%;justify-self:stretch}
+.dashboard-active .header-back-home{justify-self:end}
 .dashboard-active .app-header{height:88px!important;min-height:88px!important}
 .dashboard-active #dashboardNav{display:none!important}
 .dashboard-active #headerScreenTitle{display:flex!important}
