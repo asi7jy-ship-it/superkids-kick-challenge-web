@@ -1786,24 +1786,7 @@ html,body{background:#020711!important}
 /* v5.28.1 Kick Power: match the personal reaction-screen proportions */
 .power-arena{position:relative;gap:12px;min-height:0}
 .power-arena .power-dashboard{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;justify-content:center}
-.power-result-card{width:100%;max-width:none;min-height:0;padding:clamp(14px,2vh,24px) clamp(18px,2vw,30px);border:1px solid #29405e;border-radius:20px;background:linear-gradient(145deg,#111d31,#080f1d);box-shadow:0 14px 42px #0007;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
-.power-result-card label{display:block;text-align:center;color:#d5e4f8;font-size:14px}
-.power-result-card input{width:min(360px,80%);max-width:360px;background:#0b1424;color:#fff;border:1px solid #405574;font-size:18px;text-align:center;margin:2px auto 8px}
-.power-score-label{margin-top:4px;color:#9fb2ce;font-size:clamp(17px,1.8vw,23px);font-weight:800}
-.power-score{font-size:clamp(64px,10vw,132px);line-height:1.02;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 24px #38a9ff66}
-.power-peak{font-size:clamp(14px,1.4vw,19px);color:#a9bdd8;margin-top:3px}
-.power-best-line{margin:8px auto 2px;color:#dbeafe;font-size:clamp(16px,1.6vw,21px)}
-.power-best-line strong{color:#ffe66d;font-size:1.25em;margin-left:8px}
-.power-result-card .sub{color:#aabbd2;margin:3px 0 0}
-.power-bottom{flex:0 0 16vh;min-height:105px;max-height:155px;margin-top:0;padding:9px;background:#101827;border:1px solid #29364c;border-radius:16px}
-.power-ready-button{width:100%;height:100%;min-height:85px;border:3px solid #ff5363;border-radius:16px;background:linear-gradient(145deg,#9f1729,#5d0d1c);color:#fff;font-size:clamp(42px,6vw,76px);font-weight:1000;letter-spacing:.04em;box-shadow:0 0 24px #ff315f55;cursor:pointer}
-.power-ready-button.waiting{border-color:#27e98b;background:linear-gradient(145deg,#087a43,#034526);box-shadow:0 0 26px #00ef8c66}
-.power-ready-button.done{border-color:#ffe66d;background:linear-gradient(145deg,#806000,#4d3900);box-shadow:0 0 22px #ffe66d55;font-size:clamp(28px,4vw,48px)}
-.power-ready-button:disabled{opacity:1;cursor:default}
-.power-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.power-confetti i{position:absolute;top:-20px;width:10px;height:18px;animation:powerFall 2.2s ease-in forwards}
-@keyframes powerFall{to{transform:translateY(105vh) rotate(720deg);opacity:.1}}
-@media(max-width:800px){.power-result-card{padding:14px}.power-bottom{flex-basis:110px;min-height:90px;max-height:120px}.power-arena{overflow:auto}.power-arena .power-dashboard{min-height:300px}.power-score{font-size:clamp(58px,15vw,100px)}}
+.power-bottom{flex-basis:110px;min-height:90px;max-height:120px}.power-arena{overflow:auto}.power-arena .power-dashboard{min-height:300px}.power-score{font-size:clamp(58px,15vw,100px)}}
 
 
 
@@ -1811,39 +1794,31 @@ html,body{background:#020711!important}
 .power-arena #powerCue.waiting{border-color:#00f58b;background:linear-gradient(145deg,#005b31,#087b42 58%,#034321);box-shadow:0 0 22px #00e77b99,inset 0 0 36px #00e77b44}
 .power-arena #powerCue.done{border-color:#ffe02e;background:linear-gradient(145deg,#4b3a08,#1b1b16);box-shadow:0 0 18px #ffd52b99;color:#ffdf4d}
 .power-arena #powerCue:disabled{opacity:1;cursor:default}
-/* v5.28.2 Kick Power mirrors the existing personal reaction-test layout */
-.power-arena .power-dashboard{grid-template-columns:minmax(0,1.38fr) minmax(360px,.98fr)!important;gap:18px!important}
-.power-arena .power-main-card,.power-arena .power-ranking-panel{border:3px solid #7c9fc5!important;border-radius:30px!important;background:linear-gradient(145deg,#071426,#030a16 78%)!important;box-shadow:0 0 16px #168bff33,inset 0 0 28px #0b3b702e!important}
-.power-arena .power-main-card{padding:24px!important;gap:16px!important}
-.power-arena .power-name-wrap{display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;max-width:none!important;min-height:100px!important;margin:0!important;padding:12px 18px!important;border:2px solid #536f91!important;border-radius:22px!important;background:linear-gradient(100deg,#101d31,#081323)!important}
-.power-arena .power-name-wrap label{flex:0 0 auto!important;color:#fff!important;font-size:22px!important;font-weight:950!important;white-space:nowrap!important}
-.power-arena .power-name-wrap input{flex:1 1 auto!important;min-width:0!important;margin:0!important;padding:8px 10px!important;border:0!important;background:transparent!important;color:#fff!important;font-size:clamp(30px,3.2vw,52px)!important;font-weight:1000!important}
-.power-score-display{display:flex;flex:1 1 auto;min-height:0;width:100%;position:relative;overflow:hidden;flex-direction:column;align-items:center;justify-content:center;border:4px solid #00caff;border-radius:34px;background:linear-gradient(135deg,transparent 0 72%,#168bff22 72% 78%,transparent 78%),linear-gradient(145deg,#0758c7 0%,#06317a 45%,#03132f 100%);box-shadow:0 0 22px #00bfffaa,inset 0 0 50px #148aff77;color:#fff}
-.power-score-display:before{content:'💥';position:absolute;left:5%;top:24%;font-size:clamp(82px,8vw,138px);opacity:.22;filter:grayscale(1) brightness(1.8)}
-.power-score-display>span{position:absolute;top:10%;left:0;right:0;text-align:center;color:#fff;font-size:clamp(28px,2.8vw,44px);font-weight:1000;font-style:italic;text-shadow:0 0 18px #b7eaff}
-.power-score-display>strong{position:relative;z-index:1;color:#fff;font-size:clamp(130px,16vw,260px);line-height:.9;letter-spacing:-.06em;font-weight:1000;text-shadow:0 0 22px #d6f1ff88;font-variant-numeric:tabular-nums}
-.power-score-display>small{position:relative;z-index:1;color:#fff;font-size:clamp(34px,4vw,62px);font-weight:950;margin-top:8px}
-.power-score-display .power-peak{color:#c6ddff;font-size:clamp(13px,1.2vw,18px);margin-top:10px}
-.power-score-display .power-best-line{color:#fff;font-size:clamp(16px,1.5vw,22px);margin:8px 0 0}
-.power-score-display .power-best-line b{color:#ffe02e;font-size:1.2em;margin-left:8px}
-.power-score-display .sub{color:#d4e8ff;text-align:center;font-size:13px;margin:6px 0 0}
-.power-ranking-panel{padding:0!important;display:flex;flex-direction:column;overflow:hidden}
-.power-ranking-panel .ranking-banner{height:92px!important;min-height:92px!important;justify-content:center!important;background:linear-gradient(100deg,#03132d,#0753b4 55%,#087de5)!important;border-bottom:3px solid #159dff!important;box-shadow:inset 0 -12px 22px #168bff44!important}
-.power-ranking-panel .ranking-banner>span:first-child{font-size:48px!important}
-.power-ranking-panel .ranking-banner strong{font-size:clamp(28px,2.4vw,42px)!important;font-weight:1000!important}
-.power-ranking-panel .reaction-ranking-table-head{flex:0 0 58px;display:grid;grid-template-columns:.9fr 1.5fr .9fr;align-items:center;text-align:center;margin:10px 18px 8px;border-radius:16px;background:#0b1422;color:#e7f1ff;font-size:22px;font-weight:950}
-.power-ranking-panel #powerRankList{display:flex;flex-direction:column;gap:8px;margin:0;padding:0 18px;list-style:none;overflow:hidden}
-.power-ranking-panel #powerRankList li{display:grid;grid-template-columns:92px minmax(0,1fr) 120px;align-items:center;gap:10px;min-height:80px;padding:10px 16px;border:1px solid #334b69;border-radius:18px;background:linear-gradient(100deg,#111e31,#081321);color:#fff;font-size:clamp(20px,1.8vw,30px)}
-.power-ranking-panel #powerRankList .rank-no{text-align:center;font-weight:1000;color:#dbeafe}
-.power-ranking-panel #powerRankList .rank-name-edit{justify-self:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:1000}
-.power-ranking-panel #powerRankList .rank-time{justify-self:center;font-size:clamp(22px,2vw,32px);font-weight:1000;white-space:nowrap}
-.power-ranking-panel #powerRankList li.empty-slot{opacity:.48}
-.power-arena .power-bottom{flex:0 0 116px!important;min-height:116px!important;max-height:116px!important;padding:8px 14px!important;gap:14px!important;border:3px solid #7697bd!important;border-radius:24px!important;background:linear-gradient(90deg,#030914,#07162a,#030914)!important;box-shadow:0 0 20px #168bff88!important}
-.power-arena .power-bottom .power-ready-button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;min-height:0!important;border:3px solid #168fff!important;border-radius:20px!important;background:linear-gradient(90deg,#091a32,#07152b,#091a32)!important;box-shadow:0 0 18px #168bffbb,inset 0 0 24px #168bff44!important;color:#fff!important;font-size:clamp(38px,4.4vw,68px)!important;font-weight:1000!important}
-.power-arena .power-bottom .power-ready-button.waiting{border-color:#00f58b!important;background:linear-gradient(90deg,#004d2c,#062e24)!important;box-shadow:0 0 22px #00e77b!important}
-.power-arena .power-bottom .power-ready-button.done{border-color:#ffe02e!important;background:linear-gradient(90deg,#4b3a08,#1b1b16)!important;color:#ffdf4d!important}
-@media(max-width:1100px){.power-arena .power-dashboard{grid-template-columns:1fr!important;overflow:auto!important}.power-arena .power-main-card{min-height:520px!important}.power-arena #powerCue{min-height:240px}.power-arena .power-ranking-panel{min-height:480px!important}}
-
+/* Kick Power reuses the personal reaction layout; only its content and colors change. */
+.power-arena .power-dashboard{grid-template-columns:minmax(0,1.2fr) minmax(340px,.9fr)}
+.power-arena .power-main-card{display:flex;flex-direction:column}
+.power-arena #powerPlayerNameWrap{display:flex;align-items:center;gap:14px;width:100%;max-width:none;min-height:100px;margin:0;padding:12px 18px;border:2px solid #536f91;border-radius:22px;background:linear-gradient(100deg,#101d31,#081323)}
+.power-arena #powerPlayerNameWrap label{flex:0 0 auto;color:#fff;font-size:22px;font-weight:950;white-space:nowrap}
+.power-arena #powerPlayerNameWrap input{flex:1;min-width:0;margin:0;padding:8px 10px;border:0;background:transparent;color:#fff;font-size:clamp(30px,3.2vw,52px);font-weight:1000}
+.power-arena #powerCue{flex:1 1 auto;min-height:0;width:100%;margin:0;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:3px solid #168bff;border-radius:24px;background:linear-gradient(145deg,#063d8e,#061a3e 58%,#03122d);color:#fff;box-shadow:0 0 18px #168bff77,inset 0 0 35px #0875ff44;cursor:pointer;overflow:hidden;text-align:center}
+.power-arena #powerCueLabel{font-size:clamp(38px,5vw,76px);font-weight:1000;line-height:1.05;text-shadow:0 0 18px #5aa8ff}
+.power-arena #powerScore{font-size:clamp(64px,9vw,142px);font-weight:1000;line-height:1;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 18px #4c9dff}
+.power-arena #powerCueUnit{font-size:clamp(18px,2vw,28px);color:#c6ddff}
+.power-arena #powerPeakValue,.power-arena #powerResultMessage{font-size:clamp(13px,1.2vw,18px);font-weight:800;color:#c6ddff}
+.power-arena #powerCue.preparing{border-color:#00f58b;background:linear-gradient(145deg,#005b31,#087b42 58%,#034321);box-shadow:0 0 22px #00e77b99,inset 0 0 36px #00e77b44}
+.power-arena #powerCue.done{border-color:#ffe02e;background:linear-gradient(145deg,#4b3a08,#1b1b16);box-shadow:0 0 18px #ffd52b99;color:#ffdf4d}
+.power-arena #powerCue:disabled{opacity:1;cursor:default}
+.power-arena .power-ranking-panel{padding:0!important;display:flex;flex-direction:column;overflow:hidden}
+.power-arena .power-ranking-panel .ranking-banner{height:92px!important;min-height:92px!important;justify-content:center!important;background:linear-gradient(100deg,#03132d,#0753b4 55%,#087de5)!important;border-bottom:3px solid #159dff!important}
+.power-arena .power-ranking-panel .ranking-banner strong{font-size:clamp(26px,2.4vw,42px)!important}
+.power-arena .power-ranking-panel #powerRankList{display:flex;flex-direction:column;gap:8px;margin:0;padding:0 18px;list-style:none;overflow:hidden}
+.power-arena .power-ranking-panel #powerRankList li{display:grid;grid-template-columns:92px minmax(0,1fr) 120px;align-items:center;gap:10px;min-height:80px;padding:10px 16px;border:1px solid #334b69;border-radius:18px;background:linear-gradient(100deg,#111e31,#081321);color:#fff;font-size:clamp(20px,1.8vw,30px)}
+.power-arena .power-ranking-panel #powerRankList .rank-no{text-align:center;font-weight:1000;color:#dbeafe}
+.power-arena .power-ranking-panel #powerRankList .rank-name-edit{justify-self:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:1000}
+.power-arena .power-ranking-panel #powerRankList .rank-time{justify-self:center;font-size:clamp(22px,2vw,32px);font-weight:1000;white-space:nowrap}
+.power-arena .power-ranking-panel #powerRankList li.empty-slot{opacity:.48}
+.power-arena #clearPower{align-self:center;flex:0 0 auto}
+@media(max-width:1100px){.power-arena .power-main-card{min-height:440px!important}.power-arena #powerCue{min-height:240px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3323,24 +3298,25 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
  </div>
  <div class="reaction-dashboard power-dashboard">
   <section class="reaction-main-card power-main-card">
-   <div id="powerPlayerNameWrap" class="personal-name-wrap power-name-wrap">
+   <div id="powerPlayerNameWrap" class="personal-name-wrap">
     <label for="powerPlayerName">참가자 이름</label>
-    <input id="powerPlayerName" type="text" maxlength="16" placeholder="이름을 입력하세요" autocomplete="off">
+    <input id="powerPlayerName" type="text" maxlength="16" placeholder="참가자 이름" autocomplete="off">
    </div>
-   <div id="powerScorePanel" class="power-score-display">
-    <span>이번 발차기 점수</span>
+   <button id="powerCue" type="button" class="personal-reaction-trigger power-cue">
+    <span id="powerCueLabel">터치하여 측정 시작</span>
     <strong id="powerScore">—</strong>
-    <small>점</small>
-    <div id="powerPeakValue" class="power-peak">충격값: — m/s²</div>
-    <div class="power-best-line">개인 최고기록 <b id="powerBestScore">—</b></div>
-    <p id="powerResultMessage" class="sub">미트에 휴대폰을 단단히 고정한 뒤 READY를 눌러주세요.</p>
-   </div>
-   <button id="powerCue" type="button" class="personal-reaction-trigger power-ready-button standby">READY</button>
+    <small id="powerCueUnit">점</small>
+    <span id="powerPeakValue" class="power-peak">충격값: — m/s²</span>
+    <span id="powerResultMessage" class="power-result-message">미트에 휴대폰을 고정한 뒤 터치하세요.</span>
+   </button>
+   <button id="clearPower" class="secondary clear-reaction" type="button">이번 기록 초기화</button>
   </section>
   <aside class="card ranking-panel reaction-ranking-panel power-ranking-panel">
-   <div class="ranking-banner"><span>🏆</span><strong>Kick Power TOP 5</strong></div>
+   <div class="ranking-banner"><span>🏆</span><strong>Kick Power TOP 5</strong><span class="rank-sort">높은 순</span></div>
    <div class="reaction-ranking-table-head"><span>순위</span><span>이름</span><span>기록</span></div>
    <ol id="powerRankList" class="rank-list"></ol>
+   <div class="rank-actions"><button id="resetPowerRankings" class="secondary" type="button">순위표 초기화</button></div>
+   <p class="rank-note">최고 기록은 이 PC 브라우저에 저장됩니다.</p>
   </aside>
  </div>
  <div id="powerConfetti" class="power-confetti hidden" aria-hidden="true"></div>
@@ -4444,9 +4420,7 @@ function showPowerMode(){
   backSlot.appendChild($('navSettings'));backSlot.appendChild($('navReset'));
  }
  $('powerScore').textContent='—';$('powerPeakValue').textContent='충격값: — m/s²';$('powerResultMessage').textContent='미트에 휴대폰을 단단히 고정한 뒤 READY를 눌러주세요.';
- $('powerCue').textContent='READY';$('powerCue').className='personal-reaction-trigger power-ready-button standby';$('powerCue').disabled=false;
- $('powerBestScore').textContent='—';
- const n=$('powerPlayerName').value.trim();if(n&&powerBestByName[n])$('powerBestScore').textContent=Number(powerBestByName[n].score).toLocaleString('ko-KR');
+ $('powerCueLabel').textContent='터치하여 측정 시작';$('powerScore').textContent='—';$('powerCueUnit').textContent='점';$('powerCue').className='personal-reaction-trigger power-cue standby';$('powerCue').disabled=false;
  renderPowerRanking();
  document.querySelectorAll('.dashboard-nav .nav-pill').forEach(b=>b.classList.remove('active'));
 }
@@ -4462,7 +4436,7 @@ function startPowerReady(){
  if(!selectedMode||selectedMode!=='personal')return;
  if(powerCollectTimer){clearTimeout(powerCollectTimer);powerCollectTimer=null;}
  const id=randomRoomId();powerPeak=0;powerCollectUntil=0;powerSubmitted=false;
- $('powerCue').disabled=true;$('powerCue').textContent='READY';$('powerCue').className='personal-reaction-trigger power-ready-button waiting';
+ $('powerCue').disabled=true;$('powerCueLabel').textContent='READY';$('powerCue').className='personal-reaction-trigger power-cue preparing';$('powerScore').textContent='측정 대기';$('powerCueUnit').textContent='발차기를 해주세요';
  $('powerResultMessage').textContent='측정 대기 중! 미트에 발차기하세요. (센서 감지 기준 2.2 m/s²)';playPowerBell();
  roomRef.child('powerRound').set({active:true,id,startAt:getServerNow(),playerName:$('powerPlayerName').value.trim()||'이름 미입력'});
 }
@@ -4473,9 +4447,9 @@ function finishPowerResult(v){
  const name=String(v.playerName||$('powerPlayerName').value.trim()||'이름 미입력');
  const prev=powerBestByName[name]?Number(powerBestByName[name].score):0;
  $('powerScore').textContent=score.toLocaleString('ko-KR');$('powerPeakValue').textContent='충격값: '+peak.toFixed(2)+' m/s²';
- if(score>prev){powerBestByName[name]={score,peak,at:Date.now()};localStorage.setItem('superkidsKickPowerBestV1',JSON.stringify(powerBestByName));$('powerBestScore').textContent=score.toLocaleString('ko-KR');$('powerResultMessage').textContent='개인 최고기록 갱신! 축하합니다!';renderPowerRanking();launchPowerConfetti();}
- else{$('powerBestScore').textContent=prev?prev.toLocaleString('ko-KR'):'—';$('powerResultMessage').textContent='측정 완료! 다시 도전해 보세요.';}
- $('powerCue').disabled=false;$('powerCue').textContent='다시 측정';$('powerCue').className='personal-reaction-trigger power-ready-button done';
+ if(score>prev){powerBestByName[name]={score,peak,at:Date.now()};localStorage.setItem('superkidsKickPowerBestV1',JSON.stringify(powerBestByName));$('powerResultMessage').textContent='개인 최고기록 갱신! 축하합니다!';renderPowerRanking();launchPowerConfetti();}
+ else{$('powerResultMessage').textContent='측정 완료! 다시 도전해 보세요.';}
+ $('powerCue').disabled=false;$('powerCueLabel').textContent='터치하여 다시 측정';$('powerCue').className='personal-reaction-trigger power-cue done';$('powerScore').textContent=score.toLocaleString('ko-KR');$('powerCueUnit').textContent='점';
  roomRef.child('powerRound').update({active:false,finishedAt:getServerNow()});
 }
 try{powerBestByName=JSON.parse(localStorage.getItem('superkidsKickPowerBestV1')||'{}')||{}}catch(e){powerBestByName={}}
@@ -4486,8 +4460,21 @@ function renderPowerRanking(){
  rows.forEach(([name,rec],i)=>{const li=document.createElement('li');li.innerHTML='<span class="rank-no">'+(i+1)+'</span><span class="rank-name-edit"></span><span class="rank-time"></span>';li.querySelector('.rank-name-edit').textContent=name;li.querySelector('.rank-time').textContent=Number(rec.score||0).toLocaleString('ko-KR');list.appendChild(li);});
  for(let i=rows.length;i<5;i++){const li=document.createElement('li');li.className='empty-slot';li.innerHTML='<span class="rank-no">'+(i+1)+'</span><span class="rank-name-edit">—</span><span class="rank-time">—</span>';list.appendChild(li);}
 }
-$('powerPlayerName').addEventListener('input',()=>{const n=$('powerPlayerName').value.trim();$('powerBestScore').textContent=n&&powerBestByName[n]?Number(powerBestByName[n].score).toLocaleString('ko-KR'):'—'});
+
 $('powerCue').addEventListener('click',startPowerReady);
+$('clearPower').addEventListener('click',()=>{
+ if(powerCollectTimer){clearTimeout(powerCollectTimer);powerCollectTimer=null;}
+ powerCollectUntil=0;powerPeak=0;powerSubmitted=false;
+ $('powerCue').disabled=false;$('powerCue').className='personal-reaction-trigger power-cue standby';
+ $('powerCueLabel').textContent='터치하여 측정 시작';$('powerScore').textContent='—';$('powerCueUnit').textContent='점';
+ $('powerPeakValue').textContent='충격값: — m/s²';$('powerResultMessage').textContent='이번 측정 결과를 초기화했습니다.';
+ if(roomRef)roomRef.child('powerRound').update({active:false});
+});
+$('resetPowerRankings').addEventListener('click',()=>{
+ if(!confirm('Kick Power 순위 기록을 모두 초기화할까요?'))return;
+ powerBestByName={};localStorage.removeItem('superkidsKickPowerBestV1');renderPowerRanking();
+
+});
 function showMode(mode){
  restoreHeaderElements();
  hide('homeScreen');document.body.classList.add('dashboard-active');
