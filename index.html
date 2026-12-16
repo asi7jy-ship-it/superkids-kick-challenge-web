@@ -1783,27 +1783,27 @@ html,body{background:#020711!important}
 .reaction-arena.team-mode #reactionCuePersonal{display:none!important}
 
 
-/* v5.28 Kick Power - independent personal-only mode */
-.power-arena{position:relative;gap:12px}
-.power-arena .power-dashboard{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.power-result-card{width:min(900px,100%);min-height:0;padding:clamp(20px,3vw,42px);border:1px solid #29405e;border-radius:26px;background:linear-gradient(145deg,#111d31,#080f1d);box-shadow:0 14px 42px #0007;text-align:center}
-.power-result-card label{display:block;text-align:left;color:#d5e4f8;font-size:16px}
-.power-result-card input{max-width:420px;background:#0b1424;color:#fff;border:1px solid #405574;font-size:20px;text-align:center}
-.power-score-label{margin-top:16px;color:#9fb2ce;font-size:clamp(18px,2vw,26px);font-weight:800}
-.power-score{font-size:clamp(76px,13vw,170px);line-height:1.05;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 24px #38a9ff66}
-.power-peak{font-size:clamp(15px,1.7vw,22px);color:#a9bdd8;margin-top:8px}
-.power-best-line{margin:18px auto 8px;color:#dbeafe;font-size:clamp(17px,1.8vw,24px)}
-.power-best-line strong{color:#ffe66d;font-size:1.3em;margin-left:8px}
-.power-result-card .sub{color:#aabbd2}
-.power-bottom{flex:0 0 30vh;min-height:180px;max-height:280px;padding:14px;background:#101827;border:1px solid #29364c}
-.power-ready-button{width:100%;height:100%;min-height:150px;border:3px solid #ff5363;border-radius:22px;background:linear-gradient(145deg,#9f1729,#5d0d1c);color:#fff;font-size:clamp(60px,10vw,130px);font-weight:1000;letter-spacing:.04em;box-shadow:0 0 24px #ff315f55;cursor:pointer}
+/* v5.28.1 Kick Power: match the personal reaction-screen proportions */
+.power-arena{position:relative;gap:12px;min-height:0}
+.power-arena .power-dashboard{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;justify-content:center}
+.power-result-card{width:100%;max-width:none;min-height:0;padding:clamp(14px,2vh,24px) clamp(18px,2vw,30px);border:1px solid #29405e;border-radius:20px;background:linear-gradient(145deg,#111d31,#080f1d);box-shadow:0 14px 42px #0007;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.power-result-card label{display:block;text-align:center;color:#d5e4f8;font-size:14px}
+.power-result-card input{width:min(360px,80%);max-width:360px;background:#0b1424;color:#fff;border:1px solid #405574;font-size:18px;text-align:center;margin:2px auto 8px}
+.power-score-label{margin-top:4px;color:#9fb2ce;font-size:clamp(17px,1.8vw,23px);font-weight:800}
+.power-score{font-size:clamp(64px,10vw,132px);line-height:1.02;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 24px #38a9ff66}
+.power-peak{font-size:clamp(14px,1.4vw,19px);color:#a9bdd8;margin-top:3px}
+.power-best-line{margin:8px auto 2px;color:#dbeafe;font-size:clamp(16px,1.6vw,21px)}
+.power-best-line strong{color:#ffe66d;font-size:1.25em;margin-left:8px}
+.power-result-card .sub{color:#aabbd2;margin:3px 0 0}
+.power-bottom{flex:0 0 16vh;min-height:105px;max-height:155px;margin-top:0;padding:9px;background:#101827;border:1px solid #29364c;border-radius:16px}
+.power-ready-button{width:100%;height:100%;min-height:85px;border:3px solid #ff5363;border-radius:16px;background:linear-gradient(145deg,#9f1729,#5d0d1c);color:#fff;font-size:clamp(42px,6vw,76px);font-weight:1000;letter-spacing:.04em;box-shadow:0 0 24px #ff315f55;cursor:pointer}
 .power-ready-button.waiting{border-color:#27e98b;background:linear-gradient(145deg,#087a43,#034526);box-shadow:0 0 26px #00ef8c66}
-.power-ready-button.done{border-color:#ffe66d;background:linear-gradient(145deg,#806000,#4d3900);box-shadow:0 0 22px #ffe66d55;font-size:clamp(38px,6vw,76px)}
+.power-ready-button.done{border-color:#ffe66d;background:linear-gradient(145deg,#806000,#4d3900);box-shadow:0 0 22px #ffe66d55;font-size:clamp(28px,4vw,48px)}
 .power-ready-button:disabled{opacity:1;cursor:default}
 .power-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .power-confetti i{position:absolute;top:-20px;width:10px;height:18px;animation:powerFall 2.2s ease-in forwards}
 @keyframes powerFall{to{transform:translateY(105vh) rotate(720deg);opacity:.1}}
-@media(max-width:800px){.power-result-card{padding:18px}.power-bottom{flex-basis:220px;max-height:none}.power-arena{overflow:auto}.power-arena .power-dashboard{min-height:360px}}
+@media(max-width:800px){.power-result-card{padding:14px}.power-bottom{flex-basis:110px;min-height:90px;max-height:120px}.power-arena{overflow:auto}.power-arena .power-dashboard{min-height:300px}.power-score{font-size:clamp(58px,15vw,100px)}}
 
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -3349,7 +3349,7 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const role=params.get('role'), roomId=params.get('room');
-let selectedMode='team'; let liveClockHandle=null; let personalAttemptNo=0; let powerRound={active:false,id:null}; let powerPeak=0,powerCollectUntil=0,powerSubmitted=false,powerBaseline={x:0,y:0,z:9.81}; let powerBestByName={};
+let selectedMode='team'; let liveClockHandle=null; let personalAttemptNo=0; let powerRound={active:false,id:null}; let powerPeak=0,powerCollectUntil=0,powerSubmitted=false,powerCollectTimer=null,powerBaseline={x:0,y:0,z:9.81}; let powerBestByName={};
 const PERSONAL_RANK_KEY='superkidsPersonalReactionLeaderboardV1'; let personalRanking=[];
 const PERSONAL_SPEED_RANK_KEY='superkidsPersonalSpeedLeaderboardV1'; let personalSpeedRanking=[];
 const CFGKEY='superkidsKickFirebaseConfigV2';
@@ -3909,8 +3909,20 @@ function onMotion(e){
  }
  const now=Date.now()+serverTimeOffset;
  if(role==='solo'&&powerRound.active&&!powerSubmitted&&now>=powerRound.startAt){
-  if(powerCollectUntil===0&&dynamicAccel>=3.5){powerCollectUntil=now+140;powerPeak=dynamicAccel;}
-  else if(powerCollectUntil>0){powerPeak=Math.max(powerPeak,dynamicAccel);if(now>=powerCollectUntil){powerSubmitted=true;const score=Math.round(powerPeak*1000);roomRef.child('powerResult').set({id:powerRound.id,score,peakAccel:powerPeak,playerName:powerRound.playerName||'',createdAt:getServerNow()});roomRef.child('powerRound').update({active:false});}}
+  // Start collecting on the first valid impact, then finalize by timer even if the phone emits no further motion events.
+  const POWER_IMPACT_THRESHOLD=2.2; // Initial test threshold; tune against real mitt impacts.
+  if(powerCollectUntil===0&&dynamicAccel>=POWER_IMPACT_THRESHOLD){
+   powerCollectUntil=now+220;powerPeak=dynamicAccel;
+   if(powerCollectTimer)clearTimeout(powerCollectTimer);
+   const roundId=powerRound.id;
+   powerCollectTimer=setTimeout(()=>{
+    if(powerSubmitted||!powerRound.active||powerRound.id!==roundId)return;
+    powerSubmitted=true;
+    const score=Math.round(powerPeak*1000);
+    roomRef.child('powerResult').set({id:roundId,score,peakAccel:powerPeak,playerName:powerRound.playerName||'',createdAt:getServerNow()});
+    roomRef.child('powerRound').update({active:false});
+   },240);
+  }else if(powerCollectUntil>0){powerPeak=Math.max(powerPeak,dynamicAccel);}
   return;
  }
 
@@ -4388,9 +4400,10 @@ function launchPowerConfetti(){
 }
 function startPowerReady(){
  if(!selectedMode||selectedMode!=='personal')return;
+ if(powerCollectTimer){clearTimeout(powerCollectTimer);powerCollectTimer=null;}
  const id=randomRoomId();powerPeak=0;powerCollectUntil=0;powerSubmitted=false;
  $('powerCue').disabled=true;$('powerCue').textContent='READY';$('powerCue').className='power-ready-button waiting';
- $('powerResultMessage').textContent='측정 대기 중! 미트에 발차기하세요.';playPowerBell();
+ $('powerResultMessage').textContent='측정 대기 중! 미트에 발차기하세요. (센서 감지 기준 2.2 m/s²)';playPowerBell();
  roomRef.child('powerRound').set({active:true,id,startAt:getServerNow(),playerName:$('powerPlayerName').value.trim()||'이름 미입력'});
 }
 function finishPowerResult(v){
