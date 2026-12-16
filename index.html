@@ -25,6 +25,10 @@ label{font-size:13px;font-weight:700;color:#475569}.row{display:flex;gap:8px;fle
 .mutedline{border-top:1px solid #e2e8f0;margin:14px 0}
 .mobile{max-width:560px;margin:4vh auto;text-align:center}.mobile .card{padding:22px}
 .mode-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+/* Personal mode selector: three equal stacked choices */
+#homeScreen .mode-pick{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;flex:1;min-height:0;margin-top:16px}
+#homeScreen .mode-choice{min-height:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#homeScreen .power-mode-choice{border-color:#16a879;background:linear-gradient(135deg,#073d32,#101c2b);color:#fff}
 .mode-choice{padding:20px 14px;border:2px solid #dbe3ef;border-radius:16px;background:#fff;color:#172033;text-align:center;cursor:pointer}
 .mode-choice strong{display:block;font-size:20px;margin-bottom:6px}.mode-choice span{font-size:13px;color:#64748b}
 .mode-choice:focus,.mode-choice:hover{border-color:#64748b}
@@ -1782,14 +1786,6 @@ html,body{background:#020711!important}
 /* v5.27.1: hide the personal-only start/timer strip in team reaction mode */
 .reaction-arena.team-mode #reactionCuePersonal{display:none!important}
 
-
-/* Kick Power: third personal mode choice only */
-#homeScreen .mode-pick{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;gap:12px!important;flex:1 1 auto!important;min-height:0!important;margin:0!important}
-#homeScreen .mode-choice{min-height:0!important;padding:14px!important}
-#reactionScreen.power-mode .personal-reaction-trigger{background:linear-gradient(145deg,#8b1723,#bd2435)!important;border-color:#ff5265!important}
-#reactionScreen.power-mode .personal-reaction-trigger.preparing{background:linear-gradient(145deg,#08743e,#10a65c)!important;border-color:#28ef9a!important}
-#reactionScreen.power-mode .personal-reaction-trigger.power-new-record{background:linear-gradient(145deg,#5a4700,#927100)!important;border-color:#ffe04a!important}
-#homeScreen .power-mode-choice{border-color:#18c98b!important;background:linear-gradient(135deg,#073d32,#101c2b)!important}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3311,9 +3307,7 @@ QRCode.CorrectLevel=Levels;window.QRCode=QRCode;
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const role=params.get('role'), roomId=params.get('room');
-let selectedMode='team'; let selectedTestMode='reaction'; let liveClockHandle=null; let personalAttemptNo=0;
-const PERSONAL_POWER_RANK_KEY='superkidsPersonalKickPowerLeaderboardV1'; let personalPowerRanking=[];
-let powerArmed=false,powerAttemptId=null,powerHitHandled=false,powerPeakValue=0,powerAttemptTimeout=null;
+let selectedMode='team'; let liveClockHandle=null; let personalAttemptNo=0;
 const PERSONAL_RANK_KEY='superkidsPersonalReactionLeaderboardV1'; let personalRanking=[];
 const PERSONAL_SPEED_RANK_KEY='superkidsPersonalSpeedLeaderboardV1'; let personalSpeedRanking=[];
 const CFGKEY='superkidsKickFirebaseConfigV2';
@@ -3731,82 +3725,6 @@ function renderPersonalRanking(){
  }
 }
 
-
-function loadPersonalPowerRanking(){
- try{const saved=JSON.parse(localStorage.getItem(PERSONAL_POWER_RANK_KEY)||'[]');personalPowerRanking=Array.isArray(saved)?saved:[]}catch(e){personalPowerRanking=[];}
- renderPersonalPowerRanking();
-}
-function savePersonalPowerRanking(){
- personalPowerRanking.sort((a,b)=>Number(b.score)-Number(a.score));
- personalPowerRanking=personalPowerRanking.slice(0,10);
- localStorage.setItem(PERSONAL_POWER_RANK_KEY,JSON.stringify(personalPowerRanking));
- renderPersonalPowerRanking();
-}
-function renderPersonalPowerRanking(){
- const list=$('soloRankList');if(!list)return;list.innerHTML='';
- for(let i=0;i<5;i++){
-  const item=personalPowerRanking[i]||null;
-  const li=document.createElement('li');if(item&&i===0)li.classList.add('latest-record');if(!item)li.classList.add('empty-slot');
-  const no=document.createElement('span');no.className='rank-no';no.textContent=String(i+1).padStart(2,'0');no.dataset.medal=['🥇','🥈','🥉'][i]||'';
-  const name=document.createElement('button');name.type='button';name.className='rank-name-edit';name.textContent=item?(item.name||'이름 미입력'):'—';
-  if(item){name.title='클릭해서 이름 변경';name.onclick=()=>{const v=prompt('참가자 이름을 변경하세요.',item.name||'');if(v!==null){item.name=v.trim();savePersonalPowerRanking();}};}else name.disabled=true;
-  const score=document.createElement('strong');score.className='rank-time';score.textContent=item?Number(item.score).toLocaleString('ko-KR')+'점':'—';
-  li.append(no,name,score);list.append(li);
- }
-}
-function startPowerAttempt(){
- if(powerArmed||powerAttemptTimeout)return;
- const name=$('reactionSoloName').value.trim();
- powerAttemptId=randomRoomId();powerHitHandled=false;powerPeakValue=0;powerArmed=true;
- $('reactionCuePersonalLabel').textContent='READY';
- $('liveReactionTimePersonal').textContent='발차기 대기';
- $('reactionCuePersonalUnit').textContent='';
- $('reactionCuePersonal').className='personal-reaction-trigger preparing';
- $('reactionCuePersonal').disabled=true;
- playReactionGoSound();
- roomRef.child('powerCue').set({id:powerAttemptId,active:true,playerName:name,startedAt:firebase.database.ServerValue.TIMESTAMP});
- powerAttemptTimeout=setTimeout(()=>{
-  if(!powerHitHandled){
-   powerArmed=false;roomRef.child('powerCue').set({active:false});
-   $('reactionCuePersonalLabel').textContent='다시 측정하려면 터치';
-   $('liveReactionTimePersonal').textContent='감지되지 않음';
-   $('reactionCuePersonalUnit').textContent='';
-   $('reactionCuePersonal').className='personal-reaction-trigger power-standby';
-   $('reactionCuePersonal').disabled=false;
-  }
-  powerAttemptTimeout=null;
- },10000);
-}
-function finishPowerAttempt(hit){
- if(selectedTestMode!=='power'||powerHitHandled||!hit)return;
- if(powerAttemptTimeout){clearTimeout(powerAttemptTimeout);powerAttemptTimeout=null;}
- powerHitHandled=true;powerArmed=false;
- const magnitude=Number(hit.magnitude)||0;
- const score=Math.max(0,Math.round(magnitude*1000));
- const name=String(hit.playerName||$('reactionSoloName').value||'').trim();
- const previousTop=personalPowerRanking.length?Math.max(...personalPowerRanking.map(x=>Number(x.score)||0)):0;
- personalPowerRanking.push({name,score,createdAt:Date.now(),attemptId:powerAttemptId});
- savePersonalPowerRanking();
- $('reactionCuePersonalLabel').textContent=score>previousTop?'NEW RECORD!':'측정 완료';
- $('liveReactionTimePersonal').textContent=score.toLocaleString('ko-KR');
- $('reactionCuePersonalUnit').textContent='점';
- $('reactionCuePersonal').className='personal-reaction-trigger'+(score>previousTop?' power-new-record':' power-standby');
- $('reactionCuePersonal').disabled=false;
- $('reactionRankingPanel').querySelector('.rank-note').textContent='충격값: '+magnitude.toFixed(2)+' m/s² · 최고 점수 순';
- roomRef.child('powerCue').set({active:false});
- if(score>previousTop)showPowerConfetti();
-}
-function showPowerConfetti(){
- const overlay=$('winnerOverlay');if(!overlay)return;
- $('winnerTeam').textContent='KICK POWER';
- $('winnerPlayer').textContent='NEW RECORD!';
- $('winnerTime').textContent=Number(personalPowerRanking[0]?.score||0).toLocaleString('ko-KR')+'점';
- $('winnerRankOne').classList.remove('hidden');
- $('winnerConfetti').innerHTML='';
- const colors=['#ffd43b','#ffffff','#ff6b6b','#74c0fc','#69db7c','#da77f2'];
- for(let i=0;i<120;i++){const piece=document.createElement('i');piece.className='confetti-piece';piece.style.left=(Math.random()*100)+'%';piece.style.background=colors[i%colors.length];piece.style.setProperty('--fall',(2.2+Math.random()*2.2)+'s');piece.style.setProperty('--drift',((Math.random()-.5)*240)+'px');$('winnerConfetti').appendChild(piece);}
- overlay.className='winner-overlay';overlay.classList.remove('hidden');
-}
 function loadPersonalSpeedRanking(){try{const v=JSON.parse(localStorage.getItem(PERSONAL_SPEED_RANK_KEY)||'[]');personalSpeedRanking=Array.isArray(v)?v:[]}catch(e){personalSpeedRanking=[];}renderPersonalSpeedRanking();}
 function renderPersonalSpeedRanking(){
  const list=$('soloSpeedRankList');if(!list)return;list.innerHTML='';
@@ -3910,12 +3828,6 @@ function startPhone(c){
    // Convert the shared Firebase server deadline into this phone's monotonic clock.
    reactionPerfFireAt=performance.now()+(reactionSignalAt-(Date.now()+serverTimeOffset));
   });
-  roomRef.child('powerCue').on('value',snap=>{
-   const cue=snap.val()||{};
-   powerArmed=role==='solo'&&!!cue.active&&!!cue.id;
-   powerAttemptId=cue.id||null;
-   powerHitHandled=false;
-  });
   // PC가 시작한 10초 측정 구간만 스마트폰 센서가 점수를 올리도록 동기화
   roomRef.child('round').on('value',snap=>{
    const v=snap.val()||{};
@@ -3952,12 +3864,6 @@ function onMotion(e){
  const now=Date.now()+serverTimeOffset;
  const hit=magnitude>=threshold && now-lastHitAt>=200;
 
- // Kick Power: accept one peak acceleration sample per READY attempt.
- if(role==='solo' && powerArmed && !powerHitHandled && magnitude>=reactionThreshold && now-lastHitAt>=400){
-  powerHitHandled=true;powerArmed=false;lastHitAt=now;
-  roomRef.child('powerHit').set({id:powerAttemptId,magnitude,playerName:'',eventServerTime:getMotionEventServerTime(e),threshold:reactionThreshold});
-  return;
- }
  // PC POWER settings control speed-kick counting; reaction mode keeps its previous threshold.
  if(magnitude>=reactionThreshold && reactionArmed && !reactionSubmitted && reactionSignalAt>0){
   // The PC display and phone hit both use the same Firebase server-time origin.
@@ -4080,10 +3986,6 @@ function startPC(c,mode='team'){
     }else if(r==='solo'){$('soloReaction').textContent='--'}else{$(r+'Reaction').textContent='--'}
    });
   });
-  roomRef.child('powerHit').on('value',snap=>{
-   const hit=snap.val();
-   if(hit&&hit.id===powerAttemptId&&Number.isFinite(Number(hit.magnitude)))finishPowerAttempt(hit);
-  });
   roomRef.child('players').onDisconnect().cancel();
   status('클라우드 연결됨');
   $('start10').onclick=startTenSeconds;
@@ -4106,7 +4008,7 @@ function startPC(c,mode='team'){
    }
    if(teamReactionStage==='standby')advanceTeamReactionStage();
   };
-  $('reactionCuePersonal').onclick=()=>{if(selectedMode==='personal'){if(selectedTestMode==='power')startPowerAttempt();else startReaction();}};
+  $('reactionCuePersonal').onclick=()=>{if(selectedMode==='personal')startReaction();};
   document.querySelectorAll('.duration-btn').forEach(btn=>btn.onclick=()=>{
    if(roundActive)return;
    selectedDuration=Number(btn.dataset.seconds)||10;
@@ -4143,7 +4045,6 @@ function startPC(c,mode='team'){
   loadTeamSpeedStats();
   loadTeamReactionStats();
   loadPersonalRanking();
-  loadPersonalPowerRanking();
   loadPersonalSpeedRanking();
   loadReactionPlayerNames();
   loadReactionTeamNames();
@@ -4154,10 +4055,6 @@ function startPC(c,mode='team'){
   $('reactionBlueName').addEventListener('change',saveReactionPlayerNames);
   $('reactionSoloName').addEventListener('change',()=>{});
   $('resetRankings').onclick=()=>{
-   if(selectedTestMode==='power'){
-    if(!confirm('Kick Power TOP 5 기록을 초기화할까요?'))return;
-    personalPowerRanking=[];localStorage.removeItem(PERSONAL_POWER_RANK_KEY);renderPersonalPowerRanking();return;
-   }
    if(!confirm('RED, BLUE, 전체 TOP 5 기록을 모두 초기화할까요?'))return;
    rankingData={red:[],blue:[],all:[]};personalRanking=[];personalSpeedRanking=[];localStorage.removeItem(PERSONAL_RANK_KEY);localStorage.removeItem(PERSONAL_SPEED_RANK_KEY);renderPersonalRanking();renderPersonalSpeedRanking();seenReactionResults.clear();
    reactionAttemptNo=0;
@@ -4167,14 +4064,6 @@ function startPC(c,mode='team'){
   };
   // v5.24.2: reactionCue handler is assigned once above; do not overwrite it here.
   $('clearReaction').onclick=()=>{
-   if(selectedTestMode==='power'){
-    if(powerAttemptTimeout){clearTimeout(powerAttemptTimeout);powerAttemptTimeout=null;}
-    powerArmed=false;powerHitHandled=true;roomRef.child('powerCue').set({active:false});
-    $('reactionCuePersonalLabel').textContent='READY';$('liveReactionTimePersonal').textContent='—';$('reactionCuePersonalUnit').textContent='점';
-    $('reactionCuePersonal').className='personal-reaction-trigger power-standby';$('reactionCuePersonal').disabled=false;
-    $('reactionRankingPanel').querySelector('.rank-note').textContent='최고 기록은 이 PC 브라우저에 저장됩니다.';
-    return;
-   }
    if(reactionTimeout)clearTimeout(reactionTimeout);
    roomRef.child('reaction').set(null);roomRef.child('cue').set(null);
    $('reactionRedName').value='';$('reactionBlueName').value='';
@@ -4425,9 +4314,8 @@ function showHome(){
 function showMode(mode){
  restoreHeaderElements();
  hide('homeScreen');document.body.classList.add('dashboard-active');
- document.body.classList.toggle('reaction-dashboard-active',mode==='reaction'||mode==='power');
+ document.body.classList.toggle('reaction-dashboard-active',mode==='reaction');
  const activeScreen=mode==='speed'?'speedScreen':'reactionScreen';
- selectedTestMode=mode==='power'?'power':mode;
  const titlebar=$(activeScreen).querySelector('.screen-titlebar');
  if(titlebar){
   const titleSlot=$('headerScreenTitle'),backSlot=$('headerBackHome');
@@ -4445,10 +4333,8 @@ function showMode(mode){
  $('speedScreen').classList.toggle('team-mode',!personal);
  $('reactionScreen').classList.toggle('personal-mode',personal);
  $('reactionScreen').classList.toggle('team-mode',!personal);
- $('reactionScreen').classList.toggle('power-mode',mode==='power');
  $('speedModeLabel').textContent=personal?'개인전':'팀 대결';
  $('reactionModeLabel').textContent=personal?'개인전':'팀 대결';
- $('reactionScreen').querySelector('.screen-current strong').textContent=mode==='power'?'Kick Power':'반응속도 측정';
  $('soloSpeedPanel').classList.toggle('hidden',!personal);
  $('speedRankingPanel').classList.toggle('hidden',!personal);
  document.querySelectorAll('.red-power,.blue-power').forEach(el=>el.classList.toggle('hidden',personal));
@@ -4456,10 +4342,7 @@ function showMode(mode){
  $('teamReactionNames').classList.toggle('hidden',personal);$('soloReactionName').classList.toggle('hidden',!personal);
  $('teamReactionScores').classList.toggle('hidden',personal);$('soloReactionScore').classList.toggle('hidden',!personal);
  $('teamRankingColumns').classList.toggle('hidden',personal);$('soloRankingColumns').classList.toggle('hidden',!personal);
- $('rankingTitle').textContent=mode==='power'?'Kick Power TOP 5':(personal?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5');
- $('reactionRankingPanel').querySelector('.rank-sort').textContent=mode==='power'?'높은 순':'빠른 순';
- if(mode==='power'){loadPersonalPowerRanking();$('reactionCuePersonalLabel').textContent='READY';$('liveReactionTimePersonal').textContent='—';$('reactionCuePersonalUnit').textContent='점';$('reactionCuePersonal').className='personal-reaction-trigger power-standby';$('reactionCuePersonal').disabled=false;}
- else if(personal){loadPersonalRanking();}
+ $('rankingTitle').textContent=personal?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5';
  if(mode==='reaction'&&!roundActive){
   if(!personal){setTeamReactionButton('standby');}
   else{$('reactionCueLabel').textContent='준비';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;}
@@ -4499,7 +4382,6 @@ async function beginSelectedMode(mode){
   }
   if(!db)db=await firebaseInit(cfg);
   showPC();
-  $('choosePower').classList.toggle('hidden',mode!=='personal');
   hide('modeSelectScreen');
   show('homeScreen');
   await startPC(cfg,mode);
@@ -4511,7 +4393,7 @@ async function beginSelectedMode(mode){
 // Bind navigation once at startup; screen buttons do not depend on room creation finishing.
 $('chooseSpeed').addEventListener('click',()=>showMode('speed'));
 $('chooseReaction').addEventListener('click',()=>showMode('reaction'));
-$('choosePower').addEventListener('click',()=>showMode('power'));
+$('choosePower').addEventListener('click',()=>{showMode('reaction');$('reactionScreen').querySelector('.screen-current strong').textContent='Kick Power';$('rankingTitle').textContent='Kick Power TOP 5';$('reactionRankingPanel').querySelector('.rank-sort').textContent='높은 순';});
 document.querySelectorAll('.backHome').forEach(btn=>btn.addEventListener('click',showHome));
 $('changeMode').addEventListener('click',()=>{document.body.classList.remove('dashboard-active');hide('homeScreen');show('modeSelectScreen');});
 $('navHome').addEventListener('click',showHome);
