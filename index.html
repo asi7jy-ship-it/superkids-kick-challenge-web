@@ -1849,6 +1849,43 @@ html,body{background:#020711!important}
   font-size:13px!important;
 }
 
+
+/* Personal reaction TOP 10: compact ten-row layout; Kick Power retains its own scoped styling. */
+#reactionScreen.personal-mode:not(.power-mode-active) .reaction-ranking-table-head{
+ flex:0 0 42px!important;height:42px!important;min-height:42px!important;
+ margin:4px 0 2px!important;font-size:18px!important;border-radius:12px!important;
+}
+#reactionScreen.personal-mode:not(.power-mode-active) #soloRankList{
+ flex:1 1 0!important;min-height:0!important;height:100%!important;
+ display:grid!important;grid-template-columns:1fr!important;
+ grid-template-rows:repeat(10,minmax(0,1fr))!important;
+ gap:5px!important;overflow:hidden!important;
+}
+#reactionScreen.personal-mode:not(.power-mode-active) #soloRankList li{
+ min-height:0!important;height:auto!important;max-height:none!important;
+ padding:3px 12px!important;gap:8px!important;
+ grid-template-columns:64px minmax(0,1fr) 112px!important;
+ border-radius:13px!important;font-size:clamp(14px,1.15vw,20px)!important;
+}
+#reactionScreen.personal-mode:not(.power-mode-active) #soloRankList .rank-no{
+ font-size:clamp(14px,1.15vw,19px)!important;
+}
+#reactionScreen.personal-mode:not(.power-mode-active) #soloRankList li:nth-child(-n+3) .rank-no:before{
+ font-size:clamp(18px,1.35vw,23px)!important;
+}
+#reactionScreen.personal-mode:not(.power-mode-active) #soloRankList .rank-name-edit{
+ font-size:clamp(14px,1.15vw,20px)!important;
+}
+#reactionScreen.personal-mode:not(.power-mode-active) #soloRankList .rank-time{
+ font-size:clamp(15px,1.2vw,21px)!important;
+}
+#reactionScreen.personal-mode:not(.power-mode-active) .reaction-ranking-panel .rank-actions{
+ flex:0 0 40px!important;min-height:40px!important;margin:2px 12px 5px!important;
+}
+#reactionScreen.personal-mode:not(.power-mode-active) .reaction-ranking-panel .rank-actions button{
+ min-height:36px!important;height:36px!important;padding:3px 12px!important;font-size:12px!important;
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3769,7 +3806,7 @@ function loadPersonalRanking(){
 function savePersonalRanking(){personalRanking.sort((a,b)=>a.elapsedMs-b.elapsedMs);personalRanking=personalRanking.slice(0,10);localStorage.setItem(PERSONAL_RANK_KEY,JSON.stringify(personalRanking));renderPersonalRanking();}
 function renderPersonalRanking(){
  const list=$('soloRankList');if(!list)return;list.innerHTML='';
- for(let i=0;i<5;i++){
+ for(let i=0;i<10;i++){
   const item=personalRanking[i];
   const li=document.createElement('li');
   if(item&&i===0)li.classList.add('latest-record');
@@ -4514,6 +4551,8 @@ function restoreHeaderElements(){
  backSlot.replaceChildren();
 }
 function showHome(){
+ activePowerMode=false;
+ $('reactionScreen').classList.remove('power-mode-active');
  restoreHeaderElements();
  document.body.classList.remove('dashboard-active','reaction-dashboard-active');
  show('homeScreen');hide('speedScreen');hide('reactionScreen');
@@ -4549,7 +4588,7 @@ function showMode(mode){
  $('teamReactionNames').classList.toggle('hidden',personal);$('soloReactionName').classList.toggle('hidden',!personal);
  $('teamReactionScores').classList.toggle('hidden',personal);$('soloReactionScore').classList.toggle('hidden',!personal);
  $('teamRankingColumns').classList.toggle('hidden',personal);$('soloRankingColumns').classList.toggle('hidden',!personal);
- $('rankingTitle').textContent=personal?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5';
+ $('rankingTitle').textContent=personal?'개인전 기록 TOP 10':'팀 대결 반응속도 TOP 5';
  if(mode==='reaction'&&!roundActive){
   if(!personal){setTeamReactionButton('standby');}
   else{$('reactionCueLabel').textContent='준비';$('reactionCue').className='arena-state waiting reaction-trigger';$('reactionCue').disabled=false;}
@@ -4608,7 +4647,7 @@ function setReactionScreenFlavor(flavor){
  $('reactionScreen').classList.toggle('power-mode-active',isPower);
  if(currentTitle)currentTitle.textContent=isPower?'Kick Power':'반응속도 측정';
  if(currentIcon)currentIcon.textContent=isPower?'💥':'⚡';
- $('rankingTitle').textContent=isPower?'Kick Power TOP 10':(selectedMode==='personal'?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5');
+ $('rankingTitle').textContent=isPower?'Kick Power TOP 10':(selectedMode==='personal'?'개인전 기록 TOP 10':'팀 대결 반응속도 TOP 5');
  const sort=$('reactionRankingPanel').querySelector('.rank-sort');
  if(sort)sort.textContent=isPower?'높은 순':'빠른 순';
  if(selectedMode==='personal'){
@@ -4618,7 +4657,12 @@ function setReactionScreenFlavor(flavor){
   $('reactionCuePersonal').className='personal-reaction-trigger';
   $('reactionCuePersonal').disabled=false;
   if(isPower){loadPowerRanking();setPowerCueState('idle');}
-  else{$('reactionCuePersonalLabel').textContent='터치하여 시작';$('reactionCuePersonalUnit').textContent='초';}
+  else{
+   loadPersonalRanking();
+   $('reactionCuePersonalLabel').textContent='터치하여 시작';
+   $('liveReactionTimePersonal').textContent='--.---';
+   $('reactionCuePersonalUnit').textContent='초';
+  }
  }
 }
 $('chooseReaction').addEventListener('click',()=>{showMode('reaction');setReactionScreenFlavor('reaction');});
@@ -4627,7 +4671,7 @@ document.querySelectorAll('.backHome').forEach(btn=>btn.addEventListener('click'
 $('changeMode').addEventListener('click',()=>{document.body.classList.remove('dashboard-active');hide('homeScreen');show('modeSelectScreen');});
 $('navHome').addEventListener('click',showHome);
 $('navSpeed').addEventListener('click',()=>showMode('speed'));
-$('navReaction').addEventListener('click',()=>showMode('reaction'));
+$('navReaction').addEventListener('click',()=>{showMode('reaction');setReactionScreenFlavor('reaction');});
 $('navSettings').addEventListener('click',showSetup);
 $('navReset').addEventListener('click',()=>{const b=$('resetRankings');if(b)b.click();});
 $('showSetup').addEventListener('click',showSetup);
