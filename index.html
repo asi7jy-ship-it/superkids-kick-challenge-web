@@ -1807,6 +1807,48 @@ html,body{background:#020711!important}
 .reaction-arena.personal-mode #reactionCuePersonal.power-armed #reactionCuePersonalLabel,
 .reaction-arena.personal-mode #reactionCuePersonal.power-result #reactionCuePersonalLabel{color:#fff}
 @keyframes powerConfettiFall{to{transform:translateY(850px) rotate(720deg);opacity:0}}
+
+/* Kick Power TOP 10: ten compact equal-height rows fill the ranking panel without overlap. */
+#reactionScreen.power-mode-active #soloRankingColumns{
+  flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;gap:5px!important;
+}
+#reactionScreen.power-mode-active .reaction-ranking-table-head{
+  flex:0 0 42px!important;height:42px!important;min-height:42px!important;
+  margin:4px 0 2px!important;font-size:18px!important;border-radius:12px!important;
+}
+#reactionScreen.power-mode-active #soloRankList{
+  flex:1 1 0!important;min-height:0!important;height:100%!important;
+  display:grid!important;grid-template-columns:1fr!important;
+  grid-template-rows:repeat(10,minmax(0,1fr))!important;
+  gap:6px!important;overflow:hidden!important;
+}
+#reactionScreen.power-mode-active #soloRankList li{
+  min-height:0!important;height:auto!important;max-height:none!important;
+  padding:4px 12px!important;gap:8px!important;
+  grid-template-columns:64px minmax(0,1fr) 112px!important;
+  border-radius:13px!important;font-size:clamp(15px,1.25vw,22px)!important;
+}
+#reactionScreen.power-mode-active #soloRankList .rank-no{
+  font-size:clamp(15px,1.25vw,21px)!important;
+}
+#reactionScreen.power-mode-active #soloRankList li:nth-child(-n+3) .rank-no:before{
+  font-size:clamp(18px,1.5vw,25px)!important;
+}
+#reactionScreen.power-mode-active #soloRankList .rank-name-edit{
+  font-size:clamp(15px,1.3vw,22px)!important;
+}
+#reactionScreen.power-mode-active #soloRankList .rank-time{
+  font-size:clamp(16px,1.35vw,23px)!important;
+}
+#reactionScreen.power-mode-active .reaction-ranking-panel .rank-actions{
+  flex:0 0 42px!important;min-height:42px!important;margin:2px 12px 6px!important;
+}
+#reactionScreen.power-mode-active .reaction-ranking-panel .rank-actions button{
+  min-height:38px!important;height:38px!important;padding:4px 12px!important;
+  font-size:13px!important;
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -3762,7 +3804,7 @@ function savePowerRanking(){
 }
 function renderPowerRanking(){
  const list=$('soloRankList');if(!list)return;list.innerHTML='';
- for(let i=0;i<5;i++){
+ for(let i=0;i<10;i++){
   const item=powerBestRanking[i];
   const li=document.createElement('li');
   if(item&&i===0)li.classList.add('latest-record');
@@ -4563,9 +4605,10 @@ function setReactionScreenFlavor(flavor){
  const currentIcon=titleSlot.querySelector('.screen-current span');
  const isPower=flavor==='power';
  activePowerMode=isPower;
+ $('reactionScreen').classList.toggle('power-mode-active',isPower);
  if(currentTitle)currentTitle.textContent=isPower?'Kick Power':'반응속도 측정';
  if(currentIcon)currentIcon.textContent=isPower?'💥':'⚡';
- $('rankingTitle').textContent=isPower?'Kick Power TOP 5':(selectedMode==='personal'?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5');
+ $('rankingTitle').textContent=isPower?'Kick Power TOP 10':(selectedMode==='personal'?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5');
  const sort=$('reactionRankingPanel').querySelector('.rank-sort');
  if(sort)sort.textContent=isPower?'높은 순':'빠른 순';
  if(selectedMode==='personal'){
