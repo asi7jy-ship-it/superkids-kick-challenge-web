@@ -4392,8 +4392,26 @@ async function beginSelectedMode(mode){
 }
 // Bind navigation once at startup; screen buttons do not depend on room creation finishing.
 $('chooseSpeed').addEventListener('click',()=>showMode('speed'));
-$('chooseReaction').addEventListener('click',()=>showMode('reaction'));
-$('choosePower').addEventListener('click',()=>{showMode('reaction');$('reactionScreen').querySelector('.screen-current strong').textContent='Kick Power';$('rankingTitle').textContent='Kick Power TOP 5';$('reactionRankingPanel').querySelector('.rank-sort').textContent='높은 순';});
+function setReactionScreenFlavor(flavor){
+ const titleSlot=$('headerScreenTitle');
+ const currentTitle=titleSlot.querySelector('.screen-current strong');
+ const currentIcon=titleSlot.querySelector('.screen-current span');
+ const isPower=flavor==='power';
+ if(currentTitle)currentTitle.textContent=isPower?'Kick Power':'반응속도 측정';
+ if(currentIcon)currentIcon.textContent=isPower?'💥':'⚡';
+ $('rankingTitle').textContent=isPower?'Kick Power TOP 5':(selectedMode==='personal'?'개인전 기록 TOP 5':'팀 대결 반응속도 TOP 5');
+ const sort=$('reactionRankingPanel').querySelector('.rank-sort');
+ if(sort)sort.textContent=isPower?'높은 순':'빠른 순';
+ if(selectedMode==='personal'){
+  $('reactionCuePersonalLabel').textContent=isPower?'터치하여 측정 시작':'터치하여 시작';
+  $('liveReactionTimePersonal').textContent='—';
+  $('reactionCuePersonalUnit').textContent=isPower?'점':'초';
+  $('reactionCuePersonal').className='personal-reaction-trigger';
+  $('reactionCuePersonal').disabled=false;
+ }
+}
+$('chooseReaction').addEventListener('click',()=>{showMode('reaction');setReactionScreenFlavor('reaction');});
+$('choosePower').addEventListener('click',()=>{showMode('reaction');setReactionScreenFlavor('power');});
 document.querySelectorAll('.backHome').forEach(btn=>btn.addEventListener('click',showHome));
 $('changeMode').addEventListener('click',()=>{document.body.classList.remove('dashboard-active');hide('homeScreen');show('modeSelectScreen');});
 $('navHome').addEventListener('click',showHome);
